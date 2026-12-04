@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Tarte au Citron de Mamounette — Cuisine, Tahiti & Littérature</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        vanilla: '#FFFDF7',
+                        sand: '#EAE2CE',
+                        hazelnut: {
+                            DEFAULT: '#3B2E1E',
+                            light: '#F7F3EA',
+                            muted: '#6E5D4A'
+                        },
+                        lemon: {
+                            DEFAULT: '#D99B00',
+                            bright: '#EAB308',
+                            light: '#FEF9E6',
+                            border: '#F5DF8D'
+                        },
+                        tahiti: {
+                            DEFAULT: '#2F6F4E',
+                            dark: '#225239',
+                            light: '#EDF6F1',
+                            border: '#B9DEC9'
+                        },
+                        terracotta: {
+                            DEFAULT: '#C84B31',
+                            light: '#FDF1EE',
+                            border: '#F2C1B6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FFFDF7;
+            color: #3B2E1E;
+            background-image: radial-gradient(#E8DEC6 0.85px, transparent 0.85px);
+            background-size: 26px 26px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8CCB2;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2F6F4E;
+        }
+        .card-notebook {
+            box-shadow: 0 6px 20px -4px rgba(59, 46, 30, 0.07), 0 2px 6px -1px rgba(59, 46, 30, 0.04);
+        }
+        /* Surlignage cliquable des 12 expressions dans le dialogue */
+        .expr-highlight {
+            background-color: #FEF9E6;
+            border-bottom: 2px solid #D99B00;
+            color: #3B2E1E;
+            padding: 0.08rem 0.35rem;
+            border-radius: 0.35rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .expr-highlight:hover {
+            background-color: #FDE68A;
+            color: #225239;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-slide {
+            animation: fadeSlide 0.25s ease-out forwards;
+        }
+        /* Réplique en cours de lecture vocale */
+        .speaking-active {
+            box-shadow: 0 0 0 3px rgba(47, 111, 78, 0.28);
+            border-color: #2F6F4E !important;
+            transform: scale(1.008);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-lemon-bright selection:text-hazelnut">
+
+    <!-- =========================================================
+         1. EN-TÊTE ÉDITORIAL & NAVIGATION FLUIDE
+         ========================================================= -->
+    <header class="sticky top-0 z-50 bg-vanilla/95 backdrop-blur-md border-b border-sand shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Identité de la leçon -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-lemon-bright text-hazelnut flex items-center justify-center shrink-0 shadow-xs border border-lemon">
+                        <i class="ph-fill ph-citrus text-2xl text-tahiti"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-tahiti bg-tahiti-light border border-tahiti-border px-2 py-0.5 rounded-md">
+                                Niveau A2–B2
+                            </span>
+                            <span class="text-xs text-hazelnut-muted hidden sm:inline">YourBestFrench • Carnet de Tahiti</span>
+                        </div>
+                        <h1 class="font-display font-bold text-sm sm:text-lg text-hazelnut truncate">
+                            La Tarte au Citron de Mamounette — Cuisine, Tahiti & Littérature
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Ancres de navigation (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-1 bg-white border border-sand p-1 rounded-2xl" aria-label="Sections de la leçon">
+                    <a href="#section-video" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-hazelnut hover:bg-lemon-light hover:text-tahiti transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-cooking-pot text-base text-lemon"></i>
+                        <span>1. Vidéo & Recette</span>
+                    </a>
+                    <a href="#section-qcm" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-hazelnut hover:bg-lemon-light hover:text-tahiti transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-check-circle text-base text-tahiti"></i>
+                        <span>2. QCM (20)</span>
+                        <span id="nav-score-pill" class="px-1.5 py-0.5 rounded-full bg-tahiti-light text-tahiti font-bold text-[11px]">0/20</span>
+                    </a>
+                    <a href="#section-expressions" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-hazelnut hover:bg-lemon-light hover:text-tahiti transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-cards text-base text-lemon"></i>
+                        <span>3. 12 Expressions</span>
+                    </a>
+                    <a href="#section-dialogue" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-hazelnut hover:bg-lemon-light hover:text-tahiti transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-chats-teardrop text-base text-terracotta"></i>
+                        <span>4. Dialogue</span>
+                    </a>
+                </nav>
+
+                <!-- Bouton de bascule globale FR / EN -->
+                <div class="shrink-0">
+                    <button onclick="toggleGlobalEnglish()" id="btn-global-lang" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-tahiti hover:bg-tahiti-dark text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer">
+                        <i class="ph-bold ph-translate text-base text-lemon-bright"></i>
+                        <span id="global-lang-label" class="hidden sm:inline">Afficher les traductions EN</span>
+                        <span id="global-lang-label-mob" class="sm:hidden">FR / EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CONTENU PRINCIPAL
+         ========================================================= -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
+
+        <!-- =====================================================
+             SECTION 1 : VIDÉO & FICHE RECETTE INTERACTIVE
+             ===================================================== -->
+        <section id="section-video" class="scroll-mt-24 space-y-6">
+            <!-- Bandeau d'introduction -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand card-notebook relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-44 h-44 bg-lemon-light rounded-full pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-3xl">
+                        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-lemon-light border border-lemon-border text-hazelnut text-xs font-bold">
+                            <i class="ph-fill ph-sun-horizon text-base text-lemon"></i>
+                            <span>Vlog culinaire & culturel • Tahiti • YourBestFrench</span>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-hazelnut leading-tight">
+                            La Tarte au Citron de Mamounette — Cuisine, Tahiti & Littérature
+                        </h2>
+                        <p class="text-sm sm:text-base text-hazelnut-muted leading-relaxed">
+                            Rejoins Aurélie et sa mère Marion (« Mamounette ») dans leur cuisine tropicale à Tahiti : récolte des citrons tombés dans le jardin, secrets du <em>lemon curd</em> et de la pâte sablée, souvenirs de sage-femme et conseils de lecture autour de Kessel, Saint-Exupéry et Jack London.
+                        </p>
+                    </div>
+
+                    <!-- Encadré récapitulatif compact des proportions -->
+                    <div class="bg-hazelnut-light border border-sand rounded-2xl p-4 sm:p-5 lg:w-96 shrink-0 space-y-2.5">
+                        <div class="flex items-center justify-between border-b border-sand pb-2">
+                            <span class="font-display font-bold text-sm text-hazelnut flex items-center gap-1.5">
+                                <i class="ph-fill ph-notepad text-tahiti text-lg"></i>
+                                Fiche Recette (2 tartes)
+                            </span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-lemon-light text-hazelnut border border-lemon-border">
+                                Proportions
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs leading-relaxed text-hazelnut">
+                            <div>
+                                <p class="font-bold text-tahiti mb-1">🍋 Lemon curd (×1 tarte)</p>
+                                <ul class="space-y-0.5 text-hazelnut-muted">
+                                    <li>• 3 à 4 citrons (jus + zestes)</li>
+                                    <li>• 150 g de sucre</li>
+                                    <li>• 3 œufs entiers</li>
+                                    <li>• 1 c. à s. de Maïzena</li>
+                                    <li>• Vanille de Tahiti</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold text-tahiti mb-1">🥧 Pâte sablée (×2 tartes)</p>
+                                <ul class="space-y-0.5 text-hazelnut-muted">
+                                    <li>• 500 g de farine</li>
+                                    <li>• 250 g de beurre froid</li>
+                                    <li>• 200 g de sucre</li>
+                                    <li>• 2 œufs + 1 pincée de sel</li>
+                                    <li>• Cuisson à blanc : ~180 °C</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lecteur YouTube 16:9 + 6 Chapitres temporels cliquables -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="relative w-full aspect-video rounded-3xl overflow-hidden bg-hazelnut border border-sand shadow-md">
+                        <iframe
+                            id="yt-player"
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/fTxTgMItvlM?enablejsapi=1&rel=0"
+                            title="My French mom teaches me how to make a tarte au citron — YourBestFrench"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-2 text-xs text-hazelnut-muted">
+                        <span class="flex items-center gap-1.5">
+                            <i class="ph-fill ph-youtube-logo text-terracotta text-base"></i>
+                            <span>Vidéo originale : <strong>YourBestFrench</strong> — <em>My French mom teaches me how to make a tarte au citron</em></span>
+                        </span>
+                        <a href="https://youtu.be/fTxTgMItvlM" target="_blank" rel="noopener noreferrer" class="text-tahiti hover:underline font-semibold flex items-center gap-1">
+                            <span>Ouvrir sur YouTube</span>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6 Chapitres temporels -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-sand card-notebook space-y-4">
+                    <div class="flex items-center justify-between border-b border-sand pb-3">
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-hazelnut flex items-center gap-2">
+                            <i class="ph-fill ph-bookmark-simple text-lemon text-2xl"></i>
+                            <span>Chapitres de la vidéo</span>
+                        </h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-tahiti-light text-tahiti border border-tahiti-border">
+                            6 étapes
+                        </span>
+                    </div>
+                    <p class="text-xs text-hazelnut-muted">
+                        Clique sur un chapitre pour lancer directement la vidéo au passage correspondant :
+                    </p>
+                    <div id="chapters-container" class="space-y-2.5">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 2 : QCM INTERACTIF (20 QUESTIONS)
+             ===================================================== -->
+        <section id="section-qcm" class="scroll-mt-24 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand card-notebook space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-tahiti bg-tahiti-light px-2.5 py-1 rounded-md border border-tahiti-border">
+                            Évaluation complète
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-hazelnut mt-2">
+                            QCM Interactif — 20 Questions
+                        </h2>
+                        <p class="text-sm text-hazelnut-muted mt-1">
+                            Compréhension, vocabulaire pâtissier, grammaire du subjonctif et prononciation : choisis une réponse pour voir la correction immédiate.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <div class="bg-hazelnut-light border border-sand rounded-2xl px-4 py-2.5 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-lemon-bright text-hazelnut flex items-center justify-center border border-lemon">
+                                <i class="ph-fill ph-medal text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] font-semibold uppercase text-hazelnut-muted">Score actuel</span>
+                                <span id="qcm-score-text" class="font-bold text-lg text-hazelnut">0 / 20</span>
+                            </div>
+                        </div>
+
+                        <button onclick="resetQcm()" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-terracotta-light hover:bg-terracotta text-terracotta hover:text-white border border-terracotta-border text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                            <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                            <span>Réinitialiser le QCM</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs font-semibold text-hazelnut-muted">
+                        <span id="qcm-progress-label">0 question répondue sur 20</span>
+                        <span id="qcm-progress-pct">0 %</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-hazelnut-light border border-sand rounded-full overflow-hidden">
+                        <div id="qcm-progress-bar" class="h-full bg-tahiti rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Onglets de filtrage par catégorie -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    <button onclick="filterQcm('all')" id="tab-all" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Toutes (20)</span>
+                        <span id="score-all" class="text-xs font-bold">0/20</span>
+                    </button>
+                    <button onclick="filterQcm('comprehension')" id="tab-comprehension" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Compréhension (5)</span>
+                        <span id="score-comprehension" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="filterQcm('vocabulaire')" id="tab-vocabulaire" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Vocabulaire (5)</span>
+                        <span id="score-vocabulaire" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="filterQcm('grammaire')" id="tab-grammaire" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Grammaire (5)</span>
+                        <span id="score-grammaire" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="filterQcm('prononciation')" id="tab-prononciation" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Prononciation (5)</span>
+                        <span id="score-prononciation" class="text-xs font-bold">0/5</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conteneur des 20 questions -->
+            <div id="qcm-list" class="space-y-4">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 3 : 12 EXPRESSIONS COURANTES DE LA VIDÉO
+             ===================================================== -->
+        <section id="section-expressions" class="scroll-mt-24 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand card-notebook flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-hazelnut bg-lemon-light px-2.5 py-1 rounded-md border border-lemon-border">
+                        Expressions authentiques
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-hazelnut mt-2">
+                        12 Expressions Courantes de la Vidéo
+                    </h2>
+                    <p class="text-sm text-hazelnut-muted mt-1">
+                        Découvre les tournures idiomatiques employées par Aurélie et sa maman, illustrées en SVG et mises en situation dans la vie quotidienne.
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <button onclick="toggleAllExpressionsEn()" id="btn-all-expr-en" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-lemon-bright hover:bg-lemon text-hazelnut text-xs sm:text-sm font-bold border border-lemon shadow-xs transition-all cursor-pointer">
+                        <i class="ph-bold ph-translate text-base"></i>
+                        <span id="all-expr-en-label">Afficher toutes les traductions EN</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille de 12 cartes (3 colonnes sur grand écran) -->
+            <div id="expressions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 4 : DIALOGUE INSPIRÉ DE LA VIDÉO
+             ===================================================== -->
+        <section id="section-dialogue" class="scroll-mt-24 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand card-notebook space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-sand">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-2.5 py-1 rounded-md border border-terracotta-border">
+                            Compréhension & Expression orale
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-hazelnut mt-2">
+                            Dialogue : « Un dimanche matin chez Mamounette »
+                        </h2>
+                        <p class="text-sm text-hazelnut-muted mt-1">
+                            Dans la cuisine à Tahiti, Aurélie, sa mère Marion et son frère Lucas préparent le dessert du dimanche en réutilisant naturellement les 12 expressions de la leçon.
+                        </p>
+                    </div>
+
+                    <!-- Boutons d'action du dialogue -->
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button onclick="toggleDialogueEn()" id="btn-dialogue-en" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-tahiti hover:bg-tahiti-dark text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer">
+                            <i class="ph-bold ph-translate text-base"></i>
+                            <span id="dialogue-en-label">Afficher la traduction anglaise</span>
+                        </button>
+
+                        <button onclick="playDialogueAudio()" id="btn-play-audio" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-lemon-bright hover:bg-lemon text-hazelnut border border-lemon text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer">
+                            <i class="ph-fill ph-speaker-high text-base"></i>
+                            <span>Écouter le dialogue (FR)</span>
+                        </button>
+
+                        <button onclick="stopDialogueAudio()" id="btn-stop-audio" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-terracotta text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer">
+                            <i class="ph-fill ph-stop-circle text-base"></i>
+                            <span>Arrêter</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Légende des intervenants -->
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                    <span class="font-semibold text-hazelnut-muted">Intervenants :</span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tahiti-light text-tahiti font-semibold border border-tahiti-border">
+                        <span class="w-2 h-2 rounded-full bg-tahiti"></span> Aurélie
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lemon-light text-hazelnut font-semibold border border-lemon-border">
+                        <span class="w-2 h-2 rounded-full bg-lemon"></span> Marion (Mamounette)
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-light text-terracotta font-semibold border border-terracotta-border">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span> Lucas
+                    </span>
+                    <span class="text-xs text-hazelnut-muted ml-auto hidden sm:inline">
+                        Clique sur une expression en surbrillance pour afficher son rappel.
+                    </span>
+                </div>
+
+                <!-- Liste des répliques -->
+                <div id="dialogue-container" class="space-y-4">
+                    <!-- Injecté par JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         PIED DE PAGE
+         ========================================================= -->
+    <footer class="border-t border-sand bg-white/85 py-6 px-4 text-center text-xs sm:text-sm text-hazelnut-muted">
+        <p>
+            Carnet de leçon interactif inspiré de la vidéo <strong class="text-tahiti">« My French mom teaches me how to make a tarte au citron »</strong> — Chaîne <em>YourBestFrench</em>.
+        </p>
+    </footer>
+
+    <!-- Infobulle flottante au clic sur une expression dans le dialogue -->
+    <div id="expr-toast" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-hazelnut text-vanilla p-4 rounded-2xl shadow-xl border border-lemon flex items-start justify-between gap-3">
+            <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-lemon-bright">Expression de la vidéo</span>
+                <h4 id="toast-fr" class="font-display font-bold text-base text-white"></h4>
+                <p id="toast-en" class="text-xs italic text-lemon-light"></p>
+                <p id="toast-ex" class="text-xs text-vanilla/90 leading-relaxed pt-0.5"></p>
+            </div>
+            <button onclick="closeExprToast()" class="text-vanilla/70 hover:text-white p-1 cursor-pointer" aria-label="Fermer">
+                <i class="ph-bold ph-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LOGIQUE JAVASCRIPT COMPLÈTE
+         ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. CHAPITRES TEMPORELS DE LA VIDÉO (6 ÉTAPES)
+        // ---------------------------------------------------------
+        const videoChapters = [
+            {
+                num: 1,
+                time: "00:00",
+                seconds: 0,
+                title: "Introduction & équilibre sucré-acidité"
+            },
+            {
+                num: 2,
+                time: "00:45",
+                seconds: 45,
+                title: "Le jardin de Tahiti : citrons tombés, vanille et chasse aux œufs"
+            },
+            {
+                num: 3,
+                time: "03:54",
+                seconds: 234,
+                title: "Ingrédients et préparation du lemon curd"
+            },
+            {
+                num: 4,
+                time: "06:47",
+                seconds: 407,
+                title: "L'installation de Marion à Tahiti comme sage-femme"
+            },
+            {
+                num: 5,
+                time: "10:34",
+                seconds: 634,
+                title: "La pâte sablée (méthode du sable et du ciment)"
+            },
+            {
+                num: 6,
+                time: "13:02",
+                seconds: 782,
+                title: "Recommandations littéraires : Kessel, Saint-Exupéry, London"
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 2. QCM DE 20 QUESTIONS (ÉQUIRÉPARTITION STRICTE : 5 A, 5 B, 5 C, 5 D)
+        // Q1:C(2), Q2:A(0), Q3:D(3), Q4:B(1), Q5:A(0),
+        // Q6:D(3), Q7:B(1), Q8:C(2), Q9:B(1), Q10:D(3),
+        // Q11:A(0), Q12:C(2), Q13:D(3), Q14:B(1), Q15:A(0),
+        // Q16:C(2), Q17:B(1), Q18:D(3), Q19:C(2), Q20:A(0)
+        // ---------------------------------------------------------
+        const qcmData = [
+            // --- COMPRÉHENSION (Q1–Q5) ---
+            {
+                id: 1,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Pourquoi ne faut-il pas cueillir les citrons directement sur l'arbre dans le jardin ?",
+                options: [
+                    "Parce que les citrons restés sur les branches sont trop amers pour la pâtisserie",
+                    "Parce que l'arbre appartient aux voisins qui interdisent d'y toucher",
+                    "Parce que cela risque de faire tomber les fleurs qui deviendront de futurs fruits",
+                    "Parce que les branches sont couvertes d'épines venimeuses à Tahiti"
+                ],
+                correctIndex: 2, // C
+                explanation: "Mamounette explique qu'il faut ramasser les citrons déjà tombés au sol afin de ne pas secouer l'arbre ni faire tomber les fleurs qui donneront les prochains fruits."
+            },
+            {
+                id: 2,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Comment la mère d'Aurélie a-t-elle trouvé son poste de sage-femme à Tahiti ?",
+                options: [
+                    "Grâce à une petite annonce dans son journal professionnel de sage-femme",
+                    "En répondant à une affiche collée sur la porte de la mairie de Papeete",
+                    "Par l'intermédiaire d'un chef pâtissier rencontré lors d'un voyage",
+                    "Grâce à une émission de télévision sur la Polynésie française"
+                ],
+                correctIndex: 0, // A
+                explanation: "Marion raconte qu'elle a vu une petite annonce dans sa revue professionnelle de sage-femme et qu'elle a décidé de tenter l'aventure en Polynésie."
+            },
+            {
+                id: 3,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Pourquoi préparent-elles la pâte en double quantité (pour deux tartes) ?",
+                options: [
+                    "Parce que la moitié de la pâte doit être offerte au facteur du quartier",
+                    "Parce que leur moule à tarte mesure un mètre de diamètre",
+                    "Parce que le beurre de Tahiti fond deux fois plus vite que le beurre normand",
+                    "Pour économiser l'énergie du four et parce qu'ils sont nombreux et gourmands"
+                ],
+                correctIndex: 3, // D
+                explanation: "Tant qu'à allumer le four, elles préfèrent optimiser l'énergie et régaler toute la famille qui est nombreuse et gourmande."
+            },
+            {
+                id: 4,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quelle anecdote amusante la mère raconte-t-elle à propos du nom du lieu proposé à Tahiti ?",
+                options: [
+                    "Elle croyait que le nom de l'île signifiait « tarte au citron » en tahitien",
+                    "Elle pensait au début que la presqu'île de Tahiti se trouvait à Montréal",
+                    "Elle avait confondu Tahiti avec une station de ski des Alpes suisses",
+                    "Elle pensait devoir traverser l'océan Atlantique en voilier depuis Marseille"
+                ],
+                correctIndex: 1, // B
+                explanation: "En lisant « presqu'île » sur l'annonce, Marion a d'abord cru qu'il s'agissait de Montréal avant de réaliser que c'était à Tahiti !"
+            },
+            {
+                id: 5,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quel roman d'Antoine de Saint-Exupéry la mère recommande-t-elle à la place du Petit Prince ?",
+                options: [
+                    "Vol de nuit (ainsi que Terre des hommes)",
+                    "Le Tour du monde en quatre-vingts jours",
+                    "Les Misérables",
+                    "L'Étranger"
+                ],
+                correctIndex: 0, // A
+                explanation: "Marion conseille vivement de lire « Vol de nuit » et « Terre des hommes » de Saint-Exupéry, en plus des romans d'aventure de Joseph Kessel et Jack London."
+            },
+
+            // --- VOCABULAIRE (Q6–Q10) ---
+            {
+                id: 6,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "En pâtisserie, que signifie « sabler » la pâte comme le montre la mère ?",
+                options: [
+                    "Étaler la pâte au rouleau sur une feuille de papier sulfurisé",
+                    "Faire cuire la pâte pendant une heure à très haute température",
+                    "Badigeonner la surface de la pâte avec du jaune d'œuf et du lait",
+                    "Effriter le beurre avec la farine du bout des doigts pour obtenir une texture de sable"
+                ],
+                correctIndex: 3, // D
+                explanation: "« Sabler » consiste à mélanger du bout des doigts le beurre froid coupé en morceaux avec la farine jusqu'à obtenir une poudre granuleuse semblable à du sable."
+            },
+            {
+                id: 7,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Quel rôle joue la pincée de sel dans la pâte sucrée selon Aurélie ?",
+                options: [
+                    "Elle sert uniquement à empêcher la pâte de coller au fond du moule",
+                    "C'est un exhausteur de goût qui relève les saveurs",
+                    "Elle remplace complètement la levure chimique pour faire gonfler la tarte",
+                    "Elle permet de conserver la tarte pendant six mois à température ambiante"
+                ],
+                correctIndex: 1, // B
+                explanation: "En cuisine et en pâtisserie, une pincée de sel agit comme un exhausteur de goût : elle intensifie le parfum du beurre, du sucre et du citron."
+            },
+            {
+                id: 8,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Que signifie l'expression « ne pas lésiner sur la crème » employée à la fin de la vidéo ?",
+                options: [
+                    "Oublier volontairement d'ajouter de la crème sur le fond de tarte",
+                    "Remplacer la crème au citron par une fine couche de confiture",
+                    "Mettre une quantité généreuse de crème sans être avare",
+                    "Laisser refroidir la crème pendant trois jours au congélateur"
+                ],
+                correctIndex: 2, // C
+                explanation: "« Ne pas lésiner sur quelque chose » signifie ne pas compter, se montrer très généreux dans les quantités."
+            },
+            {
+                id: 9,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Comment appelle-t-on l'ustensile utilisé pour récupérer le zeste (la peau) du citron ?",
+                options: [
+                    "Une louche",
+                    "Une râpe",
+                    "Un rouleau à pâtisserie",
+                    "Une passoire"
+                ],
+                correctIndex: 1, // B
+                explanation: "On utilise une râpe fine (ou un zesteur) pour prélever uniquement la partie colorée et parfumée de l'écorce sans la peau blanche amère."
+            },
+            {
+                id: 10,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Dans la vidéo, que désigne la périphrase « l'or noir de Tahiti » ?",
+                options: [
+                    "Le café torréfié sur les hauteurs de Papeete",
+                    "Le chocolat noir importé de Belgique",
+                    "Le pétrole extrait au large des îles Marquises",
+                    "La vanille cultivée localement"
+                ],
+                correctIndex: 3, // D
+                explanation: "La gousse de vanille de Tahiti, réputée dans le monde entier pour son parfum intense et sa rareté, est surnommée « l'or noir de Tahiti »."
+            },
+
+            // --- GRAMMAIRE (Q11–Q15) ---
+            {
+                id: 11,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans « C'est dommage que vous ne puissiez pas sentir », pourquoi le verbe « pouvoir » est-il au subjonctif (« puissiez ») ?",
+                options: [
+                    "Parce que la tournure impersonnelle « C'est dommage que » exprime un sentiment ou un regret",
+                    "Parce que le sujet du verbe est le pronom personnel « vous »",
+                    "Parce que la phrase contient la négation « ne ... pas »",
+                    "Parce que le verbe « sentir » est toujours suivi du subjonctif"
+                ],
+                correctIndex: 0, // A
+                explanation: "Les expressions impersonnelles de sentiment ou d'appréciation subjective comme « C'est dommage que », « C'est bien que » ou « Il est triste que » exigent le mode subjonctif."
+            },
+            {
+                id: 12,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Quelle structure correcte la mère utilise-t-elle pour exprimer un but avec changement de sujet : « pour que tu ne ___ pas embêtée » ?",
+                options: [
+                    "es (indicatif présent)",
+                    "seras (futur simple)",
+                    "sois (subjonctif présent après « pour que »)",
+                    "étais (imparfait de l'indicatif)"
+                ],
+                correctIndex: 2, // C
+                explanation: "La locution conjonctive « pour que » introduit un but avec deux sujets différents (je / tu) et est toujours suivie du subjonctif : « pour que tu ne sois pas embêtée »."
+            },
+            {
+                id: 13,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans la phrase « On va mélanger jusqu'à ce que le mélange ___ », quel mode suit « jusqu'à ce que » ?",
+                options: [
+                    "L'impératif (« épaissis »)",
+                    "Le conditionnel présent (« épaissirait »)",
+                    "Le passé composé (« a épaissi »)",
+                    "Le subjonctif (« épaississe »)"
+                ],
+                correctIndex: 3, // D
+                explanation: "La locution temporelle « jusqu'à ce que » exprime une limite à atteindre dans le futur et se construit obligatoirement avec le subjonctif (« épaississe »)."
+            },
+            {
+                id: 14,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Si vous avez de gros citrons jaunes, « n'___ mettez que trois ». Quel pronom remplace « de gros citrons » ?",
+                options: [
+                    "y (« n'y mettez que trois »)",
+                    "en (« n'en mettez que trois »)",
+                    "les (« ne les mettez que trois »)",
+                    "leur (« ne leur mettez que trois »)"
+                ],
+                correctIndex: 1, // B
+                explanation: "Le pronom « en » remplace un nom précédé d'un article partitif ou indéfini (« de gros citrons ») accompagné d'une quantité exprimée (« trois »)."
+            },
+            {
+                id: 15,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans « Si vous avez des gros citrons, vous n'en mettez qu'un, ça suffira », quelle valeur a la restriction « ne ... que » ?",
+                options: [
+                    "Elle signifie « seulement » ou « uniquement »",
+                    "Elle exprime une interdiction absolue (« jamais »)",
+                    "Elle sert à poser une question rhétorique",
+                    "Elle marque une comparaison d'égalité (« autant que »)"
+                ],
+                correctIndex: 0, // A
+                explanation: "La tournure restrictive « ne ... que » (ici élidée en « n' ... qu' ») n'est pas une négation totale : elle équivaut à l'adverbe « seulement »."
+            },
+
+            // --- PRONONCIATION (Q16–Q20) ---
+            {
+                id: 16,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment se prononce le mot « œufs » au pluriel dans « trois œufs entiers » ?",
+                options: [
+                    "[œf] en prononçant fortement le « f » comme au singulier",
+                    "[uf] avec le son « ou » comme dans « loup »",
+                    "[ø] sans prononcer le « f » ni le « s » (avec liaison [z] devant « entiers » : [tʁwa.z‿ø.z‿ɑ̃.tje])",
+                    "[ɔf] comme le mot anglais « off »"
+                ],
+                correctIndex: 2, // C
+                explanation: "Au singulier « un œuf » se prononce [œf], mais au pluriel « des œufs » devient [ø] (f et s muets), avec la liaison [z] devant la voyelle de « entiers »."
+            },
+            {
+                id: 17,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Quelle est la différence de prononciation entre « le zeste » et « les zestes » au naturel ?",
+                options: [
+                    "Au singulier on dit [zɛ] et au pluriel on dit [zɛst]",
+                    "Le « s » intérieur de « zeste » se prononce [zɛst] au singulier comme au pluriel",
+                    "Le « z » initial se prononce [s] au pluriel",
+                    "Les deux lettres « s » et « t » disparaissent complètement à l'oral"
+                ],
+                correctIndex: 1, // B
+                explanation: "« Zeste » se prononce exactement de la même manière au singulier et au pluriel : [zɛst] (le -e final et le -s du pluriel sont muets)."
+            },
+            {
+                id: 18,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment prononce-t-on correctement le mot « fouet » (l'ustensile de cuisine) en français standard ?",
+                options: [
+                    "[fwɛt] en prononçant le « t » final",
+                    "[fu.ɛt] en trois syllabes détachées",
+                    "[fɔt] comme dans « faute »",
+                    "[fwɛ] (le « t » final est muet)"
+                ],
+                correctIndex: 3, // D
+                explanation: "Le mot « fouet » se prononce en une seule syllabe [fwɛ], sans prononcer le « t » final."
+            },
+            {
+                id: 19,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Dans « exhausteur de goût », comment prononce-t-on le digramme « ex » et le « t » final de « goût » ?",
+                options: [
+                    "[ɛksɔstœʁ də ɡut] en prononçant le « t » de « goût »",
+                    "[ekzɔstœʁ də ɡɔ] avec un « o » ouvert à la fin",
+                    "[ɛɡzɔstœʁ də ɡu] (« ex » = [ɛɡz] devant voyelle/h muet, et le « t » de « goût » est muet)",
+                    "[ɛʃɔstœʁ də ɡu] en remplaçant « x » par « ch »"
+                ],
+                correctIndex: 2, // C
+                explanation: "Devant une voyelle ou un « h » muet, « ex- » se sonorise en [ɛɡz] (« exhausteur » = [ɛɡzɔstœʁ]), et le « t » final de « goût » [ɡu] est toujours muet."
+            },
+            {
+                id: 20,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment se prononce le mot « mûr » dans « ils ne sont pas encore mûrs » ?",
+                options: [
+                    "[myʁ] (la consonne « r » finale se prononce clairement)",
+                    "[my] avec un « r » totalement muet",
+                    "[muʁ] avec la voyelle « ou »",
+                    "[mœʁ] comme le verbe « meurt »"
+                ],
+                correctIndex: 0, // A
+                explanation: "Dans les adjectifs courts en « -ûr » comme « mûr » ou « sûr », la consonne finale « r » se prononce toujours clairement : [myʁ]."
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 3. LES 12 EXPRESSIONS COURANTES AVEC ILLUSTRATIONS SVG
+        // ---------------------------------------------------------
+        const expressionsData = [
+            {
+                id: 1,
+                fr: "Ne pas se valoir",
+                videoContext: "« Toutes les tartes au citron ne se valent pas. »",
+                en: "Not all be equal / vary in quality",
+                desc: "Indique que plusieurs choses d'une même catégorie n'ont pas toutes la même qualité ou le même intérêt.",
+                exampleFr: "Dans ce quartier, toutes les boulangeries ne se valent pas : celle du coin fait les meilleurs croissants.",
+                exampleEn: "In this neighborhood, not all bakeries are equal: the one on the corner makes the best croissants.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FEF9E6"/>
+                        <line x1="70" y1="18" x2="70" y2="66" stroke="#3B2E1E" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="36" y1="36" x2="104" y2="26" stroke="#2F6F4E" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="36" cy="46" r="10" fill="#D8CCB2"/>
+                        <circle cx="104" cy="36" r="12" fill="#EAB308" stroke="#D99B00" stroke-width="1.5"/>
+                        <path d="M99 36 L103 40 L110 32" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 2,
+                fr: "De génération en génération",
+                videoContext: "« Une recette que je tiens de génération en génération. »",
+                en: "From generation to generation",
+                desc: "Désigne un savoir-faire, une tradition ou un objet transmis des grands-parents aux parents puis aux enfants.",
+                exampleFr: "Ce cahier de recettes écrit à la main se transmet dans notre famille de génération en génération.",
+                exampleEn: "This handwritten recipe notebook has been passed down in our family from generation to generation.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EDF6F1"/>
+                        <circle cx="36" cy="42" r="11" fill="#3B2E1E"/>
+                        <circle cx="70" cy="42" r="11" fill="#2F6F4E"/>
+                        <circle cx="104" cy="42" r="11" fill="#EAB308"/>
+                        <path d="M49 42 H57 M83 42 H91" stroke="#3B2E1E" stroke-width="2" stroke-linecap="round"/>
+                        <polygon points="56,39 60,42 56,45" fill="#3B2E1E"/>
+                        <polygon points="90,39 94,42 90,45" fill="#3B2E1E"/>
+                      </svg>`
+            },
+            {
+                id: 3,
+                fr: "C'est une véritable chasse aux œufs",
+                videoContext: "En cherchant les citrons cachés sous les feuilles du jardin.",
+                en: "It's a real Easter egg hunt / scavenger hunt",
+                desc: "S'emploie avec humour lorsqu'il faut fouiller partout pour retrouver des objets cachés ou dispersés.",
+                exampleFr: "Retrouver mes clés dans ce grand sac à dos, c'est une véritable chasse aux œufs chaque matin !",
+                exampleEn: "Finding my keys in this huge backpack is a real scavenger hunt every morning!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FEF9E6"/>
+                        <ellipse cx="48" cy="48" rx="10" ry="13" fill="#EAB308" stroke="#3B2E1E" stroke-width="1.5"/>
+                        <path d="M30 56 Q48 34 66 56" fill="#2F6F4E"/>
+                        <circle cx="88" cy="38" r="13" fill="#FFFFFF" stroke="#3B2E1E" stroke-width="2.2"/>
+                        <line x1="97" y1="48" x2="108" y2="59" stroke="#C84B31" stroke-width="3.5" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 4,
+                fr: "Allons-y !",
+                videoContext: "Pour lancer chaque étape de la préparation en cuisine.",
+                en: "Let's go! / Let's do it!",
+                desc: "Exclamation dynamique et enthousiaste pour commencer immédiatement une activité.",
+                exampleFr: "Tout le monde a mis son tablier et les ingrédients sont prêts ? Alors allons-y !",
+                exampleEn: "Everyone has put on their apron and the ingredients are ready? Then let's go!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EDF6F1"/>
+                        <circle cx="70" cy="42" r="23" fill="#2F6F4E"/>
+                        <polygon points="64,31 83,42 64,53" fill="#EAB308"/>
+                      </svg>`
+            },
+            {
+                id: 5,
+                fr: "On verra bien",
+                videoContext: "À propos du résultat de la cuisson ou de la quantité de jus.",
+                en: "We'll see / Time will tell",
+                desc: "Exprime une attitude détendue et confiante face à un résultat qu'on ne peut pas encore prévoir.",
+                exampleFr: "Je ne sais pas s'il va pleuvoir cet après-midi pour le pique-nique, on verra bien !",
+                exampleEn: "I don't know if it's going to rain this afternoon for the picnic, we'll see!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#F7F3EA"/>
+                        <path d="M34 42 Q70 18 106 42 Q70 66 34 42 Z" fill="#FFFFFF" stroke="#3B2E1E" stroke-width="2"/>
+                        <circle cx="70" cy="42" r="9" fill="#2F6F4E"/>
+                        <circle cx="73" cy="39" r="3" fill="#FFFFFF"/>
+                      </svg>`
+            },
+            {
+                id: 6,
+                fr: "Tant pis pour vous",
+                videoContext: "« C'est dommage que vous ne puissiez pas sentir... tant pis pour vous ! »",
+                en: "Too bad for you / Your loss",
+                desc: "Formule taquine pour dire que quelqu'un manque une belle occasion ou un plaisir.",
+                exampleFr: "Tu refuses une part de tarte au citron maison ? Tant pis pour toi, il n'en restera plus ce soir !",
+                exampleEn: "You're turning down a slice of homemade lemon tart? Too bad for you, there won't be any left tonight!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDF1EE"/>
+                        <circle cx="70" cy="42" r="21" fill="#FFFFFF" stroke="#C84B31" stroke-width="2"/>
+                        <circle cx="63" cy="37" r="2.2" fill="#3B2E1E"/>
+                        <circle cx="77" cy="37" r="2.2" fill="#3B2E1E"/>
+                        <path d="M62 49 Q70 55 78 49" fill="none" stroke="#C84B31" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 7,
+                fr: "Tout me va",
+                videoContext: "Quand Aurélie laisse sa mère choisir les livres ou les étapes.",
+                en: "Anything works for me / I'm fine with anything",
+                desc: "Montre qu'on s'adapte volontiers et que toutes les options proposées nous conviennent.",
+                exampleFr: "Thé glacé ou citronnade fraîche en terrasse ? Tout me va, choisis ce que tu préfères !",
+                exampleEn: "Iced tea or fresh lemonade on the terrace? Anything works for me, choose whichever you prefer!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EDF6F1"/>
+                        <rect x="44" y="20" width="52" height="44" rx="10" fill="#FFFFFF" stroke="#2F6F4E" stroke-width="2"/>
+                        <path d="M56 36 L61 41 L71 31" fill="none" stroke="#2F6F4E" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M56 50 L61 55 L71 45" fill="none" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="76" y1="36" x2="86" y2="36" stroke="#3B2E1E" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="76" y1="50" x2="86" y2="50" stroke="#3B2E1E" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 8,
+                fr: "Se rendre compte (de)",
+                videoContext: "Quand Marion comprend que la presqu'île est à Tahiti et non à Montréal.",
+                en: "To realize",
+                desc: "Prendre soudainement conscience d'une réalité, d'une erreur ou d'une situation.",
+                exampleFr: "En arrivant à la gare, je me suis rendu compte que j'avais oublié mon livre sur la table.",
+                exampleEn: "When I arrived at the station, I realized that I had left my book on the table.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FEF9E6"/>
+                        <path d="M56 46 C50 40 50 26 60 20 C66 16 74 16 80 20 C90 26 90 40 84 46 L80 54 H60 Z" fill="#EAB308" stroke="#3B2E1E" stroke-width="1.8"/>
+                        <rect x="62" y="56" width="16" height="6" rx="2" fill="#3B2E1E"/>
+                        <line x1="70" y1="8" x2="70" y2="13" stroke="#D99B00" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="42" y1="24" x2="47" y2="27" stroke="#D99B00" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="98" y1="24" x2="93" y2="27" stroke="#D99B00" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 9,
+                fr: "Du bout des doigts",
+                videoContext: "Pour sabler le beurre et la farine sans réchauffer la pâte.",
+                en: "With one's fingertips",
+                desc: "Avec délicatesse et légèreté, en utilisant uniquement l'extrémité des doigts.",
+                exampleFr: "Pour réussir une bonne pâte sablée, travaille toujours le beurre et la farine du bout des doigts.",
+                exampleEn: "To make a great shortcrust pastry, always work the butter and flour with your fingertips.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#F7F3EA"/>
+                        <path d="M54 20 V44 M64 16 V44 M74 18 V44 M84 24 V46" stroke="#3B2E1E" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="54" cy="56" r="2.2" fill="#EAB308"/>
+                        <circle cx="66" cy="60" r="2.5" fill="#D99B00"/>
+                        <circle cx="78" cy="55" r="2" fill="#EAB308"/>
+                        <circle cx="60" cy="66" r="2" fill="#2F6F4E"/>
+                        <circle cx="74" cy="65" r="2.3" fill="#D99B00"/>
+                      </svg>`
+            },
+            {
+                id: 10,
+                fr: "Être pris dans une histoire",
+                videoContext: "En évoquant les romans captivants de Joseph Kessel et Jack London.",
+                en: "To be engrossed / hooked in a story",
+                desc: "Être tellement captivé par un livre ou un récit qu'on en oublie le temps qui passe.",
+                exampleFr: "J'ai commencé ce roman hier soir et j'étais tellement pris dans l'histoire que j'ai lu jusqu'à deux heures du matin.",
+                exampleEn: "I started this novel last night and I was so engrossed in the story that I read until two in the morning.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EDF6F1"/>
+                        <path d="M36 58 L70 50 L104 58 V28 L70 20 L36 28 Z" fill="#FFFFFF" stroke="#2F6F4E" stroke-width="2.2" stroke-linejoin="round"/>
+                        <line x1="70" y1="20" x2="70" y2="50" stroke="#2F6F4E" stroke-width="2"/>
+                        <path d="M84 14 L86 19 L91 21 L86 23 L84 28 L82 23 L77 21 L82 19 Z" fill="#EAB308"/>
+                      </svg>`
+            },
+            {
+                id: 11,
+                fr: "Au frais",
+                videoContext: "Laisser reposer la pâte au réfrigérateur avant de l'étaler.",
+                en: "In a cool place / in the fridge",
+                desc: "Dans un endroit frais ou au réfrigérateur pour conserver un aliment ou raffermir une pâte.",
+                exampleFr: "Mets la pâte sablée trente minutes au frais avant de l'étaler, elle sera beaucoup plus facile à travailler.",
+                exampleEn: "Put the shortcrust dough in the fridge for thirty minutes before rolling it out; it will be much easier to work with.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EFF6FF"/>
+                        <line x1="70" y1="18" x2="70" y2="66" stroke="#2F6F4E" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="46" y1="42" x2="94" y2="42" stroke="#2F6F4E" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="53" y1="25" x2="87" y2="59" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="87" y1="25" x2="53" y2="59" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 12,
+                fr: "Ne pas lésiner sur (quelque chose)",
+                videoContext: "« On ne lésine pas sur la crème au citron ! »",
+                en: "Not to skimp on (something)",
+                desc: "Utiliser une quantité abondante et généreuse d'un ingrédient ou d'un moyen.",
+                exampleFr: "Pour un dessert vraiment gourmand, Mamounette ne lésine jamais sur la vanille de Tahiti.",
+                exampleEn: "For a truly indulgent dessert, Mamounette never skimps on Tahitian vanilla.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FEF9E6"/>
+                        <path d="M36 52 H104 L96 64 H44 Z" fill="#D99B00"/>
+                        <path d="M38 52 Q54 32 70 44 Q86 30 102 52 Z" fill="#EAB308"/>
+                        <circle cx="70" cy="24" r="4" fill="#2F6F4E"/>
+                      </svg>`
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 4. DIALOGUE INSPIRÉ DE LA VIDÉO ("Un dimanche matin chez Mamounette")
+        // ---------------------------------------------------------
+        const dialogueLines = [
+            {
+                speaker: "Aurélie",
+                role: "aurelie",
+                fr: "Bonjour maman ! Tu sais, j'ai goûté plein de desserts en voyage, mais <span class='expr-highlight' data-expr='1'>toutes les tartes au citron ne se valent pas</span>. Rien ne remplace la tienne !",
+                en: "Good morning Mom! You know, I've tasted plenty of desserts while traveling, but not all lemon tarts are equal. Nothing beats yours!",
+                plain: "Bonjour maman ! Tu sais, j'ai goûté plein de desserts en voyage, mais toutes les tartes au citron ne se valent pas. Rien ne remplace la tienne !"
+            },
+            {
+                speaker: "Marion",
+                role: "marion",
+                fr: "Merci ma chérie ! C'est une recette que je tiens <span class='expr-highlight' data-expr='2'>de génération en génération</span>. Tiens, va ramasser les citrons tombés sous l'arbre avec ton frère : dans les hautes herbes, <span class='expr-highlight' data-expr='3'>c'est une véritable chasse aux œufs</span> !",
+                en: "Thank you sweetheart! It's a recipe I've had from generation to generation. Here, go gather the lemons that fell under the tree with your brother: in the tall grass, it's a real Easter egg hunt!",
+                plain: "Merci ma chérie ! C'est une recette que je tiens de génération en génération. Tiens, va ramasser les citrons tombés sous l'arbre avec ton frère : dans les hautes herbes, c'est une véritable chasse aux œufs !"
+            },
+            {
+                speaker: "Lucas",
+                role: "lucas",
+                fr: "<span class='expr-highlight' data-expr='4'>Allons-y !</span> J'ai déjà pris le panier. Tu crois qu'on en trouvera assez pour faire deux tartes aujourd'hui ?",
+                en: "Let's go! I already grabbed the basket. Do you think we'll find enough to make two tarts today?",
+                plain: "Allons-y ! J'ai déjà pris le panier. Tu crois qu'on en trouvera assez pour faire deux tartes aujourd'hui ?"
+            },
+            {
+                speaker: "Aurélie",
+                role: "aurelie",
+                fr: "<span class='expr-highlight' data-expr='5'>On verra bien</span> en fouillant sous les feuilles ! Et si les voisins n'ont pas envie de goûter notre création ce soir, <span class='expr-highlight' data-expr='6'>tant pis pour eux</span> !",
+                en: "We'll see once we search under the leaves! And if the neighbors don't feel like tasting our creation tonight, too bad for them!",
+                plain: "On verra bien en fouillant sous les feuilles ! Et si les voisins n'ont pas envie de goûter notre création ce soir, tant pis pour eux !"
+            },
+            {
+                speaker: "Marion",
+                role: "marion",
+                fr: "Super, vous en avez récolté six bien parfumés ! Vous préférez que je commence par le <em>lemon curd</em> ou par la pâte sablée ?",
+                en: "Great, you gathered six very fragrant ones! Do you prefer that I start with the lemon curd or with the shortcrust pastry?",
+                plain: "Super, vous en avez récolté six bien parfumés ! Vous préférez que je commence par le lemon curd ou par la pâte sablée ?"
+            },
+            {
+                speaker: "Lucas",
+                role: "lucas",
+                fr: "<span class='expr-highlight' data-expr='7'>Tout me va</span>, maman ! En coupant le citron, je viens de <span class='expr-highlight' data-expr='8'>me rendre compte</span> que l'odeur de la vanille de Tahiti avec le zeste est incroyable.",
+                en: "Anything works for me, Mom! While cutting the lemon, I just realized how incredible the scent of Tahitian vanilla with the zest is.",
+                plain: "Tout me va, maman ! En coupant le citron, je viens de me rendre compte que l'odeur de la vanille de Tahiti avec le zeste est incroyable."
+            },
+            {
+                speaker: "Marion",
+                role: "marion",
+                fr: "Maintenant, sablons la farine et le beurre <span class='expr-highlight' data-expr='9'>du bout des doigts</span>. Pendant que la pâte reposera trente minutes <span class='expr-highlight' data-expr='11'>au frais</span>, je vous raconterai la fin du roman de Kessel : hier soir, j'étais tellement <span class='expr-highlight' data-expr='10'>prise dans l'histoire</span> que j'ai failli oublier l'heure !",
+                en: "Now, let's rub the flour and butter together with our fingertips. While the dough rests for thirty minutes in the fridge, I'll tell you the end of Kessel's novel: last night, I was so engrossed in the story that I almost lost track of time!",
+                plain: "Maintenant, sablons la farine et le beurre du bout des doigts. Pendant que la pâte reposera trente minutes au frais, je vous raconterai la fin du roman de Kessel : hier soir, j'étais tellement prise dans l'histoire que j'ai failli oublier l'heure !"
+            },
+            {
+                speaker: "Aurélie",
+                role: "aurelie",
+                fr: "Génial ! Et au moment de garnir le fond de tarte cuit à blanc, promis, <span class='expr-highlight' data-expr='12'>on ne lésine pas sur</span> la crème au citron !",
+                en: "Awesome! And when it's time to fill the blind-baked tart crust, I promise, we won't skimp on the lemon curd!",
+                plain: "Génial ! Et au moment de garnir le fond de tarte cuit à blanc, promis, on ne lésine pas sur la crème au citron !"
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // ÉTAT DE L'APPLICATION
+        // ---------------------------------------------------------
+        let qcmState = {}; // { questionId: chosenIndex }
+        let currentCategory = 'all';
+        let individualExprEn = {}; // { exprId: boolean }
+        let showDialogueEnglish = false;
+        let audioPlaying = false;
+
+        // ---------------------------------------------------------
+        // INITIALISATION AU CHARGEMENT
+        // ---------------------------------------------------------
+        window.onload = function () {
+            renderChapters();
+            renderQcm();
+            renderExpressions();
+            renderDialogue();
+            setupDialogueHighlightEvents();
+        };
+
+        // ---------------------------------------------------------
+        // SECTION 1 : CHAPITRES VIDÉO
+        // ---------------------------------------------------------
+        function renderChapters() {
+            const container = document.getElementById('chapters-container');
+            container.innerHTML = videoChapters.map(ch => `
+                <button onclick="jumpToChapter(${ch.seconds})" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-hazelnut-light hover:bg-lemon-light border border-sand hover:border-lemon text-left transition-all group cursor-pointer">
+                    <span class="px-2.5 py-1 rounded-xl bg-tahiti text-white font-mono text-xs font-bold shrink-0 group-hover:bg-lemon group-hover:text-hazelnut transition-colors">
+                        ${ch.time}
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold text-hazelnut leading-snug">
+                        ${ch.num}) ${ch.title}
+                    </span>
+                    <i class="ph-fill ph-play-circle text-lg text-tahiti/60 group-hover:text-tahiti ml-auto shrink-0"></i>
+                </button>
+            `).join('');
+        }
+
+        function jumpToChapter(seconds) {
+            const iframe = document.getElementById('yt-player');
+            iframe.src = `https://www.youtube.com/embed/fTxTgMItvlM?start=${seconds}&autoplay=1&enablejsapi=1&rel=0`;
+        }
+
+        // ---------------------------------------------------------
+        // SECTION 2 : QCM INTERACTIF
+        // ---------------------------------------------------------
+        function renderQcm() {
+            const container = document.getElementById('qcm-list');
+            const letters = ['A', 'B', 'C', 'D'];
+            const filtered = currentCategory === 'all'
+                ? qcmData
+                : qcmData.filter(item => item.category === currentCategory);
+
+            container.innerHTML = filtered.map(q => {
+                const chosen = qcmState[q.id];
+                const answered = chosen !== undefined;
+                const isRight = chosen === q.correctIndex;
+
+                let cardBorder = 'border-sand';
+                if (answered) {
+                    cardBorder = isRight
+                        ? 'border-tahiti ring-1 ring-tahiti/30'
+                        : 'border-terracotta ring-1 ring-terracotta/30';
+                }
+
+                return `
+                    <article class="bg-white rounded-3xl p-5 sm:p-7 border ${cardBorder} card-notebook transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-hazelnut-light border border-sand text-hazelnut">
+                                    Question ${q.id} / 20
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-tahiti-light text-tahiti border border-tahiti-border">
+                                    ${q.categoryLabel}
+                                </span>
+                            </div>
+                            ${answered ? `
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold ${isRight ? 'text-tahiti' : 'text-terracotta'}">
+                                    <i class="ph-fill ${isRight ? 'ph-check-circle' : 'ph-x-circle'} text-base"></i>
+                                    ${isRight ? 'Exact ! Bonne réponse' : 'Réponse incorrecte'}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <h3 class="font-bold text-base sm:text-lg text-hazelnut mb-4 leading-snug">
+                            ${q.question}
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${q.options.map((opt, idx) => {
+                                let btnClass = "bg-hazelnut-light/70 hover:bg-lemon-light border-sand hover:border-lemon text-hazelnut";
+                                let badgeClass = "bg-white border border-sand text-hazelnut";
+                                let statusIcon = "";
+
+                                if (answered) {
+                                    if (idx === q.correctIndex) {
+                                        btnClass = "bg-tahiti-light border-tahiti text-tahiti-dark font-semibold";
+                                        badgeClass = "bg-tahiti text-white border-tahiti";
+                                        statusIcon = `<i class="ph-bold ph-check text-tahiti text-lg ml-auto shrink-0"></i>`;
+                                    } else if (idx === chosen) {
+                                        btnClass = "bg-terracotta-light border-terracotta text-terracotta";
+                                        badgeClass = "bg-terracotta text-white border-terracotta";
+                                        statusIcon = `<i class="ph-bold ph-x text-terracotta text-lg ml-auto shrink-0"></i>`;
+                                    } else {
+                                        btnClass = "bg-hazelnut-light/40 border-sand/60 text-hazelnut-muted/60 opacity-75";
+                                        badgeClass = "bg-hazelnut-light text-hazelnut-muted/60 border-sand/60";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="answerQuestion(${q.id}, ${idx})" ${answered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border transition-all flex items-center gap-3 ${btnClass} ${!answered ? 'cursor-pointer active:scale-[0.99]' : 'cursor-default'}">
+                                        <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${badgeClass}">
+                                            ${letters[idx]}
+                                        </span>
+                                        <span class="text-sm leading-snug">${opt}</span>
+                                        ${statusIcon}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${answered ? `
+                            <div class="mt-4 p-4 rounded-2xl bg-lemon-light border border-lemon-border flex items-start gap-3 animate-fade-slide">
+                                <i class="ph-fill ph-sparkle text-xl text-lemon shrink-0 mt-0.5"></i>
+                                <div class="text-xs sm:text-sm text-hazelnut leading-relaxed">
+                                    <strong class="text-tahiti">Réponse ${letters[q.correctIndex]} —</strong> ${q.explanation}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+
+            refreshQcmStats();
+            refreshCategoryTabs();
+        }
+
+        function answerQuestion(qId, optionIndex) {
+            if (qcmState[qId] !== undefined) return;
+            qcmState[qId] = optionIndex;
+            renderQcm();
+        }
+
+        function filterQcm(cat) {
+            currentCategory = cat;
+            renderQcm();
+        }
+
+        function refreshCategoryTabs() {
+            const categories = ['all', 'comprehension', 'vocabulaire', 'grammaire', 'prononciation'];
+            categories.forEach(cat => {
+                const btn = document.getElementById(`tab-${cat}`);
+                if (!btn) return;
+                if (cat === currentCategory) {
+                    btn.className = "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-tahiti bg-tahiti text-white shadow-xs transition-all flex items-center justify-between cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-sand bg-hazelnut-light hover:border-lemon text-hazelnut transition-all flex items-center justify-between cursor-pointer";
+                }
+            });
+        }
+
+        function refreshQcmStats() {
+            let totalRight = 0;
+            const totalAnswered = Object.keys(qcmState).length;
+            const catCounts = { comprehension: 0, vocabulaire: 0, grammaire: 0, prononciation: 0 };
+
+            qcmData.forEach(q => {
+                if (qcmState[q.id] === q.correctIndex) {
+                    totalRight++;
+                    catCounts[q.category]++;
+                }
+            });
+
+            document.getElementById('qcm-score-text').textContent = `${totalRight} / 20`;
+            document.getElementById('nav-score-pill').textContent = `${totalRight}/20`;
+            document.getElementById('qcm-progress-label').textContent = `${totalAnswered} question${totalAnswered > 1 ? 's' : ''} répondue${totalAnswered > 1 ? 's' : ''} sur 20`;
+
+            const pct = Math.round((totalAnswered / 20) * 100);
+            document.getElementById('qcm-progress-pct').textContent = `${pct} %`;
+            document.getElementById('qcm-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('score-all').textContent = `${totalRight}/20`;
+            document.getElementById('score-comprehension').textContent = `${catCounts.comprehension}/5`;
+            document.getElementById('score-vocabulaire').textContent = `${catCounts.vocabulaire}/5`;
+            document.getElementById('score-grammaire').textContent = `${catCounts.grammaire}/5`;
+            document.getElementById('score-prononciation').textContent = `${catCounts.prononciation}/5`;
+        }
+
+        function resetQcm() {
+            qcmState = {};
+            renderQcm();
+        }
+
+        // ---------------------------------------------------------
+        // SECTION 3 : 12 EXPRESSIONS COURANTES
+        // ---------------------------------------------------------
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressionsData.map(exp => {
+                const isEnVisible = !!individualExprEn[exp.id];
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden border border-sand card-notebook flex flex-col justify-between transition-all hover:border-lemon">
+                        <div>
+                            <!-- Illustration SVG -->
+                            <div class="h-32 w-full bg-hazelnut-light border-b border-sand p-3 flex items-center justify-center relative">
+                                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white border border-sand text-hazelnut">
+                                    #${exp.id}
+                                </span>
+                                <div class="w-40 h-24">
+                                    ${exp.svg}
+                                </div>
+                            </div>
+
+                            <!-- Corps de la carte -->
+                            <div class="p-5 pb-3 space-y-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="font-display font-bold text-lg text-hazelnut leading-snug">
+                                        ${exp.fr}
+                                    </h3>
+                                    <button onclick="toggleSingleExprEn(${exp.id})" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${isEnVisible ? 'bg-tahiti text-white border-tahiti' : 'bg-lemon-light text-hazelnut border-lemon-border hover:bg-lemon-bright'}">
+                                        ${isEnVisible ? 'Masquer EN' : 'Traduire en anglais'}
+                                    </button>
+                                </div>
+
+                                <p class="text-[11px] font-medium text-tahiti bg-tahiti-light/70 px-2.5 py-1 rounded-lg border border-tahiti-border/60">
+                                    Vidéo : ${exp.videoContext}
+                                </p>
+
+                                ${isEnVisible ? `
+                                    <p class="text-xs font-bold italic text-tahiti bg-tahiti-light px-2.5 py-1.5 rounded-lg animate-fade-slide">
+                                        EN : ${exp.en}
+                                    </p>
+                                ` : ''}
+
+                                <p class="text-xs sm:text-sm text-hazelnut-muted leading-relaxed">
+                                    ${exp.desc}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Exemple concret de la vie de tous les jours -->
+                        <div class="px-5 pb-5">
+                            <div class="p-3.5 rounded-2xl bg-hazelnut-light border border-sand space-y-1.5">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-lemon flex items-center gap-1">
+                                    <i class="ph-fill ph-chat-circle-dots"></i> Vie de tous les jours
+                                </span>
+                                <p class="text-xs sm:text-sm text-hazelnut font-medium leading-relaxed">
+                                    « ${exp.exampleFr} »
+                                </p>
+                                ${isEnVisible ? `
+                                    <p class="pt-1.5 border-t border-sand text-xs italic text-hazelnut-muted leading-relaxed animate-fade-slide">
+                                        "${exp.exampleEn}"
+                                    </p>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleSingleExprEn(id) {
+            individualExprEn[id] = !individualExprEn[id];
+            syncAllEnglishLabels();
+            renderExpressions();
+        }
+
+        function toggleAllExpressionsEn() {
+            const allOn = expressionsData.every(e => individualExprEn[e.id]);
+            const nextState = !allOn;
+            expressionsData.forEach(e => {
+                individualExprEn[e.id] = nextState;
+            });
+            syncAllEnglishLabels();
+            renderExpressions();
+        }
+
+        // ---------------------------------------------------------
+        // SECTION 4 : DIALOGUE & AUDIO (WEB SPEECH API)
+        // ---------------------------------------------------------
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, idx) => {
+                let bubbleStyle = 'bg-tahiti-light/55 border-tahiti-border mr-auto';
+                let badgeStyle = 'bg-tahiti text-white';
+
+                if (line.role === 'marion') {
+                    bubbleStyle = 'bg-lemon-light/75 border-lemon-border ml-auto';
+                    badgeStyle = 'bg-lemon text-hazelnut';
+                } else if (line.role === 'lucas') {
+                    bubbleStyle = 'bg-terracotta-light/60 border-terracotta-border mr-auto';
+                    badgeStyle = 'bg-terracotta text-white';
+                }
+
+                return `
+                    <div id="line-card-${idx}" class="max-w-3xl ${bubbleStyle} p-4 sm:p-5 rounded-3xl border transition-all duration-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-3 py-0.5 rounded-full text-xs font-bold ${badgeStyle}">
+                                ${line.speaker}
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-hazelnut leading-relaxed">
+                            ${line.fr}
+                        </p>
+                        ${showDialogueEnglish ? `
+                            <p class="mt-3 pt-2.5 border-t border-sand text-xs sm:text-sm italic text-hazelnut-muted leading-relaxed animate-fade-slide">
+                                <span class="not-italic font-bold text-tahiti mr-1">EN :</span> ${line.en}
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleDialogueEn() {
+            showDialogueEnglish = !showDialogueEnglish;
+            syncAllEnglishLabels();
+            renderDialogue();
+        }
+
+        function toggleGlobalEnglish() {
+            const allExprOn = expressionsData.every(e => individualExprEn[e.id]);
+            const target = !(allExprOn && showDialogueEnglish);
+
+            expressionsData.forEach(e => {
+                individualExprEn[e.id] = target;
+            });
+            showDialogueEnglish = target;
+
+            syncAllEnglishLabels();
+            renderExpressions();
+            renderDialogue();
+        }
+
+        function syncAllEnglishLabels() {
+            const allExprOn = expressionsData.every(e => individualExprEn[e.id]);
+            const bothOn = allExprOn && showDialogueEnglish;
+
+            document.getElementById('all-expr-en-label').textContent = allExprOn
+                ? "Masquer toutes les traductions EN"
+                : "Afficher toutes les traductions EN";
+
+            document.getElementById('dialogue-en-label').textContent = showDialogueEnglish
+                ? "Masquer la traduction anglaise"
+                : "Afficher la traduction anglaise";
+
+            document.getElementById('global-lang-label').textContent = bothOn
+                ? "Masquer les traductions EN"
+                : "Afficher les traductions EN";
+
+            document.getElementById('global-lang-label-mob').textContent = bothOn
+                ? "Masquer EN"
+                : "FR / EN";
+        }
+
+        // Lecture vocale française via speechSynthesis
+        function playDialogueAudio() {
+            if (!('speechSynthesis' in window)) return;
+            stopDialogueAudio();
+
+            audioPlaying = true;
+            document.getElementById('btn-play-audio').classList.add('hidden');
+            document.getElementById('btn-stop-audio').classList.remove('hidden');
+
+            let idx = 0;
+
+            function speakLine() {
+                if (!audioPlaying || idx >= dialogueLines.length) {
+                    stopDialogueAudio();
+                    return;
+                }
+
+                document.querySelectorAll('[id^="line-card-"]').forEach(el => {
+                    el.classList.remove('speaking-active');
+                });
+
+                const currentEl = document.getElementById(`line-card-${idx}`);
+                if (currentEl) {
+                    currentEl.classList.add('speaking-active');
+                    currentEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                const utter = new SpeechSynthesisUtterance(dialogueLines[idx].plain);
+                utter.lang = 'fr-FR';
+                utter.rate = 0.96;
+
+                if (dialogueLines[idx].role === 'aurelie') utter.pitch = 1.12;
+                else if (dialogueLines[idx].role === 'marion') utter.pitch = 1.0;
+                else utter.pitch = 0.88;
+
+                utter.onend = function () {
+                    idx++;
+                    speakLine();
+                };
+                utter.onerror = function () {
+                    stopDialogueAudio();
+                };
+
+                window.speechSynthesis.speak(utter);
+            }
+
+            speakLine();
+        }
+
+        function stopDialogueAudio() {
+            audioPlaying = false;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.querySelectorAll('[id^="line-card-"]').forEach(el => {
+                el.classList.remove('speaking-active');
+            });
+            document.getElementById('btn-play-audio').classList.remove('hidden');
+            document.getElementById('btn-stop-audio').classList.add('hidden');
+        }
+
+        // Infobulle interactive sur les expressions du dialogue
+        let toastTimer = null;
+        function setupDialogueHighlightEvents() {
+            document.getElementById('dialogue-container').addEventListener('click', function (e) {
+                const badge = e.target.closest('.expr-highlight');
+                if (!badge) return;
+
+                const exprId = parseInt(badge.getAttribute('data-expr'), 10);
+                const found = expressionsData.find(item => item.id === exprId);
+                if (!found) return;
+
+                document.getElementById('toast-fr').textContent = found.fr;
+                document.getElementById('toast-en').textContent = `EN : ${found.en}`;
+                document.getElementById('toast-ex').textContent = `Exemple : « ${found.exampleFr} »`;
+
+                const toast = document.getElementById('expr-toast');
+                toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(closeExprToast, 6500);
+            });
+        }
+
+        function closeExprToast() {
+            const toast = document.getElementById('expr-toast');
+            toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }
+    </script>
+</body>
+</html>
