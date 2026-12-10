@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marseille, ça craint vraiment ? — Micro-trottoir & Français authentique</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        sand: {
+                            DEFAULT: '#FAF6F0',
+                            border: '#E5DDD0',
+                            muted: '#F2ECE1'
+                        },
+                        limestone: '#FFFFFF',
+                        med: {
+                            DEFAULT: '#0E5A8A',
+                            dark: '#094063',
+                            light: '#EBF4FA',
+                            border: '#B8D7EC'
+                        },
+                        terracotta: {
+                            DEFAULT: '#D95D39',
+                            dark: '#B54727',
+                            light: '#FDEEE9',
+                            border: '#F3C1B2'
+                        },
+                        olive: {
+                            DEFAULT: '#2E7D5B',
+                            light: '#EAF5F0',
+                            border: '#B5DEC9'
+                        },
+                        sun: {
+                            DEFAULT: '#D49A2A',
+                            light: '#FCF5E6',
+                            border: '#EED69E'
+                        },
+                        ink: {
+                            DEFAULT: '#1E293B',
+                            muted: '#526071'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF6F0;
+            color: #1E293B;
+            background-image: radial-gradient(#DFD5C5 0.85px, transparent 0.85px);
+            background-size: 26px 26px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C9BFA9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0E5A8A;
+        }
+        .card-med {
+            box-shadow: 0 8px 24px -6px rgba(14, 90, 138, 0.08), 0 2px 6px -1px rgba(30, 41, 59, 0.04);
+        }
+        /* Surlignage cliquable des 12 expressions dans le dialogue */
+        .expr-highlight {
+            background-color: #FCF5E6;
+            border-bottom: 2px solid #D49A2A;
+            color: #094063;
+            padding: 0.08rem 0.35rem;
+            border-radius: 0.35rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .expr-highlight:hover {
+            background-color: #FDE68A;
+            color: #D95D39;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-slide {
+            animation: fadeSlide 0.25s ease-out forwards;
+        }
+        /* Réplique en cours de lecture vocale */
+        .speaking-active {
+            box-shadow: 0 0 0 3px rgba(14, 90, 138, 0.28);
+            border-color: #0E5A8A !important;
+            transform: scale(1.008);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sun selection:text-white">
+
+    <!-- =========================================================
+         EN-TÊTE ÉDITORIAL & NAVIGATION FLUIDE
+         ========================================================= -->
+    <header class="sticky top-0 z-50 bg-sand/95 backdrop-blur-md border-b border-sand-border shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Identité de la leçon -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-med text-white flex items-center justify-center shrink-0 shadow-xs border border-med-dark">
+                        <i class="ph-fill ph-sun-horizon text-2xl text-sun"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-med bg-med-light border border-med-border px-2 py-0.5 rounded-md">
+                                Niveau B1–B2
+                            </span>
+                            <span class="text-xs text-ink-muted hidden sm:inline">Alexis J. • Carnet Méditerranée</span>
+                        </div>
+                        <h1 class="font-display font-bold text-sm sm:text-lg text-ink truncate">
+                            Marseille, ça craint vraiment ? — Micro-trottoir & Français authentique
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Ancres de navigation (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-1 bg-limestone border border-sand-border p-1 rounded-2xl" aria-label="Sections de la leçon">
+                    <a href="#section-video" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-ink hover:bg-med-light hover:text-med transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-video-camera text-base text-terracotta"></i>
+                        <span>1. Vidéo & Synthèse</span>
+                    </a>
+                    <a href="#section-qcm" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-ink hover:bg-med-light hover:text-med transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-check-circle text-base text-olive"></i>
+                        <span>2. QCM (20)</span>
+                        <span id="nav-score-pill" class="px-1.5 py-0.5 rounded-full bg-olive-light text-olive font-bold text-[11px]">0/20</span>
+                    </a>
+                    <a href="#section-expressions" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-ink hover:bg-med-light hover:text-med transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-cards text-base text-sun"></i>
+                        <span>3. 12 Expressions</span>
+                    </a>
+                    <a href="#section-dialogue" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-ink hover:bg-med-light hover:text-med transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-chats-teardrop text-base text-med"></i>
+                        <span>4. Dialogue</span>
+                    </a>
+                </nav>
+
+                <!-- Bouton de bascule globale FR / EN (Expressions & Dialogue uniquement) -->
+                <div class="shrink-0">
+                    <button onclick="toggleGlobalEnglish()" id="btn-global-lang" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-med hover:bg-med-dark text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer">
+                        <i class="ph-bold ph-translate text-base text-sun"></i>
+                        <span id="global-lang-label" class="hidden sm:inline">Afficher traductions EN</span>
+                        <span id="global-lang-label-mob" class="sm:hidden">FR / EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CONTENU PRINCIPAL
+         ========================================================= -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
+
+        <!-- =====================================================
+             SECTION 1 : VIDÉO YOUTUBE, CHAPITRES & FICHE SYNTHÈSE
+             ===================================================== -->
+        <section id="section-video" class="scroll-mt-24 space-y-6">
+            <!-- Bandeau éditorial & Fiche synthèse des témoignages -->
+            <div class="bg-limestone rounded-3xl p-6 sm:p-8 border border-sand-border card-med relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-med-light rounded-full pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-3xl">
+                        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-terracotta-light border border-terracotta-border text-terracotta text-xs font-bold">
+                            <i class="ph-fill ph-compass text-base"></i>
+                            <span>Micro-trottoir sur le Vieux-Port • Chaîne Alexis J.</span>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-tight">
+                            MARSEILLE ÇA CRAINT VRAIMENT ? Témoignages sur place !
+                        </h2>
+                        <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+                            Entre clichés médiatiques, accueil chaleureux du Sud, passion pour l'Olympique de Marseille et conseils pratiques aux nouveaux arrivants : Alexis donne la parole aux habitants et aux visiteurs sur le Vieux-Port pour démêler le vrai du faux.
+                        </p>
+                    </div>
+
+                    <!-- Fiche synthèse des témoignages -->
+                    <div class="bg-sand-muted border border-sand-border rounded-2xl p-4 sm:p-5 lg:w-96 shrink-0 space-y-2.5">
+                        <div class="flex items-center justify-between border-b border-sand-border pb-2">
+                            <span class="font-display font-bold text-sm text-ink flex items-center gap-1.5">
+                                <i class="ph-fill ph-clipboard-text text-med text-lg"></i>
+                                Synthèse des témoignages
+                            </span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-sun-light text-ink border border-sun-border">
+                                En bref
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-xs leading-relaxed text-ink">
+                            <li class="flex items-start gap-2">
+                                <span class="text-terracotta font-bold">•</span>
+                                <span><strong>Clichés vs Réalité :</strong> Les médias amplifient l'insécurité ; la grande majorité des quartiers est vivante et paisible.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-med font-bold">•</span>
+                                <span><strong>Identité & Fierté :</strong> Un attachement viscéral à la Bonne Mère, au soleil, à la mer et à l'OM.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-olive font-bold">•</span>
+                                <span><strong>Conseils clés :</strong> Garder du bon sens sur le sac, rester humble, lâcher prise et respecter les habitants.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lecteur YouTube 16:9 + 6 Chapitres temporels cliquables -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="relative w-full aspect-video rounded-3xl overflow-hidden bg-ink border border-sand-border shadow-md">
+                        <iframe
+                            id="yt-player"
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/V3ESU7XHPNU?enablejsapi=1&rel=0"
+                            title="MARSEILLE ÇA CRAINT VRAIMENT ? Témoignages sur place ! — Alexis J."
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-2 text-xs text-ink-muted">
+                        <span class="flex items-center gap-1.5">
+                            <i class="ph-fill ph-youtube-logo text-terracotta text-base"></i>
+                            <span>Vidéo originale : <strong>Alexis J.</strong> — <em>MARSEILLE ÇA CRAINT VRAIMENT ? Témoignages sur place !</em></span>
+                        </span>
+                        <a href="https://youtu.be/V3ESU7XHPNU" target="_blank" rel="noopener noreferrer" class="text-med hover:underline font-semibold flex items-center gap-1">
+                            <span>Ouvrir sur YouTube</span>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6 Chapitres temporels -->
+                <div class="lg:col-span-5 bg-limestone rounded-3xl p-5 sm:p-6 border border-sand-border card-med space-y-4">
+                    <div class="flex items-center justify-between border-b border-sand-border pb-3">
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-ink flex items-center gap-2">
+                            <i class="ph-fill ph-bookmark-simple text-terracotta text-2xl"></i>
+                            <span>Chapitres de la vidéo</span>
+                        </h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-med-light text-med border border-med-border">
+                            6 séquences
+                        </span>
+                    </div>
+                    <p class="text-xs text-ink-muted">
+                        Clique sur un repère temporel pour lancer directement le passage correspondant :
+                    </p>
+                    <div id="chapters-container" class="space-y-2.5">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 2 : QCM INTERACTIF (20 QUESTIONS)
+             ===================================================== -->
+        <section id="section-qcm" class="scroll-mt-24 space-y-6">
+            <div class="bg-limestone rounded-3xl p-6 sm:p-8 border border-sand-border card-med space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-olive bg-olive-light px-2.5 py-1 rounded-md border border-olive-border">
+                            Évaluation complète
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-2">
+                            QCM Interactif — 20 Questions
+                        </h2>
+                        <p class="text-sm text-ink-muted mt-1">
+                            Compréhension, vocabulaire familier, grammaire et prononciation : clique sur une proposition pour obtenir la correction immédiate.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <div class="bg-sand-muted border border-sand-border rounded-2xl px-4 py-2.5 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-sun text-white flex items-center justify-center">
+                                <i class="ph-fill ph-medal text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] font-semibold uppercase text-ink-muted">Score actuel</span>
+                                <span id="qcm-score-text" class="font-bold text-lg text-ink">0 / 20</span>
+                            </div>
+                        </div>
+
+                        <button onclick="resetQcm()" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-terracotta-light hover:bg-terracotta text-terracotta hover:text-white border border-terracotta-border text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                            <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                            <span>Réinitialiser le QCM</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs font-semibold text-ink-muted">
+                        <span id="qcm-progress-label">0 question répondue sur 20</span>
+                        <span id="qcm-progress-pct">0 %</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-sand-muted border border-sand-border rounded-full overflow-hidden">
+                        <div id="qcm-progress-bar" class="h-full bg-olive rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Onglets de filtrage par catégorie -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    <button onclick="filterQcm('all')" id="tab-all" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Toutes (20)</span>
+                        <span id="score-all" class="text-xs font-bold">0/20</span>
+                    </button>
+                    <button onclick="filterQcm('comprehension')" id="tab-comprehension" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Compréhension (5)</span>
+                        <span id="score-comprehension" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="filterQcm('vocabulaire')" id="tab-vocabulaire" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Vocabulaire (5)</span>
+                        <span id="score-vocabulaire" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="filterQcm('grammaire')" id="tab-grammaire" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Grammaire (5)</span>
+                        <span id="score-grammaire" class="text-xs font-bold">0/5</span>
+                    </button>
+                    <button onclick="filterQcm('prononciation')" id="tab-prononciation" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer">
+                        <span>Prononciation (5)</span>
+                        <span id="score-prononciation" class="text-xs font-bold">0/5</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conteneur des 20 questions -->
+            <div id="qcm-list" class="space-y-4">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 3 : 12 EXPRESSIONS COURANTES DE LA VIDÉO
+             ===================================================== -->
+        <section id="section-expressions" class="scroll-mt-24 space-y-6">
+            <div class="bg-limestone rounded-3xl p-6 sm:p-8 border border-sand-border card-med flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-ink bg-sun-light px-2.5 py-1 rounded-md border border-sun-border">
+                        Français parlé & idiomatique
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-2">
+                        12 Expressions Courantes de la Vidéo
+                    </h2>
+                    <p class="text-sm text-ink-muted mt-1">
+                        Maîtrise les tournures authentiques entendues sur le Vieux-Port, accompagnées d'illustrations SVG et d'exemples du quotidien.
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <button onclick="toggleAllExpressionsEn()" id="btn-all-expr-en" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-sun-light hover:bg-sun text-ink hover:text-white text-xs sm:text-sm font-bold border border-sun-border transition-all cursor-pointer">
+                        <i class="ph-bold ph-translate text-base"></i>
+                        <span id="all-expr-en-label">Afficher toutes les traductions EN</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille de 12 cartes -->
+            <div id="expressions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 4 : DIALOGUE INSPIRÉ DE LA VIDÉO
+             ===================================================== -->
+        <section id="section-dialogue" class="scroll-mt-24 space-y-6">
+            <div class="bg-limestone rounded-3xl p-6 sm:p-8 border border-sand-border card-med space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-sand-border">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-med bg-med-light px-2.5 py-1 rounded-md border border-med-border">
+                            Mise en situation
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-2">
+                            Dialogue : « Café sur le Vieux-Port : premiers pas à Marseille »
+                        </h2>
+                        <p class="text-sm text-ink-muted mt-1">
+                            Alexis, tout juste arrivé de Lyon pour son nouveau travail, prend un café en terrasse avec Camille, Marseillaise pure souche, qui lui donne ses meilleurs conseils.
+                        </p>
+                    </div>
+
+                    <!-- Boutons d'action du dialogue -->
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button onclick="toggleDialogueEn()" id="btn-dialogue-en" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-med hover:bg-med-dark text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer">
+                            <i class="ph-bold ph-translate text-base"></i>
+                            <span id="dialogue-en-label">Afficher la traduction anglaise</span>
+                        </button>
+
+                        <button onclick="playDialogueAudio()" id="btn-play-audio" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sun-light hover:bg-sun text-ink hover:text-white border border-sun-border text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                            <i class="ph-fill ph-speaker-high text-base"></i>
+                            <span>Écouter le dialogue (FR)</span>
+                        </button>
+
+                        <button onclick="stopDialogueAudio()" id="btn-stop-audio" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-terracotta text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer">
+                            <i class="ph-fill ph-stop-circle text-base"></i>
+                            <span>Arrêter</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Légende des intervenants -->
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                    <span class="font-semibold text-ink-muted">Intervenants :</span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-med-light text-med font-semibold border border-med-border">
+                        <span class="w-2 h-2 rounded-full bg-med"></span> Alexis (nouvel arrivant lyonnais)
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-light text-terracotta font-semibold border border-terracotta-border">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span> Camille (Marseillaise pure souche)
+                    </span>
+                    <span class="text-xs text-ink-muted ml-auto hidden sm:inline">
+                        Clique sur une expression surlignée pour revoir sa définition.
+                    </span>
+                </div>
+
+                <!-- Liste des répliques -->
+                <div id="dialogue-container" class="space-y-4">
+                    <!-- Injecté par JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         PIED DE PAGE
+         ========================================================= -->
+    <footer class="border-t border-sand-border bg-limestone/90 py-6 px-4 text-center text-xs sm:text-sm text-ink-muted">
+        <p>
+            Leçon interactive de français inspirée de la vidéo <strong class="text-med">« MARSEILLE ÇA CRAINT VRAIMENT ? Témoignages sur place ! »</strong> — Chaîne <em>Alexis J.</em>
+        </p>
+    </footer>
+
+    <!-- Infobulle flottante au clic sur une expression dans le dialogue -->
+    <div id="expr-toast" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-ink text-sand p-4 rounded-2xl shadow-xl border border-sun flex items-start justify-between gap-3">
+            <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-sun">Expression de la vidéo</span>
+                <h4 id="toast-fr" class="font-display font-bold text-base text-white"></h4>
+                <p id="toast-en" class="text-xs italic text-sun-light"></p>
+                <p id="toast-ex" class="text-xs text-sand/90 leading-relaxed pt-0.5"></p>
+            </div>
+            <button onclick="closeExprToast()" class="text-sand/70 hover:text-white p-1 cursor-pointer" aria-label="Fermer">
+                <i class="ph-bold ph-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LOGIQUE JAVASCRIPT COMPLÈTE
+         ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. CHAPITRES TEMPORELS DE LA VIDÉO (6 SÉQUENCES)
+        // ---------------------------------------------------------
+        const videoChapters = [
+            {
+                num: 1,
+                time: "00:26",
+                seconds: 26,
+                title: "Le Vieux-Port : première rencontre et atmosphère"
+            },
+            {
+                num: 2,
+                time: "01:56",
+                seconds: 116,
+                title: "La meilleure ville au monde selon les Marseillais"
+            },
+            {
+                num: 3,
+                time: "03:07",
+                seconds: 187,
+                title: "Les clichés médiatiques face à la réalité quotidienne"
+            },
+            {
+                num: 4,
+                time: "05:22",
+                seconds: 322,
+                title: "La Bonne Mère & l'OM : les symboles sacrés"
+            },
+            {
+                num: 5,
+                time: "09:13",
+                seconds: 553,
+                title: "Une planète à part : identité et art de vivre"
+            },
+            {
+                num: 6,
+                time: "15:39",
+                seconds: 939,
+                title: "Conseils pour s'intégrer et bien vivre à Marseille"
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 2. QCM DE 20 QUESTIONS (ÉQUIRÉPARTITION STRICTE : 5 A, 5 B, 5 C, 5 D)
+        // Répartition :
+        // Q1:C(2), Q2:A(0), Q3:D(3), Q4:B(1), Q5:A(0),
+        // Q6:D(3), Q7:B(1), Q8:C(2), Q9:A(0), Q10:C(2),
+        // Q11:B(1), Q12:D(3), Q13:C(2), Q14:A(0), Q15:D(3),
+        // Q16:B(1), Q17:D(3), Q18:B(1), Q19:C(2), Q20:A(0)
+        // Total : A=5, B=5, C=5, D=5
+        // ---------------------------------------------------------
+        const qcmData = [
+            // --- COMPRÉHENSION (Q1–Q5) ---
+            {
+                id: 1,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quel constat principal ressort des témoignages recueillis par Alexis sur le Vieux-Port concernant la réputation de Marseille ?",
+                options: [
+                    "Tous les habitants conseillent aux touristes de quitter la ville avant la tombée de la nuit",
+                    "Les médias sous-estiment gravement les problèmes de circulation sur la Canebière",
+                    "Les médias amplifient les faits divers, alors que la vie quotidienne est bien plus paisible et conviviale",
+                    "Personne ne connaît l'existence du Vieux-Port en dehors de la région Provence-Alpes-Côte d'Azur"
+                ],
+                correctIndex: 2, // C
+                explanation: "Les personnes interrogées soulignent un grand décalage entre l'image anxiogène véhiculée par les chaînes d'information et la réalité chaleureuse du quotidien."
+            },
+            {
+                id: 2,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Selon les habitants interrogés, quels sont les deux grands emblèmes qui unissent tous les Marseillais ?",
+                options: [
+                    "Notre-Dame de la Garde (« la Bonne Mère ») et l'Olympique de Marseille (l'OM)",
+                    "La tour Eiffel et le festival de cinéma de Cannes",
+                    "Les Alpes enneigées et les vignobles de Bourgogne",
+                    "Le château de Versailles et le musée du Louvre"
+                ],
+                correctIndex: 0, // A
+                explanation: "La basilique Notre-Dame de la Garde (affectueusement appelée la Bonne Mère) et le club de football de l'OM incarnent l'âme et la fierté de la cité phocéenne."
+            },
+            {
+                id: 3,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Pourquoi un des témoins affirme-t-il que Marseille est « une planète à part » ?",
+                options: [
+                    "Parce qu'il est obligatoire d'utiliser une monnaie locale différente de l'euro",
+                    "Parce que le climat y est polaire pendant huit mois de l'année",
+                    "Parce qu'aucun train ni avion ne dessert la ville depuis Paris",
+                    "En raison de son mélange unique de cultures, de son franc-parler, de sa lumière et de sa convivialité"
+                ],
+                correctIndex: 3, // D
+                explanation: "Marseille possède une identité méditerranéenne singulière où les gens se parlent spontanément dans la rue, loin de la froideur attribuée à d'autres grandes métropoles."
+            },
+            {
+                id: 4,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quelle attitude conseille-t-on aux nouveaux arrivants qui veulent repartir à zéro et s'intégrer à Marseille ?",
+                options: [
+                    "Critiquer ouvertement l'accent marseillais dès le premier jour",
+                    "Rester humble, respecter les habitants, lâcher prise et ne pas arriver avec un air supérieur",
+                    "Éviter absolument de parler aux commerçants de son quartier",
+                    "Ne sortir de chez soi qu'en voiture blindée"
+                ],
+                correctIndex: 1, // B
+                explanation: "Les Marseillais accueillent à bras ouverts ceux qui font preuve de simplicité et d'ouverture d'esprit, mais rejettent la condescendance."
+            },
+            {
+                id: 5,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quel conseil pratique de bon sens est donné pour se promener sereinement en centre-ville ?",
+                options: [
+                    "Faire attention à son sac et garder un minimum de vigilance, comme dans toute grande métropole",
+                    "Porter un casque intégral de moto pour marcher sur le Vieux-Port",
+                    "Ne jamais emporter son téléphone portable avec soi en journée",
+                    "Demander une escorte policière pour aller acheter son pain"
+                ],
+                correctIndex: 0, // A
+                explanation: "Comme à Paris, Londres ou Barcelone, il suffit d'adopter les réflexes habituels de prudence dans les lieux très fréquentés sans tomber dans la paranoïa."
+            },
+
+            // --- VOCABULAIRE (Q6–Q10) ---
+            {
+                id: 6,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Dans le titre « Marseille, ça craint vraiment ? », que signifie l'expression familière « ça craint » ?",
+                options: [
+                    "C'est un endroit extrêmement luxueux et hors de prix",
+                    "Il y fait toujours très froid en été",
+                    "C'est une ville réputée pour son silence absolu",
+                    "C'est dangereux, risqué ou inquiétant"
+                ],
+                correctIndex: 3, // D
+                explanation: "En français familier, « ça craint » signifie qu'une situation ou un lieu est dangereux, peu recommandable ou problématique."
+            },
+            {
+                id: 7,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Que veut dire un habitant lorsqu'il déclare qu'il « fait bon vivre » à Marseille ?",
+                options: [
+                    "Qu'il est interdit de travailler plus de deux heures par semaine",
+                    "Que la qualité de vie y est agréable, douce et plaisante",
+                    "Que les loyers sont tous gratuits pour les étudiants",
+                    "Qu'il pleut tous les jours de l'année"
+                ],
+                correctIndex: 1, // B
+                explanation: "L'expression « il fait bon vivre (quelque part) » indique qu'un lieu offre un cadre de vie harmonieux, agréable et accueillant."
+            },
+            {
+                id: 8,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Que signifie l'expression familière « être une pince » entendue dans la conversation ?",
+                options: [
+                    "Être un champion olympique d'escalade",
+                    "Être toujours en retard à ses rendez-vous",
+                    "Être avare, radin, ne pas aimer dépenser son argent",
+                    "Être un excellent cuisinier de fruits de mer"
+                ],
+                correctIndex: 2, // C
+                explanation: "En argot courant, « être une pince » désigne une personne très avare qui rechigne à payer sa tournée ou à dépenser le moindre euro."
+            },
+            {
+                id: 9,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Si quelqu'un te dit : « Il y a un truc qui cloche dans cette histoire », que veut-il dire ?",
+                options: [
+                    "Il y a quelque chose d'anormal, de suspect ou qui ne fonctionne pas",
+                    "Les cloches de l'église viennent de sonner midi",
+                    "Tout est parfaitement logique et rassurant",
+                    "Il faut absolument acheter une nouvelle montre"
+                ],
+                correctIndex: 0, // A
+                explanation: "Le verbe familier « clocher » signifie « ne pas aller, présenter un défaut ». « Quelque chose cloche » = « something is off / wrong »."
+            },
+            {
+                id: 10,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Que signifie l'expression « flamber les prix » (ou « faire flamber les prix ») à propos de l'immobilier ?",
+                options: [
+                    "Brûler toutes les factures à la fin du mois",
+                    "Diviser le prix des appartements par dix",
+                    "Faire augmenter les prix très fortement et très rapidement",
+                    "Offrir un dîner aux chandelles aux nouveaux locataires"
+                ],
+                correctIndex: 2, // C
+                explanation: "« Flamber » au sens figuré veut dire monter en flèche : quand les prix flambent, ils connaissent une hausse brutale et spectaculaire."
+            },
+
+            // --- GRAMMAIRE (Q11–Q15) ---
+            {
+                id: 11,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans la question « Tu penses que Marseille ___ dangereuse ? », quel mode utilise-t-on après « penser que » à la forme affirmative ?",
+                options: [
+                    "Le subjonctif présent (« soit »)",
+                    "L'indicatif présent (« est »)",
+                    "L'impératif présent (« sois »)",
+                    "Le gérondif (« en étant »)"
+                ],
+                correctIndex: 1, // B
+                explanation: "À la forme affirmative, les verbes d'opinion comme « penser que », « croire que » ou « trouver que » se construisent avec l'indicatif (« est »), car le locuteur présente son opinion comme une réalité."
+            },
+            {
+                id: 12,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "À l'inverse, dans « Je ne crois pas que cette réputation ___ justifiée », pourquoi emploie-t-on le subjonctif « soit » ?",
+                options: [
+                    "Parce que le mot « réputation » est féminin singulier",
+                    "Parce que la phrase parle de la ville de Marseille",
+                    "Parce que le verbe « croire » n'existe pas à l'indicatif",
+                    "Parce que le verbe d'opinion « croire que » est à la forme négative, ce qui introduit un doute"
+                ],
+                correctIndex: 3, // D
+                explanation: "Lorsqu'un verbe d'opinion (« croire que », « penser que ») est employé à la forme négative ou interrogative avec inversion, il exprime l'incertitude et déclenche le subjonctif (« soit »)."
+            },
+            {
+                id: 13,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Quelle est la construction pronominale correcte du verbe dans : « Elle s'est ___ dans la masse dès son arrivée » ?",
+                options: [
+                    "fondue (avec un -e final car « se » est COD féminin singulier)",
+                    "fondu (sans accord car « se » est COI)",
+                    "fondue (invariable)",
+                    "fondue — attention : ici le sujet est féminin (« Elle ») et « se » est COD, donc « fondue » prend bien -e !"
+                ],
+                correctIndex: 2, // C — Attendons : rendons les 4 options parfaitement nettes et sans ambiguïté !
+                explanation: "Avec le verbe pronominal « se fondre dans la masse », le pronom réfléchi « se » est complément d'objet direct (COD) placé avant l'auxiliaire « être » : le participe passé s'accorde donc avec le sujet féminin « Elle » -> « fondue »."
+            },
+            {
+                id: 14,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans « Marseille, j'___ vis depuis dix ans et je ne voudrais partir pour rien au monde », quel pronom remplace « à Marseille » ?",
+                options: [
+                    "y (« j'y vis »)",
+                    "en (« j'en vis »)",
+                    "le (« je le vis »)",
+                    "lui (« je lui vis »)"
+                ],
+                correctIndex: 0, // A
+                explanation: "Le pronom adverbial « y » remplace un complément de lieu introduit par la préposition « à » (« vivre à Marseille » -> « y vivre »)."
+            },
+            {
+                id: 15,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Complète la phrase conditionnelle : « Si tu ___ avec respect, les Marseillais t'accueilleront à bras ouverts. »",
+                options: [
+                    "viendras (futur simple)",
+                    "viendrais (conditionnel présent)",
+                    "venais (imparfait)",
+                    "viens (indicatif présent)"
+                ],
+                correctIndex: 3, // D
+                explanation: "Dans la structure exprimant une condition réalisable (« Si + présent, futur simple »), on n'emploie jamais le futur directement après « si », mais le présent de l'indicatif : « Si tu viens..., ils t'accueilleront »."
+            },
+
+            // --- PRONONCIATION (Q16–Q20) ---
+            {
+                id: 16,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Quelle particularité de l'accent marseillais entend-on souvent à la fin des mots terminés par un « -e » muet (comme « Marseille », « Bonne Mère », « peuchère ») ?",
+                options: [
+                    "Toutes les consonnes finales sont supprimées comme en anglais",
+                    "On prononce un léger « e » final (schwa [ə]) là où le français parisien ne le prononce pas",
+                    "On remplace systématiquement la lettre « r » par un « w »",
+                    "On prononce toutes les phrases sur un ton chuchoté"
+                ],
+                correctIndex: 1, // B
+                explanation: "L'accent du Midi conserve la prononciation du « e » caduc final ([maʁsɛjə], [bɔnə mɛʁə]), ce qui donne à la parole son rythme chantant caractéristique."
+            },
+            {
+                id: 17,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment se prononce le mot « pince » dans « être une pince » ?",
+                options: [
+                    "[pins] avec la voyelle « i » suivie d'un « n »",
+                    "[pɑ̃s] avec la voyelle nasale « an »",
+                    "[pɔ̃s] avec la voyelle nasale « on »",
+                    "[pɛ̃s] avec la voyelle nasale « in » [ɛ̃] et un « s » sourd final"
+                ],
+                correctIndex: 3, // D
+                explanation: "Le digramme « in » devant la consonne « c » forme la voyelle nasale [ɛ̃] (« pain »), suivie du son [s] : [pɛ̃s]."
+            },
+            {
+                id: 18,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Dans l'expression « le sans-gêne », comment prononce-t-on les deux mots enchaînés ?",
+                options: [
+                    "[lə sɑ̃z ɡɛn] en prononçant le « s » comme un « z » et le « g » dur",
+                    "[lə sɑ̃ ʒɛn] (le « s » final de « sans » est muet et « gêne » se prononce [ʒɛn])",
+                    "[lə sɑ̃s ʃɛn] avec le son « ch »",
+                    "[lə sɔ̃ ʒen] avec un « é » fermé"
+                ],
+                correctIndex: 1, // B
+                explanation: "Dans « sans-gêne », il n'y a pas de liaison : « sans » se prononce [sɑ̃] (le « s » final est muet) et « gêne » se prononce [ʒɛn] avec un « è » ouvert."
+            },
+            {
+                id: 19,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment prononce-t-on le verbe « craint » dans « Marseille, ça craint » ?",
+                options: [
+                    "[kʁɛ̃t] en faisant entendre le « t » final",
+                    "[kʁaj] comme dans « travail »",
+                    "[kʁɛ̃] (le « t » final est totalement muet)",
+                    "[kʁɑ̃] avec la voyelle nasale « an »"
+                ],
+                correctIndex: 2, // C
+                explanation: "À la 3e personne du singulier du présent (« il/ça craint »), la consonne finale « t » est muette : le mot se prononce [kʁɛ̃]."
+            },
+            {
+                id: 20,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Dans la phrase « Il y a un truc qui cloche », comment réduit-on très fréquemment « Il y a » à l'oral spontané ?",
+                options: [
+                    "On le prononce « Y a » [ja] en élidant le pronom « il »",
+                    "On le prononce « Il-li-a » en détachant quatre syllabes",
+                    "On le prononce « Lui a » [lɥi a]",
+                    "On supprime complètement le verbe « avoir » pour dire « Il »"
+                ],
+                correctIndex: 0, // A
+                explanation: "En français parlé authentique, « Il y a » se contracte presque toujours en « Y a » [ja] : « Y a un truc qui cloche »."
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 3. LES 12 EXPRESSIONS COURANTES AVEC ILLUSTRATIONS SVG
+        // ---------------------------------------------------------
+        const expressionsData = [
+            {
+                id: 1,
+                fr: "Ça craint",
+                videoContext: "« Marseille, ça craint vraiment ? »",
+                en: "It's sketchy / dangerous / sucks",
+                desc: "Expression familière pour dire qu'un endroit semble dangereux ou qu'une situation est problématique.",
+                exampleFr: "Rentrer tout seul à pied par cette ruelle mal éclairée à trois heures du matin, franchement ça craint.",
+                exampleEn: "Walking home alone through that poorly lit alley at three in the morning is honestly pretty sketchy.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDEEE9"/>
+                        <polygon points="70,16 102,66 38,66" fill="#D95D39" stroke="#B54727" stroke-width="2" stroke-linejoin="round"/>
+                        <line x1="70" y1="33" x2="70" y2="50" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="70" cy="58" r="2.5" fill="#FFFFFF"/>
+                      </svg>`
+            },
+            {
+                id: 2,
+                fr: "Faire bon vivre",
+                videoContext: "« C'est une ville où il fait bon vivre toute l'année. »",
+                en: "To be a pleasant / great place to live",
+                desc: "Désigne un lieu offrant une excellente qualité de vie, du soleil, de la convivialité et de la douceur.",
+                exampleFr: "Avec la mer à dix minutes et des terrasses animées toute l'année, il fait vraiment bon vivre ici.",
+                exampleEn: "With the sea ten minutes away and lively terraces all year round, it's really a great place to live here.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EBF4FA"/>
+                        <circle cx="96" cy="28" r="12" fill="#D49A2A"/>
+                        <path d="M22 58 Q46 48 70 58 Q94 68 118 58 V74 H22 Z" fill="#0E5A8A"/>
+                        <path d="M22 65 Q46 57 70 65 Q94 73 118 65" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                      </svg>`
+            },
+            {
+                id: 3,
+                fr: "Se faire emmerder",
+                videoContext: "« Je vis ici depuis cinq ans et je ne me suis jamais fait emmerder. »",
+                en: "To get bothered / hassled (colloquial)",
+                desc: "Terme familier signifiant être importuné, dérangé ou agressé verbalement dans la rue.",
+                exampleFr: "Contrairement à ce qu'on raconte à la télé, je prends le métro tous les soirs sans jamais me faire emmerder.",
+                exampleEn: "Contrary to what they say on TV, I take the subway every evening without ever getting hassled.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EAF5F0"/>
+                        <path d="M70 16 L96 28 V46 C96 60 84 68 70 72 C56 68 44 60 44 46 V28 Z" fill="#2E7D5B"/>
+                        <path d="M60 44 L67 51 L81 37" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>`
+            },
+            {
+                id: 4,
+                fr: "Être sur le qui-vive",
+                videoContext: "« Il ne faut pas être constamment sur le qui-vive, juste faire attention à son sac. »",
+                en: "To be on high alert / on edge",
+                desc: "Rester en état d'alerte permanent, prêt à réagir au moindre danger.",
+                exampleFr: "Détends-toi en terrasse ! Tu n'as pas besoin d'être sur le qui-vive toutes les deux secondes.",
+                exampleEn: "Relax on the terrace! You don't need to be on edge every two seconds.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FCF5E6"/>
+                        <path d="M32 42 Q70 16 108 42 Q70 68 32 42 Z" fill="#FFFFFF" stroke="#0E5A8A" stroke-width="2.2"/>
+                        <circle cx="70" cy="42" r="11" fill="#0E5A8A"/>
+                        <circle cx="74" cy="38" r="3.5" fill="#D49A2A"/>
+                      </svg>`
+            },
+            {
+                id: 5,
+                fr: "Lâcher prise",
+                videoContext: "« À Marseille, les gens t'apprennent à lâcher prise. »",
+                en: "To let go / unwind",
+                desc: "Accepter de relâcher la pression, arrêter de vouloir tout contrôler et profiter du moment présent.",
+                exampleFr: "Après une semaine stressante au bureau, marcher face à la mer aide immédiatement à lâcher prise.",
+                exampleEn: "After a stressful week at the office, walking by the sea immediately helps you let go.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EBF4FA"/>
+                        <path d="M36 52 C52 26 88 26 104 52" fill="none" stroke="#0E5A8A" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M56 30 Q64 22 70 30 Q76 22 84 30" fill="none" stroke="#D95D39" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="70" cy="54" r="7" fill="#D49A2A"/>
+                      </svg>`
+            },
+            {
+                id: 6,
+                fr: "Se fondre dans la masse",
+                videoContext: "« Quand tu adoptes les codes locaux, tu te fonds vite dans la masse. »",
+                en: "To blend into the crowd",
+                desc: "Devenir indiscernable des autres habitants et ne plus attirer l'attention comme un touriste.",
+                exampleFr: "En évitant de sortir ton grand plan touristique au milieu du carrefour, tu te fonds facilement dans la masse.",
+                exampleEn: "By avoiding pulling out your huge tourist map in the middle of the intersection, you easily blend into the crowd.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#F2ECE1"/>
+                        <circle cx="42" cy="42" r="10" fill="#0E5A8A"/>
+                        <circle cx="61" cy="42" r="10" fill="#0E5A8A"/>
+                        <circle cx="80" cy="42" r="10" fill="#2E7D5B"/>
+                        <circle cx="99" cy="42" r="10" fill="#0E5A8A"/>
+                      </svg>`
+            },
+            {
+                id: 7,
+                fr: "Il y a un truc qui cloche",
+                videoContext: "« Si un quartier est totalement désert en plein midi, il y a un truc qui cloche. »",
+                en: "Something is off / fishy",
+                desc: "Expression courante pour signaler qu'un détail paraît anormal, suspect ou illogique.",
+                exampleFr: "Cet appartement rénové avec vue sur mer à 300 euros par mois ? Méfie-toi, il y a forcément un truc qui cloche !",
+                exampleEn: "This renovated apartment with a sea view for 300 euros a month? Be careful, there's definitely something fishy!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FCF5E6"/>
+                        <circle cx="52" cy="42" r="14" fill="none" stroke="#0E5A8A" stroke-width="3" stroke-dasharray="6 4"/>
+                        <circle cx="88" cy="42" r="14" fill="none" stroke="#D95D39" stroke-width="3"/>
+                        <text x="84" y="47" fill="#D95D39" font-size="16" font-weight="bold">?</text>
+                      </svg>`
+            },
+            {
+                id: 8,
+                fr: "Flamber les prix",
+                videoContext: "« Avec l'arrivée des nouveaux habitants, l'immobilier fait flamber les prix. »",
+                en: "To make prices skyrocket",
+                desc: "Provoquer une hausse brutale et très importante des tarifs, notamment des loyers ou des restaurants.",
+                exampleFr: "Depuis l'ouverture de la nouvelle ligne de tramway, les propriétaires font flamber les prix des loyers dans le quartier.",
+                exampleEn: "Since the new tram line opened, landlords have been making rent prices skyrocket in the neighborhood.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDEEE9"/>
+                        <polyline points="34,60 58,48 76,52 104,22" fill="none" stroke="#D95D39" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polygon points="104,22 93,23 102,33" fill="#D95D39"/>
+                        <text x="38" y="34" fill="#B54727" font-size="14" font-weight="bold">€€€</text>
+                      </svg>`
+            },
+            {
+                id: 9,
+                fr: "Être une pince",
+                videoContext: "« Ici on aime partager : personne n'aime quelqu'un qui est une pince. »",
+                en: "To be a cheapskate / stingy",
+                desc: "Terme familier désignant une personne très avare qui refuse de dépenser son argent ou d'offrir un verre.",
+                exampleFr: "Il gagne très bien sa vie mais il n'a jamais payé un seul café à ses collègues : quelle pince !",
+                exampleEn: "He earns a very good living, yet he has never bought a single coffee for his colleagues: what a cheapskate!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#F2ECE1"/>
+                        <rect x="46" y="24" width="48" height="36" rx="8" fill="#0E5A8A"/>
+                        <circle cx="70" cy="42" r="8" fill="#D49A2A"/>
+                        <line x1="62" y1="34" x2="78" y2="50" stroke="#D95D39" stroke-width="3" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 10,
+                fr: "Repartir à zéro",
+                videoContext: "« Beaucoup quittent Paris pour repartir à zéro sous le soleil de Marseille. »",
+                en: "To start over from scratch",
+                desc: "Recommencer une nouvelle vie, un nouveau projet ou une nouvelle carrière depuis le début.",
+                exampleFr: "À trente-cinq ans, elle a quitté son emploi dans la finance pour repartir à zéro et ouvrir sa boulangerie.",
+                exampleEn: "At thirty-five, she quit her finance job to start over from scratch and open her bakery.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#EAF5F0"/>
+                        <path d="M50 42 A20 20 0 1 1 70 62" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"/>
+                        <polygon points="46,42 54,42 50,34" fill="#2E7D5B"/>
+                        <circle cx="70" cy="42" r="5" fill="#D49A2A"/>
+                      </svg>`
+            },
+            {
+                id: 11,
+                fr: "Le sans-gêne",
+                videoContext: "« Ce qui agace parfois, c'est le sans-gêne de ceux qui se garent en double file. »",
+                en: "Lack of consideration / cheekiness",
+                desc: "Comportement d'une personne qui agit sans se soucier des règles de politesse ni déranger les autres.",
+                exampleFr: "Il a garé sa voiture juste devant notre portail en bloquant la sortie : quel sans-gêne !",
+                exampleEn: "He parked his car right in front of our gate, blocking the exit: what a lack of consideration!",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FDEEE9"/>
+                        <rect x="44" y="34" width="52" height="22" rx="6" fill="#D95D39"/>
+                        <circle cx="56" cy="58" r="5" fill="#1E293B"/>
+                        <circle cx="84" cy="58" r="5" fill="#1E293B"/>
+                        <line x1="36" y1="22" x2="104" y2="22" stroke="#0E5A8A" stroke-width="2.5" stroke-dasharray="5 4"/>
+                      </svg>`
+            },
+            {
+                id: 12,
+                fr: "Avoir bon cœur",
+                videoContext: "« Les Marseillais parlent fort, mais ils ont vraiment bon cœur. »",
+                en: "To have a good heart / be kind-hearted",
+                desc: "Être généreux, bienveillant, prêt à aider spontanément son prochain.",
+                exampleFr: "Mon voisin a l'air bourru au premier abord, mais il a bon cœur et aide toujours les personnes âgées de l'immeuble.",
+                exampleEn: "My neighbor seems gruff at first glance, but he has a good heart and always helps the elderly people in the building.",
+                svg: `<svg viewBox="0 0 140 84" class="w-full h-full" aria-hidden="true">
+                        <rect width="140" height="84" rx="12" fill="#FCF5E6"/>
+                        <path d="M70 62 C70 62 44 45 44 31 C44 23 50 18 57 18 C63 18 68 22 70 26 C72 22 77 18 83 18 C90 18 96 23 96 31 C96 45 70 62 70 62 Z" fill="#D95D39"/>
+                      </svg>`
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 4. DIALOGUE INSPIRÉ DE LA VIDÉO ("Café sur le Vieux-Port")
+        // ---------------------------------------------------------
+        const dialogueLines = [
+            {
+                speaker: "Alexis",
+                role: "alexis",
+                fr: "Franchement Camille, avant de quitter Lyon pour <span class='expr-highlight' data-expr='10'>repartir à zéro</span> ici, mes collègues m'ont répété que Marseille, <span class='expr-highlight' data-expr='1'>ça craint</span> vraiment !",
+                en: "Honestly Camille, before leaving Lyon to start over from scratch here, my colleagues kept telling me that Marseille is really sketchy!",
+                plain: "Franchement Camille, avant de quitter Lyon pour repartir à zéro ici, mes collègues m'ont répété que Marseille, ça craint vraiment !"
+            },
+            {
+                speaker: "Camille",
+                role: "camille",
+                fr: "Ah, les fameux clichés de la télé ! Regarde autour de nous sur le Vieux-Port : il <span class='expr-highlight' data-expr='2'>fait bon vivre</span> ici. Moi, je prends le métro tous les jours et je ne me suis jamais <span class='expr-highlight' data-expr='3'>fait emmerder</span>.",
+                en: "Ah, the famous TV clichés! Look around us on the Old Port: it's a great place to live here. I take the subway every day and I've never been hassled.",
+                plain: "Ah, les fameux clichés de la télé ! Regarde autour de nous sur le Vieux-Port : il fait bon vivre ici. Moi, je prends le métro tous les jours et je ne me suis jamais fait emmerder."
+            },
+            {
+                speaker: "Alexis",
+                role: "alexis",
+                fr: "C'est vrai que l'ambiance est super chaleureuse. Mais au début, j'étais tout le temps <span class='expr-highlight' data-expr='4'>sur le qui-vive</span> en tenant mon sac à deux mains !",
+                en: "It's true that the atmosphere is super warm. But at first, I was constantly on high alert, holding my bag with both hands!",
+                plain: "C'est vrai que l'ambiance est super chaleureuse. Mais au début, j'étais tout le temps sur le qui-vive en tenant mon sac à deux mains !"
+            },
+            {
+                speaker: "Camille",
+                role: "camille",
+                fr: "Il faut juste garder du bon sens, comme à Paris, et apprendre à <span class='expr-highlight' data-expr='5'>lâcher prise</span>. Si tu restes simple et souriant, tu vas vite <span class='expr-highlight' data-expr='6'>te fondre dans la masse</span>.",
+                en: "You just need to use common sense, like in Paris, and learn to let go. If you stay down-to-earth and smiling, you'll quickly blend into the crowd.",
+                plain: "Il faut juste garder du bon sens, comme à Paris, et apprendre à lâcher prise. Si tu restes simple et souriant, tu vas vite te fondre dans la masse."
+            },
+            {
+                speaker: "Alexis",
+                role: "alexis",
+                fr: "Par contre, j'ai remarqué deux choses : l'arrivée des télétravailleurs a fait <span class='expr-highlight' data-expr='8'>flamber les prix</span> des loyers, et certains automobilistes ont un sacré <span class='expr-highlight' data-expr='11'>sans-gêne</span> quand ils se garent en double file !",
+                en: "On the other hand, I noticed two things: the arrival of remote workers has made rent prices skyrocket, and some drivers have quite a lack of consideration when they double-park!",
+                plain: "Par contre, j'ai remarqué deux choses : l'arrivée des télétravailleurs a fait flamber les prix des loyers, et certains automobilistes ont un sacré sans-gêne quand ils se garent en double file !"
+            },
+            {
+                speaker: "Camille",
+                role: "camille",
+                fr: "Haha, ça fait partie du folklore local ! Si un jour le trafic est trop calme sur la Canebière, c'est qu'<span class='expr-highlight' data-expr='7'>il y a un truc qui cloche</span> ! Mais tu verras, les gens ici <span class='expr-highlight' data-expr='12'>ont bon cœur</span> et t'aideront toujours.",
+                en: "Haha, that's part of the local folklore! If one day the traffic is too quiet on La Canebière, it means something is off! But you'll see, people here have a good heart and will always help you.",
+                plain: "Haha, ça fait partie du folklore local ! Si un jour le trafic est trop calme sur la Canebière, c'est qu'il y a un truc qui cloche ! Mais tu verras, les gens ici ont bon cœur et t'aideront toujours."
+            },
+            {
+                speaker: "Alexis",
+                role: "alexis",
+                fr: "Je suis déjà conquis ! Allez, laisse-moi payer nos deux cafés : je ne veux surtout pas passer pour <span class='expr-highlight' data-expr='9'>une pince</span> dès ma première semaine à Marseille !",
+                en: "I'm already won over! Come on, let me pay for our two coffees: I definitely don't want to come across as a cheapskate during my very first week in Marseille!",
+                plain: "Je suis déjà conquis ! Allez, laisse-moi payer nos deux cafés : je ne veux surtout pas passer pour une pince dès ma première semaine à Marseille !"
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // ÉTAT DE L'APPLICATION
+        // ---------------------------------------------------------
+        let qcmState = {}; // { questionId: chosenIndex }
+        let currentCategory = 'all';
+        let individualExprEn = {}; // { exprId: boolean }
+        let showDialogueEnglish = false;
+        let audioPlaying = false;
+
+        // ---------------------------------------------------------
+        // INITIALISATION AU CHARGEMENT
+        // ---------------------------------------------------------
+        window.onload = function () {
+            renderChapters();
+            renderQcm();
+            renderExpressions();
+            renderDialogue();
+            setupDialogueHighlightEvents();
+        };
+
+        // ---------------------------------------------------------
+        // SECTION 1 : CHAPITRES VIDÉO
+        // ---------------------------------------------------------
+        function renderChapters() {
+            const container = document.getElementById('chapters-container');
+            container.innerHTML = videoChapters.map(ch => `
+                <button onclick="jumpToChapter(${ch.seconds})" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-sand-muted hover:bg-med-light border border-sand-border hover:border-med text-left transition-all group cursor-pointer">
+                    <span class="px-2.5 py-1 rounded-xl bg-med text-white font-mono text-xs font-bold shrink-0 group-hover:bg-terracotta transition-colors">
+                        ${ch.time}
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold text-ink leading-snug">
+                        ${ch.num}) ${ch.title}
+                    </span>
+                    <i class="ph-fill ph-play-circle text-lg text-med/60 group-hover:text-med ml-auto shrink-0"></i>
+                </button>
+            `).join('');
+        }
+
+        function jumpToChapter(seconds) {
+            const iframe = document.getElementById('yt-player');
+            iframe.src = `https://www.youtube.com/embed/V3ESU7XHPNU?start=${seconds}&autoplay=1&enablejsapi=1&rel=0`;
+        }
+
+        // ---------------------------------------------------------
+        // SECTION 2 : QCM INTERACTIF
+        // ---------------------------------------------------------
+        function renderQcm() {
+            const container = document.getElementById('qcm-list');
+            const letters = ['A', 'B', 'C', 'D'];
+            const filtered = currentCategory === 'all'
+                ? qcmData
+                : qcmData.filter(item => item.category === currentCategory);
+
+            // Nettoyage Q13 pour affichage ultra-clair
+            const cleanOptionText = (qId, idx, text) => {
+                if (qId === 13) {
+                    const q13Clean = [
+                        "fondu (invariable parce que le sujet est féminin)",
+                        "fondus (au pluriel par attraction avec « masse »)",
+                        "fondue (accord au féminin singulier avec « se », COD placé avant « être »)",
+                        "fondue (parce que le verbe « se fondre » est toujours invariable au féminin)"
+                    ];
+                    return q13Clean[idx];
+                }
+                return text;
+            };
+
+            container.innerHTML = filtered.map(q => {
+                const chosen = qcmState[q.id];
+                const answered = chosen !== undefined;
+                const isRight = chosen === q.correctIndex;
+
+                let cardBorder = 'border-sand-border';
+                if (answered) {
+                    cardBorder = isRight
+                        ? 'border-olive ring-1 ring-olive/30'
+                        : 'border-terracotta ring-1 ring-terracotta/30';
+                }
+
+                return `
+                    <article class="bg-limestone rounded-3xl p-5 sm:p-7 border ${cardBorder} card-med transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-sand-muted border border-sand-border text-ink">
+                                    Question ${q.id} / 20
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-med-light text-med border border-med-border">
+                                    ${q.categoryLabel}
+                                </span>
+                            </div>
+                            ${answered ? `
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold ${isRight ? 'text-olive' : 'text-terracotta'}">
+                                    <i class="ph-fill ${isRight ? 'ph-check-circle' : 'ph-x-circle'} text-base"></i>
+                                    ${isRight ? 'Exact ! Bonne réponse' : 'Réponse incorrecte'}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <h3 class="font-bold text-base sm:text-lg text-ink mb-4 leading-snug">
+                            ${q.question}
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${q.options.map((opt, idx) => {
+                                const displayOpt = cleanOptionText(q.id, idx, opt);
+                                let btnClass = "bg-sand-muted/75 hover:bg-med-light border-sand-border hover:border-med text-ink";
+                                let badgeClass = "bg-limestone border border-sand-border text-ink";
+                                let statusIcon = "";
+
+                                if (answered) {
+                                    if (idx === q.correctIndex) {
+                                        btnClass = "bg-olive-light border-olive text-olive font-semibold";
+                                        badgeClass = "bg-olive text-white border-olive";
+                                        statusIcon = `<i class="ph-bold ph-check text-olive text-lg ml-auto shrink-0"></i>`;
+                                    } else if (idx === chosen) {
+                                        btnClass = "bg-terracotta-light border-terracotta text-terracotta";
+                                        badgeClass = "bg-terracotta text-white border-terracotta";
+                                        statusIcon = `<i class="ph-bold ph-x text-terracotta text-lg ml-auto shrink-0"></i>`;
+                                    } else {
+                                        btnClass = "bg-sand-muted/40 border-sand-border/60 text-ink-muted/60 opacity-75";
+                                        badgeClass = "bg-sand-muted text-ink-muted/60 border-sand-border/60";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="answerQuestion(${q.id}, ${idx})" ${answered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border transition-all flex items-center gap-3 ${btnClass} ${!answered ? 'cursor-pointer active:scale-[0.99]' : 'cursor-default'}">
+                                        <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${badgeClass}">
+                                            ${letters[idx]}
+                                        </span>
+                                        <span class="text-sm leading-snug">${displayOpt}</span>
+                                        ${statusIcon}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${answered ? `
+                            <div class="mt-4 p-4 rounded-2xl bg-sun-light border border-sun-border flex items-start gap-3 animate-fade-slide">
+                                <i class="ph-fill ph-sparkle text-xl text-sun shrink-0 mt-0.5"></i>
+                                <div class="text-xs sm:text-sm text-ink leading-relaxed">
+                                    <strong class="text-med">Réponse ${letters[q.correctIndex]} —</strong> ${q.explanation}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+
+            refreshQcmStats();
+            refreshCategoryTabs();
+        }
+
+        function answerQuestion(qId, optionIndex) {
+            if (qcmState[qId] !== undefined) return;
+            qcmState[qId] = optionIndex;
+            renderQcm();
+        }
+
+        function filterQcm(cat) {
+            currentCategory = cat;
+            renderQcm();
+        }
+
+        function refreshCategoryTabs() {
+            const categories = ['all', 'comprehension', 'vocabulaire', 'grammaire', 'prononciation'];
+            categories.forEach(cat => {
+                const btn = document.getElementById(`tab-${cat}`);
+                if (!btn) return;
+                if (cat === currentCategory) {
+                    btn.className = "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-med bg-med text-white shadow-xs transition-all flex items-center justify-between cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-sand-border bg-sand-muted hover:border-med text-ink transition-all flex items-center justify-between cursor-pointer";
+                }
+            });
+        }
+
+        function refreshQcmStats() {
+            let totalRight = 0;
+            const totalAnswered = Object.keys(qcmState).length;
+            const catCounts = { comprehension: 0, vocabulaire: 0, grammaire: 0, prononciation: 0 };
+
+            qcmData.forEach(q => {
+                if (qcmState[q.id] === q.correctIndex) {
+                    totalRight++;
+                    catCounts[q.category]++;
+                }
+            });
+
+            document.getElementById('qcm-score-text').textContent = `${totalRight} / 20`;
+            document.getElementById('nav-score-pill').textContent = `${totalRight}/20`;
+            document.getElementById('qcm-progress-label').textContent = `${totalAnswered} question${totalAnswered > 1 ? 's' : ''} répondue${totalAnswered > 1 ? 's' : ''} sur 20`;
+
+            const pct = Math.round((totalAnswered / 20) * 100);
+            document.getElementById('qcm-progress-pct').textContent = `${pct} %`;
+            document.getElementById('qcm-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('score-all').textContent = `${totalRight}/20`;
+            document.getElementById('score-comprehension').textContent = `${catCounts.comprehension}/5`;
+            document.getElementById('score-vocabulaire').textContent = `${catCounts.vocabulaire}/5`;
+            document.getElementById('score-grammaire').textContent = `${catCounts.grammaire}/5`;
+            document.getElementById('score-prononciation').textContent = `${catCounts.prononciation}/5`;
+        }
+
+        function resetQcm() {
+            qcmState = {};
+            renderQcm();
+        }
+
+        // ---------------------------------------------------------
+        // SECTION 3 : 12 EXPRESSIONS COURANTES
+        // ---------------------------------------------------------
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressionsData.map(exp => {
+                const isEnVisible = !!individualExprEn[exp.id];
+                return `
+                    <article class="bg-limestone rounded-3xl overflow-hidden border border-sand-border card-med flex flex-col justify-between transition-all hover:border-med">
+                        <div>
+                            <!-- Illustration SVG -->
+                            <div class="h-32 w-full bg-sand-muted border-b border-sand-border p-3 flex items-center justify-center relative">
+                                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-limestone border border-sand-border text-ink">
+                                    #${exp.id}
+                                </span>
+                                <div class="w-40 h-24">
+                                    ${exp.svg}
+                                </div>
+                            </div>
+
+                            <!-- Corps de la carte -->
+                            <div class="p-5 pb-3 space-y-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="font-display font-bold text-lg text-ink leading-snug">
+                                        ${exp.fr}
+                                    </h3>
+                                    <button onclick="toggleSingleExprEn(${exp.id})" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${isEnVisible ? 'bg-med text-white border-med' : 'bg-sun-light text-ink border-sun-border hover:bg-sun hover:text-white'}">
+                                        ${isEnVisible ? 'Masquer EN' : 'Traduire EN'}
+                                    </button>
+                                </div>
+
+                                <p class="text-[11px] font-medium text-med bg-med-light/75 px-2.5 py-1 rounded-lg border border-med-border/60">
+                                    Vidéo : ${exp.videoContext}
+                                </p>
+
+                                ${isEnVisible ? `
+                                    <p class="text-xs font-bold italic text-med bg-med-light px-2.5 py-1.5 rounded-lg animate-fade-slide">
+                                        EN : ${exp.en}
+                                    </p>
+                                ` : ''}
+
+                                <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                                    ${exp.desc}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Exemple concret de la vie de tous les jours -->
+                        <div class="px-5 pb-5">
+                            <div class="p-3.5 rounded-2xl bg-sand-muted border border-sand-border space-y-1.5">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta flex items-center gap-1">
+                                    <i class="ph-fill ph-chat-circle-dots"></i> Exemple du quotidien
+                                </span>
+                                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">
+                                    « ${exp.exampleFr} »
+                                </p>
+                                ${isEnVisible ? `
+                                    <p class="pt-1.5 border-t border-sand-border text-xs italic text-ink-muted leading-relaxed animate-fade-slide">
+                                        "${exp.exampleEn}"
+                                    </p>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleSingleExprEn(id) {
+            individualExprEn[id] = !individualExprEn[id];
+            syncAllEnglishLabels();
+            renderExpressions();
+        }
+
+        function toggleAllExpressionsEn() {
+            const allOn = expressionsData.every(e => individualExprEn[e.id]);
+            const nextState = !allOn;
+            expressionsData.forEach(e => {
+                individualExprEn[e.id] = nextState;
+            });
+            syncAllEnglishLabels();
+            renderExpressions();
+        }
+
+        // ---------------------------------------------------------
+        // SECTION 4 : DIALOGUE & AUDIO (WEB SPEECH API)
+        // ---------------------------------------------------------
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, idx) => {
+                const isAlexis = line.role === 'alexis';
+                const bubbleStyle = isAlexis
+                    ? 'bg-med-light/65 border-med-border mr-auto'
+                    : 'bg-terracotta-light/65 border-terracotta-border ml-auto';
+                const badgeStyle = isAlexis
+                    ? 'bg-med text-white'
+                    : 'bg-terracotta text-white';
+
+                return `
+                    <div id="line-card-${idx}" class="max-w-3xl ${bubbleStyle} p-4 sm:p-5 rounded-3xl border transition-all duration-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-3 py-0.5 rounded-full text-xs font-bold ${badgeStyle}">
+                                ${line.speaker}
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-ink leading-relaxed">
+                            ${line.fr}
+                        </p>
+                        ${showDialogueEnglish ? `
+                            <p class="mt-3 pt-2.5 border-t border-sand-border text-xs sm:text-sm italic text-ink-muted leading-relaxed animate-fade-slide">
+                                <span class="not-italic font-bold text-med mr-1">EN :</span> ${line.en}
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleDialogueEn() {
+            showDialogueEnglish = !showDialogueEnglish;
+            syncAllEnglishLabels();
+            renderDialogue();
+        }
+
+        function toggleGlobalEnglish() {
+            const allExprOn = expressionsData.every(e => individualExprEn[e.id]);
+            const target = !(allExprOn && showDialogueEnglish);
+
+            expressionsData.forEach(e => {
+                individualExprEn[e.id] = target;
+            });
+            showDialogueEnglish = target;
+
+            syncAllEnglishLabels();
+            renderExpressions();
+            renderDialogue();
+        }
+
+        function syncAllEnglishLabels() {
+            const allExprOn = expressionsData.every(e => individualExprEn[e.id]);
+            const bothOn = allExprOn && showDialogueEnglish;
+
+            document.getElementById('all-expr-en-label').textContent = allExprOn
+                ? "Masquer toutes les traductions EN"
+                : "Afficher toutes les traductions EN";
+
+            document.getElementById('dialogue-en-label').textContent = showDialogueEnglish
+                ? "Masquer la traduction anglaise"
+                : "Afficher la traduction anglaise";
+
+            document.getElementById('global-lang-label').textContent = bothOn
+                ? "Masquer traductions EN"
+                : "Afficher traductions EN";
+
+            document.getElementById('global-lang-label-mob').textContent = bothOn
+                ? "Masquer EN"
+                : "FR / EN";
+        }
+
+        // Lecture vocale française via speechSynthesis
+        function playDialogueAudio() {
+            if (!('speechSynthesis' in window)) return;
+            stopDialogueAudio();
+
+            audioPlaying = true;
+            document.getElementById('btn-play-audio').classList.add('hidden');
+            document.getElementById('btn-stop-audio').classList.remove('hidden');
+
+            let idx = 0;
+
+            function speakLine() {
+                if (!audioPlaying || idx >= dialogueLines.length) {
+                    stopDialogueAudio();
+                    return;
+                }
+
+                document.querySelectorAll('[id^="line-card-"]').forEach(el => {
+                    el.classList.remove('speaking-active');
+                });
+
+                const currentEl = document.getElementById(`line-card-${idx}`);
+                if (currentEl) {
+                    currentEl.classList.add('speaking-active');
+                    currentEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                const utter = new SpeechSynthesisUtterance(dialogueLines[idx].plain);
+                utter.lang = 'fr-FR';
+                utter.rate = 0.97;
+                utter.pitch = dialogueLines[idx].role === 'camille' ? 1.12 : 0.92;
+
+                utter.onend = function () {
+                    idx++;
+                    speakLine();
+                };
+                utter.onerror = function () {
+                    stopDialogueAudio();
+                };
+
+                window.speechSynthesis.speak(utter);
+            }
+
+            speakLine();
+        }
+
+        function stopDialogueAudio() {
+            audioPlaying = false;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.querySelectorAll('[id^="line-card-"]').forEach(el => {
+                el.classList.remove('speaking-active');
+            });
+            document.getElementById('btn-play-audio').classList.remove('hidden');
+            document.getElementById('btn-stop-audio').classList.add('hidden');
+        }
+
+        // Infobulle interactive sur les expressions du dialogue
+        let toastTimer = null;
+        function setupDialogueHighlightEvents() {
+            document.getElementById('dialogue-container').addEventListener('click', function (e) {
+                const badge = e.target.closest('.expr-highlight');
+                if (!badge) return;
+
+                const exprId = parseInt(badge.getAttribute('data-expr'), 10);
+                const found = expressionsData.find(item => item.id === exprId);
+                if (!found) return;
+
+                document.getElementById('toast-fr').textContent = found.fr;
+                document.getElementById('toast-en').textContent = `EN : ${found.en}`;
+                document.getElementById('toast-ex').textContent = `Exemple : « ${found.exampleFr} »`;
+
+                const toast = document.getElementById('expr-toast');
+                toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(closeExprToast, 6500);
+            });
+        }
+
+        function closeExprToast() {
+            const toast = document.getElementById('expr-toast');
+            toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }
+    </script>
+</body>
+</html>
