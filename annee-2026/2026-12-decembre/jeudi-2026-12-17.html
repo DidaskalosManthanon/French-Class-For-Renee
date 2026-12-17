@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noël à Toulouse : Marché, traditions et spécialités</title>
+    <!-- Google Fonts : Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           VARIABLES & THÈME HIVERNAL TOULOUSAIN
+           ========================================================= */
+        :root {
+            --cream: #FCF9F4;
+            --white: #FFFFFF;
+            --bordeaux: #7A1F2B;
+            --bordeaux-dark: #5B1620;
+            --bordeaux-light: #F7EBED;
+            --sapin: #1D4D3E;
+            --sapin-dark: #14362B;
+            --sapin-light: #EAF2EE;
+            --gold: #C9972C;
+            --gold-light: #FBF4E4;
+            --rose-brique: #C46D5E;
+            --rose-brique-light: #F9EFED;
+            --ink: #241D1D;
+            --ink-muted: #5F5353;
+            --border: #EAE0D5;
+            --success: #1D4D3E;
+            --success-bg: #E6F3EE;
+            --error: #9B1C2E;
+            --error-bg: #FDECEF;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-soft: 0 10px 28px -8px rgba(122, 31, 43, 0.08), 0 2px 8px -2px rgba(36, 29, 29, 0.04);
+            --shadow-hover: 0 14px 32px -8px rgba(122, 31, 43, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--cream);
+            color: var(--ink);
+            line-height: 1.6;
+            background-image: radial-gradient(rgba(196, 109, 94, 0.14) 0.8px, transparent 0.8px);
+            background-size: 28px 28px;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Barres de défilement élégantes */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5C5B6;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--bordeaux);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* =========================================================
+           1. EN-TÊTE & NAVIGATION
+           ========================================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(252, 249, 244, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 12px rgba(36, 29, 29, 0.04);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 0;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--bordeaux), var(--rose-brique));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(122, 31, 43, 0.25);
+        }
+
+        .brand-text h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--bordeaux);
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 0.3rem;
+            border-radius: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--ink);
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .nav-links a:hover {
+            background: var(--bordeaux-light);
+            color: var(--bordeaux);
+        }
+
+        .nav-pill {
+            background: var(--sapin-light);
+            color: var(--sapin);
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           MAIN & SECTIONS
+           ========================================================= */
+        main {
+            padding: 2.25rem 0 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        section {
+            scroll-margin-top: 96px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            padding: 1.75rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+        }
+
+        .badge-bordeaux {
+            background: var(--bordeaux-light);
+            color: var(--bordeaux);
+            border: 1px solid rgba(122, 31, 43, 0.2);
+        }
+
+        .badge-sapin {
+            background: var(--sapin-light);
+            color: var(--sapin);
+            border: 1px solid rgba(29, 77, 62, 0.2);
+        }
+
+        .badge-gold {
+            background: var(--gold-light);
+            color: #8A6516;
+            border: 1px solid rgba(201, 151, 44, 0.35);
+        }
+
+        .badge-rose {
+            background: var(--rose-brique-light);
+            color: #9A4A3D;
+            border: 1px solid rgba(196, 109, 94, 0.3);
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+            color: var(--bordeaux);
+            line-height: 1.25;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--ink-muted);
+            max-width: 72ch;
+        }
+
+        /* =========================================================
+           BOUTONS
+           ========================================================= */
+        .btn {
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.65rem 1.1rem;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-bordeaux {
+            background: var(--bordeaux);
+            color: var(--white);
+        }
+        .btn-bordeaux:hover {
+            background: var(--bordeaux-dark);
+        }
+
+        .btn-sapin {
+            background: var(--sapin);
+            color: var(--white);
+        }
+        .btn-sapin:hover {
+            background: var(--sapin-dark);
+        }
+
+        .btn-gold {
+            background: var(--gold-light);
+            color: #78560F;
+            border-color: rgba(201, 151, 44, 0.45);
+        }
+        .btn-gold:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .btn-outline-rose {
+            background: var(--rose-brique-light);
+            color: var(--bordeaux);
+            border-color: rgba(196, 109, 94, 0.4);
+        }
+        .btn-outline-rose:hover {
+            background: var(--bordeaux);
+            color: var(--white);
+            border-color: var(--bordeaux);
+        }
+
+        .btn-sm {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+        }
+
+        /* =========================================================
+           2. SECTION VIDÉO & CHAPITRES
+           ========================================================= */
+        .hero-card {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(120deg, #FFFFFF 0%, #FDF8F3 100%);
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 151, 44, 0.14), transparent 70%);
+            pointer-events: none;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #1B1515;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            padding: 0 0.25rem;
+        }
+
+        .video-meta a {
+            color: var(--bordeaux);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .video-meta a:hover {
+            text-decoration: underline;
+        }
+
+        .chapters-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 0.9rem;
+        }
+
+        .chapter-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .chapter-btn:hover {
+            background: var(--bordeaux-light);
+            border-color: var(--rose-brique);
+            transform: translateX(3px);
+        }
+
+        .chapter-time {
+            font-family: monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: var(--sapin);
+            color: var(--white);
+            padding: 0.25rem 0.55rem;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .chapter-btn:hover .chapter-time {
+            background: var(--bordeaux);
+        }
+
+        .chapter-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        /* Encadré synthèse À retenir */
+        .specialties-box {
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, #FDF9F1 0%, #F8F0EB 100%);
+            border: 1px solid rgba(201, 151, 44, 0.35);
+            border-left: 5px solid var(--gold);
+            border-radius: var(--radius-md);
+            padding: 1.35rem 1.5rem;
+        }
+
+        .specialties-box h3 {
+            font-size: 1.2rem;
+            color: var(--sapin);
+            margin-bottom: 0.5rem;
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+        }
+
+        .specialty-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.84rem;
+        }
+
+        .specialty-item strong {
+            color: var(--bordeaux);
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+
+        /* =========================================================
+           3. SECTION QCM INTERACTIF
+           ========================================================= */
+        .qcm-header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .score-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .score-box {
+            background: var(--gold-light);
+            border: 1px solid rgba(201, 151, 44, 0.45);
+            border-radius: 14px;
+            padding: 0.6rem 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .score-box span.label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #7D5912;
+            display: block;
+        }
+
+        .score-box span.value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--bordeaux);
+        }
+
+        .progress-wrap {
+            margin-bottom: 1.25rem;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--sapin), var(--gold));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .filter-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.6rem;
+        }
+
+        .tab-btn {
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.65rem 0.85rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            color: var(--ink);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.35rem;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--bordeaux);
+            background: var(--bordeaux-light);
+        }
+
+        .tab-btn.active {
+            background: var(--bordeaux);
+            color: var(--white);
+            border-color: var(--bordeaux);
+        }
+
+        .qcm-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .question-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.4rem;
+            box-shadow: var(--shadow-soft);
+            transition: border-color 0.25s ease;
+        }
+
+        .question-card.correct {
+            border-color: var(--success);
+            box-shadow: 0 0 0 1px rgba(29, 77, 62, 0.2);
+        }
+
+        .question-card.wrong {
+            border-color: var(--error);
+            box-shadow: 0 0 0 1px rgba(155, 28, 46, 0.2);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .q-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .q-num {
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            color: var(--ink);
+        }
+
+        .q-cat {
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: var(--rose-brique-light);
+            color: var(--bordeaux);
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .q-status {
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status.ok { color: var(--success); }
+        .q-status.ko { color: var(--error); }
+
+        .q-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            font-family: inherit;
+            width: 100%;
+            text-align: left;
+            padding: 0.8rem 0.95rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            color: var(--ink);
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.18s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--bordeaux-light);
+            border-color: var(--rose-brique);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .opt-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .option-btn.opt-correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: 600;
+        }
+        .option-btn.opt-correct .opt-letter {
+            background: var(--success);
+            color: var(--white);
+            border-color: var(--success);
+        }
+
+        .option-btn.opt-wrong {
+            background: var(--error-bg);
+            border-color: var(--error);
+            color: var(--error);
+        }
+        .option-btn.opt-wrong .opt-letter {
+            background: var(--error);
+            color: var(--white);
+            border-color: var(--error);
+        }
+
+        .option-btn.opt-dim {
+            opacity: 0.58;
+        }
+
+        .q-explanation {
+            margin-top: 0.95rem;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            background: var(--gold-light);
+            border: 1px solid rgba(201, 151, 44, 0.4);
+            font-size: 0.86rem;
+            color: var(--ink);
+            animation: fadeInUp 0.25s ease-out;
+        }
+
+        .q-explanation strong {
+            color: var(--sapin);
+        }
+
+        /* =========================================================
+           4. SECTION 12 EXPRESSIONS COURANTES
+           ========================================================= */
+        .section-head-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .expressions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .expr-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .expr-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--rose-brique);
+        }
+
+        .expr-svg-wrap {
+            background: var(--cream);
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 128px;
+        }
+
+        .expr-num {
+            position: absolute;
+            top: 0.65rem;
+            left: 0.75rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--bordeaux);
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+        }
+
+        .expr-svg-box {
+            width: 150px;
+            height: 92px;
+        }
+
+        .expr-body {
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            flex-grow: 1;
+        }
+
+        .expr-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .expr-title {
+            font-size: 1.08rem;
+            color: var(--bordeaux);
+            line-height: 1.3;
+        }
+
+        .expr-en {
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--sapin);
+            background: var(--sapin-light);
+            padding: 0.35rem 0.6rem;
+            border-radius: 8px;
+            animation: fadeInUp 0.2s ease-out;
+        }
+
+        .expr-desc {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+        }
+
+        .expr-example {
+            margin-top: auto;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem 0.85rem;
+            font-size: 0.83rem;
+        }
+
+        .expr-example .ex-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--rose-brique);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .expr-example .ex-en {
+            margin-top: 0.45rem;
+            padding-top: 0.45rem;
+            border-top: 1px solid var(--border);
+            font-style: italic;
+            color: var(--ink-muted);
+            font-size: 0.8rem;
+            animation: fadeInUp 0.2s ease-out;
+        }
+
+        /* =========================================================
+           5. SECTION DIALOGUE
+           ========================================================= */
+        .dialogue-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .dialogue-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin: 1rem 0 1.25rem;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+
+        .speaker-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+        }
+
+        .pill-clara {
+            background: var(--rose-brique-light);
+            color: var(--bordeaux);
+            border: 1px solid rgba(196, 109, 94, 0.35);
+        }
+
+        .pill-julien {
+            background: var(--sapin-light);
+            color: var(--sapin);
+            border: 1px solid rgba(29, 77, 62, 0.3);
+        }
+
+        .dialogue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .dialogue-bubble {
+            max-width: 82%;
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .dialogue-bubble.clara {
+            align-self: flex-start;
+            background: var(--rose-brique-light);
+            border-color: rgba(196, 109, 94, 0.32);
+        }
+
+        .dialogue-bubble.julien {
+            align-self: flex-end;
+            background: var(--sapin-light);
+            border-color: rgba(29, 77, 62, 0.28);
+        }
+
+        .dialogue-bubble.speaking {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 151, 44, 0.3);
+            transform: scale(1.01);
+        }
+
+        .bubble-speaker {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 0.45rem;
+        }
+
+        .clara .bubble-speaker {
+            background: var(--bordeaux);
+            color: var(--white);
+        }
+
+        .julien .bubble-speaker {
+            background: var(--sapin);
+            color: var(--white);
+        }
+
+        .bubble-fr {
+            font-size: 0.95rem;
+            color: var(--ink);
+            line-height: 1.55;
+        }
+
+        .bubble-en {
+            margin-top: 0.6rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid rgba(36, 29, 29, 0.1);
+            font-size: 0.84rem;
+            font-style: italic;
+            color: var(--ink-muted);
+            animation: fadeInUp 0.2s ease-out;
+        }
+
+        /* Surlignage cliquable des 12 expressions dans le dialogue */
+        .expr-highlight {
+            background: var(--gold-light);
+            border-bottom: 2px solid var(--gold);
+            color: var(--bordeaux);
+            font-weight: 700;
+            padding: 0.05rem 0.3rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .expr-highlight:hover {
+            background: #F5DFAA;
+        }
+
+        /* Infobulle Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            width: min(370px, calc(100% - 2.5rem));
+            background: var(--bordeaux-dark);
+            color: var(--cream);
+            border: 1px solid var(--gold);
+            border-radius: 16px;
+            padding: 1rem 1.15rem;
+            box-shadow: 0 18px 40px rgba(36, 29, 29, 0.28);
+            z-index: 200;
+            transform: translateY(150%);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.28s ease;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .toast-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #F2D28B;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .toast h4 {
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: 0.2rem;
+        }
+
+        .toast p {
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .toast-en {
+            color: #F2D28B;
+            font-style: italic;
+            margin-bottom: 0.25rem;
+        }
+
+        .toast-close {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1.2rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .toast-close:hover {
+            color: var(--white);
+        }
+
+        /* =========================================================
+           6. PIED DE PAGE
+           ========================================================= */
+        footer {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        footer a {
+            color: var(--bordeaux);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+        @media (max-width: 992px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .expressions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .filter-tabs {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .expressions-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .dialogue-bubble {
+                max-width: 96%;
+            }
+            .card {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         1. EN-TÊTE & NAVIGATION
+         ========================================================= -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">🎄</div>
+                <div class="brand-text">
+                    <h1>Noël à Toulouse : Marché, traditions et spécialités</h1>
+                    <p>Leçon interactive basée sur la balade de Guillaume Posé – Professeur de français (16 min 14 s).</p>
+                </div>
+            </div>
+
+            <nav class="nav-links" aria-label="Navigation principale">
+                <a href="#section-video">Vidéo</a>
+                <a href="#section-qcm">QCM <span class="nav-pill" id="nav-score">0/20</span></a>
+                <a href="#section-expressions">12 Expressions</a>
+                <a href="#section-dialogue">Dialogue</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================
+             2. SECTION VIDÉO & REPÈRES
+             ===================================================== -->
+        <section id="section-video">
+            <div class="card hero-card">
+                <span class="badge badge-bordeaux">Balade hivernale • « La Ville rose »</span>
+                <h2 class="section-title">C’est comment Noël en France ? | Balade dans les rues de Toulouse</h2>
+                <p class="section-desc">
+                    Flâne avec Guillaume Posé de la rue Saint-Rome jusqu’à la place du Capitole : entre les chalets illuminés, l’odeur du vin chaud et de l’aligot-saucisse, les témoignages des passants et les idées de cadeaux artisanaux.
+                </p>
+            </div>
+
+            <div class="video-grid">
+                <div>
+                    <div class="video-wrapper">
+                        <iframe
+                            id="yt-player"
+                            src="https://www.youtube.com/embed/aRS9y4U4aVM?enablejsapi=1&rel=0"
+                            title="C’est comment Noël en France ? | Balade dans les rues de Toulouse — Guillaume Posé"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-meta">
+                        <span>Chaîne : <strong>Guillaume Posé - Professeur de français</strong> (16 décembre 2026)</span>
+                        <a href="https://youtu.be/aRS9y4U4aVM" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="badge badge-sapin">6 chapitres</span>
+                    <h3 style="font-size: 1.25rem; color: var(--bordeaux); margin-bottom: 0.25rem;">Repères temporels</h3>
+                    <p style="font-size: 0.82rem; color: var(--ink-muted);">Clique sur un chapitre pour sauter directement au bon moment dans la vidéo.</p>
+                    <div class="chapters-list" id="chapters-container"></div>
+                </div>
+            </div>
+
+            <!-- Encadré synthèse « À retenir » -->
+            <div class="specialties-box">
+                <span class="badge badge-gold">À retenir</span>
+                <h3>Les spécialités du Sud-Ouest et des fêtes de Noël</h3>
+                <p style="font-size: 0.88rem; color: var(--ink-muted);">
+                    Pendant la balade et le micro-trottoir sur la place du Capitole, plusieurs mets emblématiques de la table de fête française et occitane sont évoqués :
+                </p>
+                <div class="specialties-grid">
+                    <div class="specialty-item">
+                        <strong>Aligot</strong>
+                        Purée de pommes de terre et tome fraîche de l’Aubrac, filante et généreuse, souvent servie avec une saucisse de Toulouse.
+                    </div>
+                    <div class="specialty-item">
+                        <strong>Macarons à la violette</strong>
+                        Petites douceurs parfumées à la fleur emblématique de la Ville rose, très appréciées en cadeau.
+                    </div>
+                    <div class="specialty-item">
+                        <strong>Gâteau à la broche</strong>
+                        Spécialité pyrénéenne et aveyronnaise cuite lentement en rotation devant le feu, à la forme conique caractéristique.
+                    </div>
+                    <div class="specialty-item">
+                        <strong>Foie gras</strong>
+                        Incontournable des fêtes de fin d’année dans le Sud-Ouest, dégusté en entrée sur du pain grillé.
+                    </div>
+                    <div class="specialty-item">
+                        <strong>Dinde aux marrons</strong>
+                        Plat traditionnel du réveillon de Noël évoqué par les passants interrogés au micro-trottoir.
+                    </div>
+                    <div class="specialty-item">
+                        <strong>Bûche de Noël</strong>
+                        Dessert festif en forme de rondin de bois qui clôture le repas du 24 ou du 25 décembre.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             3. SECTION QCM INTERACTIF (20 QUESTIONS)
+             ===================================================== -->
+        <section id="section-qcm">
+            <div class="card">
+                <div class="qcm-header-top">
+                    <div>
+                        <span class="badge badge-sapin">Évaluation interactive</span>
+                        <h2 class="section-title">QCM Complet — 20 Questions</h2>
+                        <p class="section-desc">
+                            5 questions par catégorie (Compréhension, Vocabulaire, Grammaire, Prononciation). Chaque question a une seule bonne réponse, avec correction immédiate et explication pédagogique.
+                        </p>
+                    </div>
+                    <div class="score-actions">
+                        <div class="score-box">
+                            <div>
+                                <span class="label">Résultat</span>
+                                <span class="value" id="qcm-score-text">Score : 0 / 20</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-rose" onclick="resetQcm()">↺ Réinitialiser le QCM</button>
+                    </div>
+                </div>
+
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="qcm-progress-label">0 question répondue sur 20</span>
+                        <span id="qcm-progress-pct">0 %</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="qcm-progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="filter-tabs" role="tablist" aria-label="Filtrer les questions par catégorie">
+                    <button class="tab-btn active" id="tab-all" onclick="filterQcm('all')">
+                        <span>Toutes (20)</span><span id="score-all">0/20</span>
+                    </button>
+                    <button class="tab-btn" id="tab-comprehension" onclick="filterQcm('comprehension')">
+                        <span>Compréhension (5)</span><span id="score-comprehension">0/5</span>
+                    </button>
+                    <button class="tab-btn" id="tab-vocabulaire" onclick="filterQcm('vocabulaire')">
+                        <span>Vocabulaire (5)</span><span id="score-vocabulaire">0/5</span>
+                    </button>
+                    <button class="tab-btn" id="tab-grammaire" onclick="filterQcm('grammaire')">
+                        <span>Grammaire (5)</span><span id="score-grammaire">0/5</span>
+                    </button>
+                    <button class="tab-btn" id="tab-prononciation" onclick="filterQcm('prononciation')">
+                        <span>Prononciation (5)</span><span id="score-prononciation">0/5</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="qcm-list" id="qcm-list"></div>
+        </section>
+
+        <!-- =====================================================
+             4. SECTION 12 EXPRESSIONS COURANTES
+             ===================================================== -->
+        <section id="section-expressions">
+            <div class="card section-head-flex">
+                <div>
+                    <span class="badge badge-rose">Expressions authentiques</span>
+                    <h2 class="section-title">12 Expressions Courantes de la Vidéo</h2>
+                    <p class="section-desc">
+                        Retrouve 12 tournures utiles employées par Guillaume Posé et les Toulousains, illustrées en SVG avec un exemple concret du quotidien.
+                    </p>
+                </div>
+                <button class="btn btn-gold" id="btn-all-expr-en" onclick="toggleAllExpressionsEn()">
+                    Tout traduire en anglais
+                </button>
+            </div>
+
+            <div class="expressions-grid" id="expressions-grid"></div>
+        </section>
+
+        <!-- =====================================================
+             5. SECTION DIALOGUE INSPIRÉ DE LA VIDÉO
+             ===================================================== -->
+        <section id="section-dialogue">
+            <div class="card">
+                <div class="section-head-flex" style="padding-bottom: 1.25rem; border-bottom: 1px solid var(--border);">
+                    <div>
+                        <span class="badge badge-bordeaux">Mise en situation</span>
+                        <h2 class="section-title">Rencontre place du Capitole : un soir de décembre à Toulouse</h2>
+                        <p class="section-desc">
+                            Deux amis, Clara et Julien, se retrouvent au marché de Noël de Toulouse pour manger un morceau et finir leurs cadeaux.
+                        </p>
+                    </div>
+                    <div class="dialogue-controls">
+                        <button class="btn btn-sapin" id="btn-dialogue-en" onclick="toggleDialogueEn()">
+                            Afficher la traduction anglaise
+                        </button>
+                        <button class="btn btn-gold" id="btn-play-audio" onclick="playDialogueAudio()">
+                            🔊 Écouter le dialogue
+                        </button>
+                        <button class="btn btn-bordeaux hidden" id="btn-stop-audio" onclick="stopDialogueAudio()">
+                            ⏹ Arrêter
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dialogue-legend">
+                    <strong>Intervenants :</strong>
+                    <span class="speaker-pill pill-clara">Clara</span>
+                    <span class="speaker-pill pill-julien">Julien</span>
+                    <span style="margin-left: auto; font-size: 0.78rem;">Astuce : clique sur une expression surlignée pour voir son rappel.</span>
+                </div>
+
+                <div class="dialogue-list" id="dialogue-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         6. PIED DE PAGE
+         ========================================================= -->
+    <footer>
+        <p>
+            Leçon interactive inspirée de la vidéo <strong>« C’est comment Noël en France ? | Balade dans les rues de Toulouse »</strong> —
+            Chaîne <a href="https://youtu.be/aRS9y4U4aVM" target="_blank" rel="noopener noreferrer">Guillaume Posé - Professeur de français</a> (16 décembre 2026).
+        </p>
+    </footer>
+
+    <!-- Infobulle flottante au clic sur une expression du dialogue -->
+    <div id="expr-toast" class="toast" role="status" aria-live="polite">
+        <div>
+            <span class="toast-tag">Expression de la vidéo</span>
+            <h4 id="toast-fr"></h4>
+            <p class="toast-en" id="toast-en"></p>
+            <p id="toast-ex"></p>
+        </div>
+        <button class="toast-close" onclick="closeExprToast()" aria-label="Fermer">×</button>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT AUTONOME
+         ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. CHAPITRES TEMPORELS DE LA VIDÉO (6 ÉTAPES)
+        // ---------------------------------------------------------
+        const videoChapters = [
+            { num: 1, time: "00:00", seconds: 0, title: "Rue Saint-Rome & Place du Capitole" },
+            { num: 2, time: "01:10", seconds: 70, title: "Les chalets du marché de Noël" },
+            { num: 3, time: "02:58", seconds: 178, title: "L'aligot-saucisse & le vin chaud" },
+            { num: 4, time: "05:49", seconds: 349, title: "Manèges, patinoire & sapin de Noël" },
+            { num: 5, time: "07:08", seconds: 428, title: "Micro-trottoir : traditions & repas" },
+            { num: 6, time: "10:58", seconds: 658, title: "Idées de cadeaux & illuminations" }
+        ];
+
+        // ---------------------------------------------------------
+        // 2. QCM DE 20 QUESTIONS (ÉQUIRÉPARTITION STRICTE : 5 A, 5 B, 5 C, 5 D)
+        // ---------------------------------------------------------
+        const qcmData = [
+            // Compréhension
+            {
+                id: 1,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Sur quelle place emblématique se trouve le marché de Noël de Toulouse ?",
+                options: [
+                    "Place de la Concorde",
+                    "Place du Capitole",
+                    "Place Bellecour",
+                    "Place Stanislas"
+                ],
+                correctIndex: 1, // B
+                explanation: "Le marché de Noël de Toulouse s’installe chaque année sur la célèbre place du Capitole, au cœur de la ville."
+            },
+            {
+                id: 2,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quelle est la particularité principale de l'aligot que Guillaume déguste ?",
+                options: [
+                    "C'est un dessert glacé aux marrons",
+                    "C'est une soupe froide à la tomate",
+                    "C'est un pain brioché à la cannelle",
+                    "C'est une purée au fromage filante et élastique"
+                ],
+                correctIndex: 3, // D
+                explanation: "L’aligot est une spécialité de l’Aubrac composée de purée de pommes de terre et de tome fraîche, réputée pour sa texture très filante."
+            },
+            {
+                id: 3,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Avec quoi est préparé le vin chaud traditionnel vendu sur le marché ?",
+                options: [
+                    "Du vin chauffé avec des agrumes et des épices",
+                    "Du vin rouge mélangé à du lait chaud",
+                    "Du jus de pomme pétillant et du sirop de violette",
+                    "Du vin blanc servi avec des glaçons"
+                ],
+                correctIndex: 0, // A
+                explanation: "Le vin chaud traditionnel associe du vin chauffé à des tranches d’agrumes (comme l’orange) et des épices hivernales (cannelle, clou de girofle)."
+            },
+            {
+                id: 4,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Quelle attraction est prévue spécialement pour les plus petits enfants au marché ?",
+                options: [
+                    "Un simulateur de ski",
+                    "Un toboggan géant",
+                    "La pêche au canard",
+                    "Une grande roue panoramique"
+                ],
+                correctIndex: 2, // C
+                explanation: "La pêche au canard est un stand ludique classique destiné aux plus jeunes enfants dans les marchés et fêtes foraines."
+            },
+            {
+                id: 5,
+                category: "comprehension",
+                categoryLabel: "Compréhension",
+                question: "Selon l'un des passants interrogés originaire de l'Aveyron, quel plat traditionnel accompagne la dinde ?",
+                options: [
+                    "Des frites maison",
+                    "Des marrons",
+                    "Des pâtes fraîches",
+                    "Du riz safrané"
+                ],
+                correctIndex: 1, // B
+                explanation: "La dinde aux marrons est un grand classique du repas de Noël en France."
+            },
+
+            // Vocabulaire
+            {
+                id: 6,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Que signifie l'expression « C'est un régal pour les yeux » utilisée par Guillaume ?",
+                options: [
+                    "Cela pique les yeux à cause du froid",
+                    "C'est difficile à regarder",
+                    "C'est un plat réservé aux enfants",
+                    "C'est magnifique à voir"
+                ],
+                correctIndex: 3, // D
+                explanation: "« Un régal pour les yeux » désigne un spectacle, un décor ou une vitrine particulièrement agréable et beau à contempler."
+            },
+            {
+                id: 7,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Dans « des gens qui se bousculent pour aller chercher des cadeaux », que veut dire « se bousculer » ?",
+                options: [
+                    "Se pousser dans la foule en se pressant",
+                    "Se saluer poliment",
+                    "S'asseoir sur un banc",
+                    "Échanger des paquets"
+                ],
+                correctIndex: 0, // A
+                explanation: "« Se bousculer » signifie se heurter ou se pousser mutuellement dans une foule pressée."
+            },
+            {
+                id: 8,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Que désigne « la mairie » (que Guillaume appelle aussi « l'hôtel de ville ») ?",
+                options: [
+                    "Un hôtel de luxe",
+                    "Une gare ferroviaire",
+                    "Le bâtiment officiel de la ville",
+                    "Un grand centre commercial"
+                ],
+                correctIndex: 2, // C
+                explanation: "La mairie (ou l’hôtel de ville dans les grandes communes) abrite l’administration municipale et le bureau du maire."
+            },
+            {
+                id: 9,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Dans la vidéo, qu'est-ce qu'une « bûche de Noël » ?",
+                options: [
+                    "Un morceau de bois offert en cadeau",
+                    "Un dessert traditionnel en forme de rondin",
+                    "Une bougie parfumée",
+                    "Une chanson d'hiver"
+                ],
+                correctIndex: 1, // B
+                explanation: "La bûche de Noël est le dessert traditionnel des fêtes en France, roulé ou glacé en forme de bûche de bois."
+            },
+            {
+                id: 10,
+                category: "vocabulaire",
+                categoryLabel: "Vocabulaire",
+                question: "Que veut dire l'expression « remporter la manche » à propos du choix entre un sac et un foulard ?",
+                options: [
+                    "Perdre un vêtement",
+                    "Coudre un pull",
+                    "Refuser un cadeau",
+                    "Gagner la comparaison / être préféré"
+                ],
+                correctIndex: 3, // D
+                explanation: "Au sens figuré, « remporter la manche » signifie sortir vainqueur d’une étape, d’un duel ou d’une comparaison."
+            },
+
+            // Grammaire
+            {
+                id: 11,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans « Il faut que tu viennes au marché de Noël », quel mode verbal est employé après « il faut que » ?",
+                options: [
+                    "Le subjonctif présent",
+                    "Le conditionnel passé",
+                    "L'imparfait",
+                    "Le futur simple"
+                ],
+                correctIndex: 0, // A
+                explanation: "La tournure impersonnelle d’obligation « il faut que » exige toujours le mode subjonctif : « que tu viennes »."
+            },
+            {
+                id: 12,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans « j'y vais chaque année », que remplace le pronom « y » ?",
+                options: [
+                    "Les cadeaux",
+                    "Mes parents",
+                    "Au marché de Noël",
+                    "Le vin chaud"
+                ],
+                correctIndex: 2, // C
+                explanation: "Le pronom adverbial « y » remplace un complément de lieu introduit par « à » (« aller au marché de Noël » → « y aller »)."
+            },
+            {
+                id: 13,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Quelle est la bonne forme pour compléter : « C'est un mélange de purée ___ pommes de terre » ?",
+                options: [
+                    "en",
+                    "de",
+                    "à la",
+                    "sur"
+                ],
+                correctIndex: 1, // B
+                explanation: "On utilise la préposition « de » pour indiquer la composition d’une préparation culinaire : « une purée de pommes de terre »."
+            },
+            {
+                id: 14,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Dans « les décorations qui ont été mises en place », à quel temps et quelle voix est le verbe ?",
+                options: [
+                    "Présent actif",
+                    "Futur simple passif",
+                    "Imparfait actif",
+                    "Passé composé passif"
+                ],
+                correctIndex: 3, // D
+                explanation: "« Ont été mises » est conjugué au passé composé à la voix passive (auxiliaire « être » au passé composé + participe passé accordé)."
+            },
+            {
+                id: 15,
+                category: "grammaire",
+                categoryLabel: "Grammaire",
+                question: "Comment transforme-t-on « Je prends une barquette d'aligot » avec le pronom « en » ?",
+                options: [
+                    "J'en prends une barquette.",
+                    "J'y prends une barquette.",
+                    "Je la prends une barquette.",
+                    "Je lui prends une barquette."
+                ],
+                correctIndex: 0, // A
+                explanation: "Le pronom « en » remplace un complément introduit par « de » / « d’ » (« d’aligot ») lorsqu’une quantité (« une barquette ») est exprimée."
+            },
+
+            // Prononciation
+            {
+                id: 16,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment prononce-t-on le « t » final dans le mot « aligot » ?",
+                options: [
+                    "On le prononce [t] clairement",
+                    "On le prononce [s]",
+                    "Il est muet",
+                    "On le prononce [d]"
+                ],
+                correctIndex: 2, // C
+                explanation: "En français, le « t » final de « aligot » est muet : on prononce [a.li.ɡo]."
+            },
+            {
+                id: 17,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Quel son entend-on dans la lettre « ï » de « Noël » (tréma sur le « e ») ?",
+                options: [
+                    "Le son [u]",
+                    "On sépare les voyelles : no-ël",
+                    "Le son [wa]",
+                    "Une syllabe muette"
+                ],
+                correctIndex: 1, // B
+                explanation: "Le tréma sur le « ë » de « Noël » indique qu’il faut prononcer les deux voyelles séparément : [nɔ.ɛl]."
+            },
+            {
+                id: 18,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Dans « des cadeaux originaux », comment se fait la liaison entre « des » et « cadeaux » puis entre « cadeaux » et « originaux » ?",
+                options: [
+                    "Liaison obligatoire [z] partout",
+                    "Aucune liaison possible",
+                    "Liaison en [t]",
+                    "Pas de liaison devant [k], liaison facultative [z] devant [o]"
+                ],
+                correctIndex: 3, // D
+                explanation: "« Cadeaux » commence par une consonne ([k]), donc aucune liaison après « des ». Devant « originaux » (voyelle [o]), la liaison en [z] est facultative à l’oral."
+            },
+            {
+                id: 19,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Comment se prononce le « g » dans « fromage » et « gaufre » ?",
+                options: [
+                    "[ʒ] dans « fromage » et [ɡ] dans « gaufre »",
+                    "[ɡ] dans les deux mots",
+                    "[ʒ] dans les deux mots",
+                    "Le « g » est muet dans les deux mots"
+                ],
+                correctIndex: 0, // A
+                explanation: "Devant « e/i/y », le « g » se prononce [ʒ] (« fromage »). Devant « a/o/u », il se prononce [ɡ] dur (« gaufre »)."
+            },
+            {
+                id: 20,
+                category: "prononciation",
+                categoryLabel: "Prononciation",
+                question: "Dans le mot « saucisson », quel son fait le « ç » ou le double « ss » ?",
+                options: [
+                    "[z] comme dans « maison »",
+                    "[ʃ] comme dans « chocolat »",
+                    "[s] comme dans « sapin »",
+                    "[k] comme dans « cadeau »"
+                ],
+                correctIndex: 2, // C
+                explanation: "Entre deux voyelles, le double « ss » (tout comme « ç ») conserve toujours le son sourd [s] comme dans « sapin »."
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 3. LES 12 EXPRESSIONS COURANTES AVEC SVG PERSONNALISÉS
+        // ---------------------------------------------------------
+        const expressionsData = [
+            {
+                id: 1,
+                fr: "Les fêtes de fin d'année",
+                en: "The year-end holidays",
+                desc: "Désigne la période festive de décembre qui englobe Noël et le Nouvel An.",
+                exampleFr: "Les rues de Toulouse s'illuminent dès début décembre pour les fêtes de fin d'année.",
+                exampleEn: "The streets of Toulouse light up from early December for the year-end holidays.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#FBF4E4"/>
+                        <rect x="34" y="28" width="82" height="44" rx="8" fill="#FFFFFF" stroke="#7A1F2B" stroke-width="2"/>
+                        <rect x="34" y="28" width="82" height="14" rx="6" fill="#7A1F2B"/>
+                        <circle cx="52" cy="54" r="5" fill="#C9972C"/>
+                        <circle cx="75" cy="54" r="5" fill="#1D4D3E"/>
+                        <circle cx="98" cy="54" r="5" fill="#C46D5E"/>
+                        <path d="M52 20 V30 M98 20 V30" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 2,
+                fr: "Être dans l'ambiance de Noël",
+                en: "To be in the Christmas spirit",
+                desc: "Ressentir la magie, la chaleur et la joie propres à la période de Noël.",
+                exampleFr: "Avec les guirlandes et la musique sur la place, on est tout de suite dans l'ambiance de Noël.",
+                exampleEn: "With the fairy lights and the music on the square, you're immediately in the Christmas spirit.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#EAF2EE"/>
+                        <polygon points="75,14 48,54 102,54" fill="#1D4D3E"/>
+                        <polygon points="75,30 42,68 108,68" fill="#25624F"/>
+                        <rect x="69" y="68" width="12" height="12" rx="2" fill="#7A1F2B"/>
+                        <circle cx="75" cy="14" r="5" fill="#C9972C"/>
+                        <circle cx="64" cy="48" r="3.5" fill="#C46D5E"/>
+                        <circle cx="86" cy="56" r="3.5" fill="#C9972C"/>
+                        <circle cx="72" cy="60" r="3" fill="#FFFFFF"/>
+                      </svg>`
+            },
+            {
+                id: 3,
+                fr: "C'est un régal pour les yeux",
+                en: "It's a feast for the eyes",
+                desc: "S'emploie devant un spectacle, une décoration ou une vitrine absolument magnifique.",
+                exampleFr: "Les illuminations de la place du Capitole à la tombée de la nuit, c'est un régal pour les yeux !",
+                exampleEn: "The illuminations on Place du Capitole at dusk are a feast for the eyes!",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#F9EFED"/>
+                        <path d="M28 46 Q75 14 122 46 Q75 78 28 46 Z" fill="#FFFFFF" stroke="#7A1F2B" stroke-width="2.5"/>
+                        <circle cx="75" cy="46" r="12" fill="#C9972C"/>
+                        <circle cx="75" cy="46" r="6" fill="#241D1D"/>
+                        <circle cx="79" cy="42" r="2.5" fill="#FFFFFF"/>
+                        <path d="M112 22 L114 27 L119 29 L114 31 L112 36 L110 31 L105 29 L110 27 Z" fill="#C9972C"/>
+                      </svg>`
+            },
+            {
+                id: 4,
+                fr: "J'ai un petit peu faim",
+                en: "I'm feeling a little hungry",
+                desc: "Manière courante et douce de dire qu'on a un petit creux et qu'on mangerait volontiers un morceau.",
+                exampleFr: "On s'arrête prendre un chocolat chaud ou un sandwich ? J'ai un petit peu faim.",
+                exampleEn: "Shall we stop to grab a hot chocolate or a sandwich? I'm feeling a little hungry.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#FBF4E4"/>
+                        <ellipse cx="75" cy="54" rx="34" ry="12" fill="#FFFFFF" stroke="#C46D5E" stroke-width="2"/>
+                        <path d="M50 52 C52 34 98 34 100 52 Z" fill="#C9972C"/>
+                        <path d="M62 28 Q66 20 62 14 M76 26 Q80 18 76 12 M90 28 Q94 20 90 14" fill="none" stroke="#7A1F2B" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 5,
+                fr: "C'est un délice !",
+                en: "It's delicious / a real treat!",
+                desc: "Exclamation enthousiaste pour féliciter un plat, un dessert ou une boisson savoureuse.",
+                exampleFr: "Goûte ce macaron à la violette tout frais, c'est un délice !",
+                exampleEn: "Taste this fresh violet macaron, it's a real treat!",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#F7EBED"/>
+                        <rect x="44" y="34" width="62" height="14" rx="7" fill="#C46D5E"/>
+                        <rect x="48" y="47" width="54" height="6" rx="3" fill="#FBF4E4"/>
+                        <rect x="44" y="52" width="62" height="14" rx="7" fill="#C46D5E"/>
+                        <path d="M75 18 L77 23 L82 25 L77 27 L75 32 L73 27 L68 25 L73 23 Z" fill="#C9972C"/>
+                      </svg>`
+            },
+            {
+                id: 6,
+                fr: "Faire plaisir à quelqu'un",
+                en: "To make someone happy / please someone",
+                desc: "Offrir un cadeau ou rendre un service dans le but d'apporter de la joie à une personne.",
+                exampleFr: "J'ai acheté ce beau foulard artisanal pour faire plaisir à ma sœur à Noël.",
+                exampleEn: "I bought this lovely handmade scarf to make my sister happy for Christmas.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#F9EFED"/>
+                        <rect x="48" y="34" width="54" height="40" rx="6" fill="#7A1F2B"/>
+                        <rect x="70" y="34" width="10" height="40" fill="#C9972C"/>
+                        <rect x="44" y="26" width="62" height="12" rx="4" fill="#9B2C3B"/>
+                        <path d="M75 26 C64 12 52 22 65 26 M75 26 C86 12 98 22 85 26" fill="none" stroke="#C9972C" stroke-width="3" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 7,
+                fr: "Se bousculer",
+                en: "To jostle / push through the crowd",
+                desc: "Se pousser dans une foule lorsque beaucoup de personnes veulent passer au même endroit.",
+                exampleFr: "Le dernier samedi avant Noël, tout le monde se bouscule dans les boutiques du centre-ville.",
+                exampleEn: "On the last Saturday before Christmas, everyone jostles in the downtown shops.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#EAF2EE"/>
+                        <circle cx="48" cy="36" r="8" fill="#1D4D3E"/>
+                        <path d="M36 66 C36 50 60 50 60 66" fill="#1D4D3E"/>
+                        <circle cx="75" cy="32" r="9" fill="#7A1F2B"/>
+                        <path d="M61 66 C61 48 89 48 89 66" fill="#7A1F2B"/>
+                        <circle cx="102" cy="36" r="8" fill="#C46D5E"/>
+                        <path d="M90 66 C90 50 114 50 114 66" fill="#C46D5E"/>
+                      </svg>`
+            },
+            {
+                id: 8,
+                fr: "Je ne peux pas résister à…",
+                en: "I can't resist…",
+                desc: "Exprime une tentation si forte (souvent gourmande) qu'il est impossible de dire non.",
+                exampleFr: "Chaque hiver, je ne peux pas résister à une tasse de vin chaud aux épices sur le marché.",
+                exampleEn: "Every winter, I can't resist a cup of spiced mulled wine at the market.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#F7EBED"/>
+                        <rect x="50" y="34" width="44" height="36" rx="8" fill="#7A1F2B"/>
+                        <path d="M94 42 H104 C112 42 112 60 104 60 H94" fill="none" stroke="#7A1F2B" stroke-width="5"/>
+                        <circle cx="64" cy="34" r="5" fill="#C9972C"/>
+                        <path d="M66 24 Q70 18 66 12 M78 24 Q82 18 78 12" fill="none" stroke="#C46D5E" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 9,
+                fr: "De temps en temps",
+                en: "From time to time",
+                desc: "De manière occasionnelle, pas tous les jours mais de façon régulière.",
+                exampleFr: "De temps en temps, j'aime me promener sans but sous les arcades du Capitole.",
+                exampleEn: "From time to time, I like to stroll aimlessly under the arcades of the Capitole.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#FBF4E4"/>
+                        <circle cx="75" cy="46" r="26" fill="#FFFFFF" stroke="#1D4D3E" stroke-width="3"/>
+                        <line x1="75" y1="46" x2="75" y2="30" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="75" y1="46" x2="88" y2="46" stroke="#C9972C" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="75" cy="46" r="3" fill="#241D1D"/>
+                      </svg>`
+            },
+            {
+                id: 10,
+                fr: "Ça dépend",
+                en: "It depends",
+                desc: "Réponse nuancée qui indique qu'un choix varie selon les circonstances ou les goûts.",
+                exampleFr: "Tu viens en métro ou à pied ce soir ? Ça dépend de la météo !",
+                exampleEn: "Are you coming by subway or on foot tonight? It depends on the weather!",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#EAF2EE"/>
+                        <line x1="75" y1="22" x2="75" y2="70" stroke="#241D1D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="40" y1="38" x2="110" y2="28" stroke="#1D4D3E" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="40" cy="49" r="9" fill="#C46D5E"/>
+                        <circle cx="110" cy="39" r="9" fill="#C9972C"/>
+                      </svg>`
+            },
+            {
+                id: 11,
+                fr: "À droite à gauche",
+                en: "Here and there / all over the place",
+                desc: "Un peu partout, dans plusieurs directions ou dans différents endroits.",
+                exampleFr: "J'ai fait mes achats de Noël à droite à gauche chez des artisans locaux.",
+                exampleEn: "I did my Christmas shopping here and there at local artisans' stalls.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#F9EFED"/>
+                        <line x1="75" y1="20" x2="75" y2="74" stroke="#7A1F2B" stroke-width="4" stroke-linecap="round"/>
+                        <polygon points="75,26 112,26 122,34 112,42 75,42" fill="#1D4D3E"/>
+                        <polygon points="75,46 38,46 28,54 38,62 75,62" fill="#C9972C"/>
+                      </svg>`
+            },
+            {
+                id: 12,
+                fr: "Remporter la manche",
+                en: "To win the round / come out on top",
+                desc: "Être préféré lors d'une comparaison ou gagner une étape dans un choix.",
+                exampleFr: "Entre le sac en cuir et le foulard en laine, c'est finalement le foulard qui remporte la manche.",
+                exampleEn: "Between the leather bag and the wool scarf, it's ultimately the scarf that wins the round.",
+                svg: `<svg viewBox="0 0 150 92" width="100%" height="100%" aria-hidden="true">
+                        <rect width="150" height="92" rx="12" fill="#FBF4E4"/>
+                        <path d="M54 24 H96 V38 C96 52 86 58 75 58 C64 58 54 52 54 38 Z" fill="#C9972C"/>
+                        <rect x="70" y="58" width="10" height="10" fill="#A67A1E"/>
+                        <rect x="58" y="68" width="34" height="6" rx="3" fill="#7A1F2B"/>
+                        <path d="M54 30 H44 C44 40 48 44 54 44 M96 30 H106 C106 40 102 44 96 44" fill="none" stroke="#C9972C" stroke-width="3"/>
+                      </svg>`
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // 4. DIALOGUE : "Rencontre place du Capitole" (12 répliques)
+        // ---------------------------------------------------------
+        const dialogueLines = [
+            {
+                speaker: "Clara",
+                role: "clara",
+                fr: "Salut Julien ! Contente qu’on se retrouve enfin pour <span class='expr-highlight' data-expr='1'>les fêtes de fin d'année</span> !",
+                en: "Hi Julien! So glad we're finally meeting up for the year-end holidays!",
+                plain: "Salut Julien ! Contente qu’on se retrouve enfin pour les fêtes de fin d'année !"
+            },
+            {
+                speaker: "Julien",
+                role: "julien",
+                fr: "Moi aussi, Clara ! Dès qu’on arrive sur la place du Capitole, on est tout de suite <span class='expr-highlight' data-expr='2'>dans l'ambiance de Noël</span>.",
+                en: "Me too, Clara! As soon as you arrive on Place du Capitole, you're immediately in the Christmas spirit.",
+                plain: "Moi aussi, Clara ! Dès qu’on arrive sur la place du Capitole, on est tout de suite dans l'ambiance de Noël."
+            },
+            {
+                speaker: "Clara",
+                role: "clara",
+                fr: "Regarde la façade illuminée de la mairie : franchement, <span class='expr-highlight' data-expr='3'>c'est un régal pour les yeux</span> !",
+                en: "Look at the lit-up facade of City Hall: honestly, it's a feast for the eyes!",
+                plain: "Regarde la façade illuminée de la mairie : franchement, c'est un régal pour les yeux !"
+            },
+            {
+                speaker: "Julien",
+                role: "julien",
+                fr: "C’est magnifique ! Par contre, <span class='expr-highlight' data-expr='4'>j'ai un petit peu faim</span>. On commence par une barquette d’aligot-saucisse ?",
+                en: "It's gorgeous! On the other hand, I'm feeling a little hungry. Shall we start with a tray of aligot and sausage?",
+                plain: "C’est magnifique ! Par contre, j'ai un petit peu faim. On commence par une barquette d’aligot-saucisse ?"
+            },
+            {
+                speaker: "Clara",
+                role: "clara",
+                fr: "Excellente idée ! Tu sais, <span class='expr-highlight' data-expr='8'>je ne peux pas résister à</span> un bon aligot bien filant quand il fait froid.",
+                en: "Great idea! You know, I can't resist a good, stretchy aligot when it's cold out.",
+                plain: "Excellente idée ! Tu sais, je ne peux pas résister à un bon aligot bien filant quand il fait froid."
+            },
+            {
+                speaker: "Julien",
+                role: "julien",
+                fr: "Tiens, goûte le mien avec un peu de vin chaud aux épices… Mmm, <span class='expr-highlight' data-expr='5'>c'est un délice !</span>",
+                en: "Here, taste mine with a little spiced mulled wine… Mmm, it's delicious!",
+                plain: "Tiens, goûte le mien avec un peu de vin chaud aux épices… Mmm, c'est un délice !"
+            },
+            {
+                speaker: "Clara",
+                role: "clara",
+                fr: "Tu m’étonnes ! On ne mange pas ça tous les jours, mais <span class='expr-highlight' data-expr='9'>de temps en temps</span>, ça réchauffe vraiment le cœur.",
+                en: "I'm not surprised! We don't eat that every day, but from time to time, it really warms the heart.",
+                plain: "Tu m’étonnes ! On ne mange pas ça tous les jours, mais de temps en temps, ça réchauffe vraiment le cœur."
+            },
+            {
+                speaker: "Julien",
+                role: "julien",
+                fr: "Par contre, il y a tellement de monde ce soir que les gens commencent à <span class='expr-highlight' data-expr='7'>se bousculer</span> devant les chalets.",
+                en: "On the other hand, there are so many people tonight that folks are starting to jostle in front of the chalets.",
+                plain: "Par contre, il y a tellement de monde ce soir que les gens commencent à se bousculer devant les chalets."
+            },
+            {
+                speaker: "Clara",
+                role: "clara",
+                fr: "Oui, tout le monde cherche les derniers cadeaux <span class='expr-highlight' data-expr='11'>à droite à gauche</span>. Tu as déjà trouvé pour ta sœur ?",
+                en: "Yes, everyone is looking for last-minute gifts here and there. Have you already found something for your sister?",
+                plain: "Oui, tout le monde cherche les derniers cadeaux à droite à gauche. Tu as déjà trouvé pour ta sœur ?"
+            },
+            {
+                speaker: "Julien",
+                role: "julien",
+                fr: "J’hésite encore entre des macarons à la violette et un foulard artisanal pour <span class='expr-highlight' data-expr='6'>faire plaisir à</span> maman et à ma sœur.",
+                en: "I'm still hesitating between violet macarons and a handmade scarf to make Mom and my sister happy.",
+                plain: "J’hésite encore entre des macarons à la violette et un foulard artisanal pour faire plaisir à maman et à ma sœur."
+            },
+            {
+                speaker: "Clara",
+                role: "clara",
+                fr: "<span class='expr-highlight' data-expr='10'>Ça dépend</span> de ce qu’elles préfèrent, mais le foulard en laine tient chaud tout l’hiver !",
+                en: "It depends on what they prefer, but a wool scarf keeps you warm all winter!",
+                plain: "Ça dépend de ce qu’elles préfèrent, mais le foulard en laine tient chaud tout l’hiver !"
+            },
+            {
+                speaker: "Julien",
+                role: "julien",
+                fr: "Tu as raison, c’est le foulard qui <span class='expr-highlight' data-expr='12'>remporte la manche</span> ! Et moi, je prends une boîte de macarons pour notre soirée.",
+                en: "You're right, the scarf wins the round! And I'll grab a box of macarons for our evening.",
+                plain: "Tu as raison, c’est le foulard qui remporte la manche ! Et moi, je prends une boîte de macarons pour notre soirée."
+            }
+        ];
+
+        // ---------------------------------------------------------
+        // ÉTAT DE L'APPLICATION
+        // ---------------------------------------------------------
+        let qcmState = {};
+        let currentCategory = 'all';
+        let individualExprEn = {};
+        let showDialogueEnglish = false;
+        let audioPlaying = false;
+        let toastTimer = null;
+
+        window.onload = function () {
+            renderChapters();
+            renderQcm();
+            renderExpressions();
+            renderDialogue();
+            setupDialogueHighlightEvents();
+        };
+
+        // ---------------------------------------------------------
+        // CHAPITRES VIDÉO
+        // ---------------------------------------------------------
+        function renderChapters() {
+            const container = document.getElementById('chapters-container');
+            container.innerHTML = videoChapters.map(ch => `
+                <button class="chapter-btn" onclick="jumpToChapter(${ch.seconds})">
+                    <span class="chapter-time">${ch.time}</span>
+                    <span class="chapter-title">${ch.num}) ${ch.title}</span>
+                </button>
+            `).join('');
+        }
+
+        function jumpToChapter(seconds) {
+            const iframe = document.getElementById('yt-player');
+            iframe.src = `https://www.youtube.com/embed/aRS9y4U4aVM?start=${seconds}&autoplay=1&enablejsapi=1&rel=0`;
+        }
+
+        // ---------------------------------------------------------
+        // QCM INTERACTIF
+        // ---------------------------------------------------------
+        function renderQcm() {
+            const container = document.getElementById('qcm-list');
+            const letters = ['A', 'B', 'C', 'D'];
+            const filtered = currentCategory === 'all'
+                ? qcmData
+                : qcmData.filter(q => q.category === currentCategory);
+
+            container.innerHTML = filtered.map(q => {
+                const chosen = qcmState[q.id];
+                const answered = chosen !== undefined;
+                const isRight = chosen === q.correctIndex;
+                const cardClass = answered ? (isRight ? 'question-card correct' : 'question-card wrong') : 'question-card';
+
+                return `
+                    <article class="${cardClass}">
+                        <div class="q-top">
+                            <div class="q-badges">
+                                <span class="q-num">Question ${q.id} / 20</span>
+                                <span class="q-cat">${q.categoryLabel}</span>
+                            </div>
+                            ${answered ? `
+                                <span class="q-status ${isRight ? 'ok' : 'ko'}">
+                                    ${isRight ? '✓ Bonne réponse !' : '✗ Réponse incorrecte'}
+                                </span>
+                            ` : ''}
+                        </div>
+                        <h3 class="q-title">${q.question}</h3>
+                        <div class="options-grid">
+                            ${q.options.map((opt, idx) => {
+                                let cls = 'option-btn';
+                                if (answered) {
+                                    if (idx === q.correctIndex) cls += ' opt-correct';
+                                    else if (idx === chosen) cls += ' opt-wrong';
+                                    else cls += ' opt-dim';
+                                }
+                                return `
+                                    <button class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuestion(${q.id}, ${idx})">
+                                        <span class="opt-letter">${letters[idx]}</span>
+                                        <span>${opt}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${answered ? `
+                            <div class="q-explanation">
+                                <strong>Réponse ${letters[q.correctIndex]} —</strong> ${q.explanation}
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+
+            refreshQcmStats();
+            refreshCategoryTabs();
+        }
+
+        function answerQuestion(qId, optionIndex) {
+            if (qcmState[qId] !== undefined) return;
+            qcmState[qId] = optionIndex;
+            renderQcm();
+        }
+
+        function filterQcm(cat) {
+            currentCategory = cat;
+            renderQcm();
+        }
+
+        function refreshCategoryTabs() {
+            ['all', 'comprehension', 'vocabulaire', 'grammaire', 'prononciation'].forEach(cat => {
+                const btn = document.getElementById(`tab-${cat}`);
+                if (!btn) return;
+                btn.classList.toggle('active', cat === currentCategory);
+            });
+        }
+
+        function refreshQcmStats() {
+            let totalRight = 0;
+            const totalAnswered = Object.keys(qcmState).length;
+            const catCounts = { comprehension: 0, vocabulaire: 0, grammaire: 0, prononciation: 0 };
+
+            qcmData.forEach(q => {
+                if (qcmState[q.id] === q.correctIndex) {
+                    totalRight++;
+                    catCounts[q.category]++;
+                }
+            });
+
+            document.getElementById('qcm-score-text').textContent = `Score : ${totalRight} / 20`;
+            document.getElementById('nav-score').textContent = `${totalRight}/20`;
+            document.getElementById('qcm-progress-label').textContent = `${totalAnswered} question${totalAnswered > 1 ? 's' : ''} répondue${totalAnswered > 1 ? 's' : ''} sur 20`;
+            const pct = Math.round((totalAnswered / 20) * 100);
+            document.getElementById('qcm-progress-pct').textContent = `${pct} %`;
+            document.getElementById('qcm-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('score-all').textContent = `${totalRight}/20`;
+            document.getElementById('score-comprehension').textContent = `${catCounts.comprehension}/5`;
+            document.getElementById('score-vocabulaire').textContent = `${catCounts.vocabulaire}/5`;
+            document.getElementById('score-grammaire').textContent = `${catCounts.grammaire}/5`;
+            document.getElementById('score-prononciation').textContent = `${catCounts.prononciation}/5`;
+        }
+
+        function resetQcm() {
+            qcmState = {};
+            renderQcm();
+        }
+
+        // ---------------------------------------------------------
+        // 12 EXPRESSIONS
+        // ---------------------------------------------------------
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressionsData.map(exp => {
+                const isEn = !!individualExprEn[exp.id];
+                return `
+                    <article class="expr-card">
+                        <div class="expr-svg-wrap">
+                            <span class="expr-num">#${exp.id}</span>
+                            <div class="expr-svg-box">${exp.svg}</div>
+                        </div>
+                        <div class="expr-body">
+                            <div class="expr-title-row">
+                                <h3 class="expr-title">${exp.fr}</h3>
+                                <button class="btn btn-sm ${isEn ? 'btn-sapin' : 'btn-gold'}" onclick="toggleSingleExprEn(${exp.id})">
+                                    ${isEn ? 'Masquer EN' : 'Traduction EN'}
+                                </button>
+                            </div>
+                            ${isEn ? `<p class="expr-en">EN : ${exp.en}</p>` : ''}
+                            <p class="expr-desc">${exp.desc}</p>
+                            <div class="expr-example">
+                                <span class="ex-label">Exemple du quotidien</span>
+                                <p>« ${exp.exampleFr} »</p>
+                                ${isEn ? `<p class="ex-en">"${exp.exampleEn}"</p>` : ''}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleSingleExprEn(id) {
+            individualExprEn[id] = !individualExprEn[id];
+            syncGlobalExprButton();
+            renderExpressions();
+        }
+
+        function toggleAllExpressionsEn() {
+            const allOn = expressionsData.every(e => individualExprEn[e.id]);
+            const next = !allOn;
+            expressionsData.forEach(e => {
+                individualExprEn[e.id] = next;
+            });
+            syncGlobalExprButton();
+            renderExpressions();
+        }
+
+        function syncGlobalExprButton() {
+            const allOn = expressionsData.every(e => individualExprEn[e.id]);
+            document.getElementById('btn-all-expr-en').textContent = allOn
+                ? "Masquer toutes les traductions EN"
+                : "Tout traduire en anglais";
+        }
+
+        // ---------------------------------------------------------
+        // DIALOGUE & SYNTHÈSE VOCALE
+        // ---------------------------------------------------------
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, idx) => `
+                <div id="line-card-${idx}" class="dialogue-bubble ${line.role}">
+                    <span class="bubble-speaker">${line.speaker}</span>
+                    <p class="bubble-fr">${line.fr}</p>
+                    ${showDialogueEnglish ? `<p class="bubble-en"><strong>EN :</strong> ${line.en}</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogueEn() {
+            showDialogueEnglish = !showDialogueEnglish;
+            document.getElementById('btn-dialogue-en').textContent = showDialogueEnglish
+                ? "Masquer la traduction anglaise"
+                : "Afficher la traduction anglaise";
+            renderDialogue();
+        }
+
+        function playDialogueAudio() {
+            if (!('speechSynthesis' in window)) return;
+            stopDialogueAudio();
+
+            audioPlaying = true;
+            document.getElementById('btn-play-audio').classList.add('hidden');
+            document.getElementById('btn-stop-audio').classList.remove('hidden');
+
+            let idx = 0;
+
+            function speakLine() {
+                if (!audioPlaying || idx >= dialogueLines.length) {
+                    stopDialogueAudio();
+                    return;
+                }
+
+                document.querySelectorAll('.dialogue-bubble').forEach(el => el.classList.remove('speaking'));
+                const current = document.getElementById(`line-card-${idx}`);
+                if (current) {
+                    current.classList.add('speaking');
+                    current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                const utter = new SpeechSynthesisUtterance(dialogueLines[idx].plain);
+                utter.lang = 'fr-FR';
+                utter.rate = 0.96;
+                utter.pitch = dialogueLines[idx].role === 'clara' ? 1.12 : 0.92;
+
+                utter.onend = () => {
+                    idx++;
+                    speakLine();
+                };
+                utter.onerror = () => stopDialogueAudio();
+
+                window.speechSynthesis.speak(utter);
+            }
+
+            speakLine();
+        }
+
+        function stopDialogueAudio() {
+            audioPlaying = false;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.querySelectorAll('.dialogue-bubble').forEach(el => el.classList.remove('speaking'));
+            document.getElementById('btn-play-audio').classList.remove('hidden');
+            document.getElementById('btn-stop-audio').classList.add('hidden');
+        }
+
+        function setupDialogueHighlightEvents() {
+            document.getElementById('dialogue-container').addEventListener('click', (e) => {
+                const target = e.target.closest('.expr-highlight');
+                if (!target) return;
+                const exprId = parseInt(target.getAttribute('data-expr'), 10);
+                const found = expressionsData.find(item => item.id === exprId);
+                if (!found) return;
+
+                document.getElementById('toast-fr').textContent = found.fr;
+                document.getElementById('toast-en').textContent = `EN : ${found.en}`;
+                document.getElementById('toast-ex').textContent = `Exemple : « ${found.exampleFr} »`;
+
+                const toast = document.getElementById('expr-toast');
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(closeExprToast, 6500);
+            });
+        }
+
+        function closeExprToast() {
+            document.getElementById('expr-toast').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
