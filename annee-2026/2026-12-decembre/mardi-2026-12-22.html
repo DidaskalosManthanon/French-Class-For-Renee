@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pourquoi l’argent est-il tabou en France ? — Café Avec Johan #24</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            'cream-dark': '#F1E9DD',
+            navy: '#1B263B',
+            'navy-light': '#2B3A55',
+            terracotta: '#9E3A32',
+            'terracotta-light': '#C45A4E',
+            'terracotta-soft': '#F8ECEA',
+            gold: '#C99A4E'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream text-navy font-sans antialiased selection:bg-terracotta/20 selection:text-navy">
+
+  <!-- En-tête et navigation -->
+  <header class="bg-navy text-cream sticky top-0 z-50 shadow-lg border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-terracotta flex items-center justify-center text-cream shadow-md shrink-0">
+          <!-- Icône tasse de café -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold leading-tight text-white">
+            Pourquoi l’argent est-il tabou en France ?
+          </h1>
+          <p class="text-xs sm:text-sm text-cream/80">
+            Café Avec Johan #24 — Compréhension, Vocabulaire, Grammaire, Prononciation &amp; Expressions
+          </p>
+        </div>
+      </div>
+
+      <!-- Barre de navigation rapide -->
+      <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium">
+        <a href="#video" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-terracotta transition-colors">Vidéo</a>
+        <a href="#qcm" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-terracotta transition-colors">QCM (20)</a>
+        <a href="#expressions" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-terracotta transition-colors">12 Expressions</a>
+        <a href="#dialogue" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-terracotta transition-colors">Dialogue</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- 1. SECTION VIDÉO -->
+    <section id="video" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="px-3 py-1 rounded-full bg-terracotta-soft text-terracotta text-xs font-bold uppercase tracking-wider">Étape 1</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Regarder la vidéo</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Intégration vidéo responsive 16:9 -->
+        <div class="lg:col-span-2 bg-navy rounded-2xl overflow-hidden shadow-xl border border-navy/10">
+          <div class="relative w-full pb-[56.25%]">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/zy_yHnlKw_8"
+              title="Pourquoi l’argent est-il tabou en France ? (Café Avec Johan 24)"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Récapitulatif des chapitres -->
+        <aside class="bg-white rounded-2xl p-6 shadow-md border border-cream-dark">
+          <div class="flex items-center gap-2 mb-4 pb-3 border-b border-cream-dark">
+            <svg class="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h3 class="font-serif text-lg font-bold text-navy">Chapitres de la vidéo</h3>
+          </div>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-cream/60">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-navy text-cream shrink-0">00:00</span>
+              <span class="text-navy/90 font-medium">Introduction</span>
+            </li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-cream/60">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-navy text-cream shrink-0">03:41</span>
+              <span class="text-navy/90 font-medium">Pourquoi le sujet nous gêne ?</span>
+            </li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-cream/60">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-navy text-cream shrink-0">11:43</span>
+              <span class="text-navy/90 font-medium">Parler d’argent peut être utile</span>
+            </li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-cream/60">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-navy text-cream shrink-0">15:26</span>
+              <span class="text-navy/90 font-medium">Du vocabulaire lié à l’argent</span>
+            </li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-cream/60">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-navy text-cream shrink-0">20:43</span>
+              <span class="text-navy/90 font-medium">Mon avis + conclusion</span>
+            </li>
+          </ul>
+          <p class="mt-4 text-xs text-navy/60 italic leading-relaxed">
+            Astuce : regardez la vidéo une première fois sans pause, puis revenez sur les chapitres clés pour répondre au QCM ci-dessous.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. SECTION QCM INTERACTIF -->
+    <section id="qcm" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-3 py-1 rounded-full bg-terracotta-soft text-terracotta text-xs font-bold uppercase tracking-wider">Étape 2</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">QCM interactif</h2>
+          </div>
+          <p class="text-sm text-navy/70">20 questions réparties en 4 catégories. Cliquez sur une proposition pour vérifier immédiatement votre réponse.</p>
+        </div>
+
+        <button id="reset-quiz-btn" type="button"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cream-dark text-navy font-semibold text-sm shadow-sm hover:bg-terracotta hover:text-white hover:border-terracotta transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Réinitialiser le quiz
+        </button>
+      </div>
+
+      <!-- Tableau de bord : progression et score en direct -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-cream-dark mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-4">
+            <span class="text-sm font-semibold text-navy">Score global : <strong id="global-score" class="text-terracotta text-lg">0</strong> / 20</span>
+            <span class="text-sm text-navy/60">Questions répondues : <strong id="answered-count">0</strong> / 20</span>
+          </div>
+          <span id="progress-percent" class="text-xs font-bold text-navy/70 uppercase tracking-wider">0%</span>
+        </div>
+        <div class="w-full h-3 bg-cream-dark rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-terracotta to-gold rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Résumé des scores par catégorie -->
+        <div id="category-scores" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+          <!-- Généré dynamiquement par JS -->
+        </div>
+      </div>
+
+      <!-- Onglets des catégories -->
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Catégories du QCM">
+        <button type="button" data-category="all" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-navy text-cream shadow-sm transition-all">
+          Toutes (20)
+        </button>
+        <button type="button" data-category="Compréhension" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-navy border border-cream-dark hover:border-terracotta transition-all">
+          A. Compréhension (5)
+        </button>
+        <button type="button" data-category="Vocabulaire" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-navy border border-cream-dark hover:border-terracotta transition-all">
+          B. Vocabulaire (5)
+        </button>
+        <button type="button" data-category="Grammaire" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-navy border border-cream-dark hover:border-terracotta transition-all">
+          C. Grammaire (5)
+        </button>
+        <button type="button" data-category="Prononciation" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-navy border border-cream-dark hover:border-terracotta transition-all">
+          D. Prononciation (5)
+        </button>
+      </div>
+
+      <!-- Conteneur des questions -->
+      <div id="quiz-container" class="space-y-5">
+        <!-- Généré dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- 3. SECTION 12 EXPRESSIONS COURANTES -->
+    <section id="expressions" class="scroll-mt-24">
+      <div class="mb-6">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-3 py-1 rounded-full bg-terracotta-soft text-terracotta text-xs font-bold uppercase tracking-wider">Étape 3</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">12 expressions courantes</h2>
+        </div>
+        <p class="text-sm text-navy/70">Les expressions indispensables sur l’argent et la discrétion, tirées ou inspirées de l’épisode.</p>
+      </div>
+
+      <div id="expressions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Généré dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- 4. SECTION DIALOGUE -->
+    <section id="dialogue" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-3 py-1 rounded-full bg-terracotta-soft text-terracotta text-xs font-bold uppercase tracking-wider">Étape 4</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Dialogue inspiré de la vidéo</h2>
+          </div>
+          <p class="text-sm text-navy/70">Un dîner entre deux amis parisiens, <strong>Lucas</strong> et <strong>Camille</strong>, autour de l’argent et de la transparence salariale.</p>
+        </div>
+
+        <button id="toggle-highlight-btn" type="button"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-sm shadow-md hover:bg-terracotta-light transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H7v-3a2 2 0 01.586-1.414z"/>
+          </svg>
+          <span id="highlight-btn-text">Surligner les expressions</span>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-cream-dark space-y-5">
+        <div class="flex items-center gap-3 pb-4 border-b border-cream-dark text-sm text-navy/70">
+          <span class="px-2.5 py-1 rounded-lg bg-cream font-semibold text-navy">Scène</span>
+          <span>Dans un petit bistrot du 11e arrondissement à Paris, un vendredi soir.</span>
+        </div>
+
+        <div id="dialogue-content" class="space-y-4 text-sm sm:text-base leading-relaxed">
+          <!-- Réplique 1 -->
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-navy text-cream flex items-center justify-center font-bold text-sm shrink-0">L</div>
+            <div class="bg-cream/80 rounded-2xl rounded-tl-none p-4 flex-1">
+              <p class="font-bold text-navy text-xs uppercase tracking-wider mb-1">Lucas</p>
+              <p>Franchement, tu as vu le prix du plein d’essence cette semaine ? Et les courses au supermarché, n’en parlons même pas… On a beau être <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>économe</span>, la facture monte à une vitesse folle !</p>
+            </div>
+          </div>
+
+          <!-- Réplique 2 -->
+          <div class="flex gap-3 sm:gap-4 items-start flex-row-reverse">
+            <div class="w-9 h-9 rounded-full bg-terracotta text-cream flex items-center justify-center font-bold text-sm shrink-0">C</div>
+            <div class="bg-terracotta-soft rounded-2xl rounded-tr-none p-4 flex-1">
+              <p class="font-bold text-terracotta text-xs uppercase tracking-wider mb-1">Camille</p>
+              <p>Ah oui, je te rassure, tout le monde en parle au bureau ! Ce qui est drôle en France, c’est qu’on peut se plaindre pendant une heure du prix des courses, mais dès qu’il s’agit du salaire, ça devient tout de suite <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>un sujet tabou</span>.</p>
+            </div>
+          </div>
+
+          <!-- Réplique 3 -->
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-navy text-cream flex items-center justify-center font-bold text-sm shrink-0">L</div>
+            <div class="bg-cream/80 rounded-2xl rounded-tl-none p-4 flex-1">
+              <p class="font-bold text-navy text-xs uppercase tracking-wider mb-1">Lucas</p>
+              <p>C’est tellement vrai ! J’ai une amie qui vit en Norvège : là-bas, les revenus sont beaucoup plus transparents. Ici, on a encore la mentalité <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>« pour vivre heureux, vivons cachés »</span>. Personne n’a envie d’attirer la jalousie ou les commentaires.</p>
+            </div>
+          </div>
+
+          <!-- Réplique 4 -->
+          <div class="flex gap-3 sm:gap-4 items-start flex-row-reverse">
+            <div class="w-9 h-9 rounded-full bg-terracotta text-cream flex items-center justify-center font-bold text-sm shrink-0">C</div>
+            <div class="bg-terracotta-soft rounded-2xl rounded-tr-none p-4 flex-1">
+              <p class="font-bold text-terracotta text-xs uppercase tracking-wider mb-1">Camille</p>
+              <p>Et pourtant, quand je cherchais un nouveau poste l’année dernière, j’aurais bien aimé savoir si je pouvais négocier. <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>Si ce n’est pas indiscret</span>, dans ton équipe, vous parlez parfois de vos salaires entre collègues ?</p>
+            </div>
+          </div>
+
+          <!-- Réplique 5 -->
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-navy text-cream flex items-center justify-center font-bold text-sm shrink-0">L</div>
+            <div class="bg-cream/80 rounded-2xl rounded-tl-none p-4 flex-1">
+              <p class="font-bold text-navy text-xs uppercase tracking-wider mb-1">Lucas</p>
+              <p>Seulement avec deux personnes en qui j’ai vraiment confiance. On sait tous qu’on <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>ne roule pas sur l’or</span>, mais on <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>gagne correctement notre vie</span>. Heureusement, je n’<span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>ai pas de mal à joindre les deux bouts</span> comme certains étudiants.</p>
+            </div>
+          </div>
+
+          <!-- Réplique 6 -->
+          <div class="flex gap-3 sm:gap-4 items-start flex-row-reverse">
+            <div class="w-9 h-9 rounded-full bg-terracotta text-cream flex items-center justify-center font-bold text-sm shrink-0">C</div>
+            <div class="bg-terracotta-soft rounded-2xl rounded-tr-none p-4 flex-1">
+              <p class="font-bold text-terracotta text-xs uppercase tracking-wider mb-1">Camille</p>
+              <p>Pareil pour moi ! J’évite de <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>jeter l’argent par les fenêtres</span> — j’ai résilié trois abonnements que je n’utilisais plus — mais je ne veux pas non plus <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>être radine</span> ou <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>être près de mes sous</span> avec mes amis.</p>
+            </div>
+          </div>
+
+          <!-- Réplique 7 -->
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-navy text-cream flex items-center justify-center font-bold text-sm shrink-0">L</div>
+            <div class="bg-cream/80 rounded-2xl rounded-tl-none p-4 flex-1">
+              <p class="font-bold text-navy text-xs uppercase tracking-wider mb-1">Lucas</p>
+              <p>Je confirme, ce bistrot est top, on <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>en a vraiment pour son argent</span> ! Et comme j’ai eu une petite prime ce mois-ci, c’est moi qui vais <span class="expr font-semibold text-navy transition-all rounded px-0.5" data-expr>payer ma tournée</span> ce soir !</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-navy text-cream/70 py-8 mt-16 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm space-y-1">
+      <p class="text-cream font-medium">Café Avec Johan #24 — « Pourquoi l’argent est-il tabou en France ? »</p>
+      <p>Application pédagogique interactive inspirée de la chaîne YouTube Français Authentique.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Données du QCM (20 questions, 4 catégories, emplacement des bonnes réponses varié : 0, 1, 2, 3)
+    const quizData = [
+      // A. Compréhension (5 questions)
+      {
+        id: 1,
+        category: 'Compréhension',
+        question: "Quelle réaction crée généralement la question « Et au fait, tu gagnes combien toi ? » lors d'un dîner en France ?",
+        options: [
+          "Un enthousiasme immédiat",
+          "Un petit malaise",
+          "Un débat politique",
+          "Une dispute familiale"
+        ],
+        correct: 1,
+        explanation: "Johan explique que poser cette question directement crée un petit malaise et est souvent perçu comme indiscret."
+      },
+      {
+        id: 2,
+        category: 'Compréhension',
+        question: "Quel exemple de sujet lié à l'argent les Français abordent-ils pourtant facilement ?",
+        options: [
+          "Le montant de leur héritage",
+          "Leur patrimoine exact",
+          "Le prix du carburant ou des courses",
+          "Le salaire de leurs collègues"
+        ],
+        correct: 2,
+        explanation: "On parle facilement de sujets généraux comme le prix du diesel, des courses, des loyers en général ou des factures d'électricité."
+      },
+      {
+        id: 3,
+        category: 'Compréhension',
+        question: "D'après Johan, quelle phrase célèbre du dramaturge Florian illustre le goût français pour la discrétion ?",
+        options: [
+          "« Pour vivre heureux, vivons cachés. »",
+          "« L'argent fait le bonheur. »",
+          "« Le temps, c'est de l'argent. »",
+          "« Qui ne risque rien n'a rien. »"
+        ],
+        correct: 0,
+        explanation: "Cette citation reflète l'idée que moins on expose sa vie, moins on attire les jalousies et les commentaires."
+      },
+      {
+        id: 4,
+        category: 'Compréhension',
+        question: "Quel pays est cité par Johan comme un exemple extrême de transparence fiscale où les revenus sont publics ?",
+        options: [
+          "L'Autriche",
+          "Les Émirats Arabes Unis",
+          "La Suisse",
+          "La Norvège"
+        ],
+        correct: 3,
+        explanation: "En Norvège, l'administration fiscale publie la liste des contribuables, mais la consultation n'est pas anonyme."
+      },
+      {
+        id: 5,
+        category: 'Compréhension',
+        question: "Quel est le but de la directive européenne du 10 mai 2023 mentionnée dans la vidéo ?",
+        options: [
+          "Interdire de parler de salaire au bureau",
+          "Renforcer l'égalité de rémunération entre les hommes et les femmes",
+          "Supprimer les impôts sur le revenu",
+          "Publier les salaires dans les journaux"
+        ],
+        correct: 1,
+        explanation: "La transparence salariale vise à réduire les inégalités entre les femmes et les hommes et à permettre aux candidats de négocier de manière éclairée."
+      },
+
+      // B. Vocabulaire (5 questions)
+      {
+        id: 6,
+        category: 'Vocabulaire',
+        question: "Que signifie le mot « patrimoine » dans la vidéo ?",
+        options: [
+          "L'héritage religieux d'un pays",
+          "Un impôt payé à l'État",
+          "Tout ce que possède quelqu'un",
+          "Un salaire mensuel net"
+        ],
+        correct: 2,
+        explanation: "Johan définit le patrimoine comme l'ensemble de ce qu'une personne possède."
+      },
+      {
+        id: 7,
+        category: 'Vocabulaire',
+        question: "Quelle est la différence entre quelqu'un d'« économe » et quelqu'un de « radin » ?",
+        options: [
+          "« Économe » est positif/neutre, « radin » est négatif (trop économe)",
+          "« Radin » signifie riche, « économe » signifie pauvre",
+          "Les deux mots sont synonymes parfaits",
+          "« Économe » s'applique aux entreprises uniquement"
+        ],
+        correct: 0,
+        explanation: "Une personne économe fait attention à ses dépenses ; une personne radine est jugée trop avare, elle ne veut jamais payer sa tournée."
+      },
+      {
+        id: 8,
+        category: 'Vocabulaire',
+        question: "Que veut dire l'expression familière « du fric », « du pognon », « de la thune », « du blé » ou « de l'oseille » ?",
+        options: [
+          "Du pain",
+          "Des dettes",
+          "Des légumes",
+          "De l'argent"
+        ],
+        correct: 3,
+        explanation: "Ce sont tous des mots d'argot / familiers très utilisés en France pour désigner l'argent."
+      },
+      {
+        id: 9,
+        category: 'Vocabulaire',
+        question: "Que signifie « jeter l'argent par les fenêtres » ?",
+        options: [
+          "Donner de l'argent à une association",
+          "Dépenser beaucoup d'argent de manière inutile, gaspiller",
+          "Économiser pour acheter une maison",
+          "Perdre son portefeuille dans la rue"
+        ],
+        correct: 1,
+        explanation: "Par exemple, payer un abonnement tous les mois sans jamais l'utiliser."
+      },
+      {
+        id: 10,
+        category: 'Vocabulaire',
+        question: "Si une personne dit « Je n'arrive pas à joindre les deux bouts », qu'est-ce que cela signifie ?",
+        options: [
+          "Elle ne trouve pas ses clés",
+          "Elle gagne trop d'argent",
+          "Elle n'a pas assez d'argent pour couvrir ses dépenses du mois",
+          "Elle a deux emplois différents"
+        ],
+        correct: 2,
+        explanation: "« Les deux bouts » représentent le début et la fin du mois."
+      },
+
+      // C. Grammaire (5 questions)
+      {
+        id: 11,
+        category: 'Grammaire',
+        question: "Complétez avec la bonne préposition : « On parle souvent ___ prix du carburant en France. »",
+        options: [
+          "du",
+          "de la",
+          "des",
+          "au"
+        ],
+        correct: 0,
+        explanation: "« Parler de » + « le prix » se contracte obligatoirement en « du prix »."
+      },
+      {
+        id: 12,
+        category: 'Grammaire',
+        question: "Dans la phrase « Certains Français donnent leur salaire, d'autres n'___ parlent pas », quel pronom manque-t-il ?",
+        options: [
+          "y",
+          "le",
+          "en",
+          "lui"
+        ],
+        correct: 2,
+        explanation: "On dit « parler de quelque chose » (de leur salaire), on remplace donc le complément introduit par « de » par le pronom « en »."
+      },
+      {
+        id: 13,
+        category: 'Grammaire',
+        question: "Quelle phrase utilise le subjonctif correctement comme dans l'idée « il faut qu'on soit discret » ?",
+        options: [
+          "Il faut que tu es transparent.",
+          "Il faut que tu sois transparent.",
+          "Il faut que tu seras transparent.",
+          "Il faut que tu étais transparent."
+        ],
+        correct: 1,
+        explanation: "Après « il faut que », on utilise toujours le subjonctif présent (« sois »)."
+      },
+      {
+        id: 14,
+        category: 'Grammaire',
+        question: "Quelle formulation permet de poser une question poliment sur l'argent ?",
+        options: [
+          "Si ce n'était pas indiscret, tu gagnes combien ?",
+          "Si ce n'est pas indiscret, tu gagnes combien ?",
+          "Si ce n'est pas indiscret, combien gagne-t-il toi ?",
+          "Si ça n'est pas indiscret que tu gagnes ?"
+        ],
+        correct: 1,
+        explanation: "La formule figée utilisée par Johan est « Si ce n'est pas indiscret » suivie d'une question au présent."
+      },
+      {
+        id: 15,
+        category: 'Grammaire',
+        question: "Dans « Ce qui compte, c'est ce qu'on fait avec nos capacités », que remplace « ce qui » ?",
+        options: [
+          "Un complément d'objet direct",
+          "Un lieu",
+          "Une personne précise",
+          "Un sujet indéfini (« la chose qui »)"
+        ],
+        correct: 3,
+        explanation: "« Ce qui » est sujet du verbe « compte » et signifie « la chose qui »."
+      },
+
+      // D. Prononciation (5 questions)
+      {
+        id: 16,
+        category: 'Prononciation',
+        question: "Comment prononce-t-on le « e » final dans le mot « tabou » ?",
+        options: [
+          "Il n'y a pas de « e », le mot se termine par le son [u] (« ou »)",
+          "Il se termine par le son [y] (« u »)",
+          "On prononce un [t] final",
+          "On prononce un « e » ouvert [ɛ]"
+        ],
+        correct: 0,
+        explanation: "« Tabou » se prononce [ta.bu] avec le son [u] bien fermé."
+      },
+      {
+        id: 17,
+        category: 'Prononciation',
+        question: "Dans le groupe « les Émirats », y a-t-il une liaison entre « les » et « Émirats » ?",
+        options: [
+          "Non, aucune liaison",
+          "Oui, une liaison en [z]",
+          "Oui, une liaison en [t]",
+          "Oui, une liaison en [n]"
+        ],
+        correct: 1,
+        explanation: "Devant une voyelle, le « s » de « les » se prononce [z] : [le.ze.mi.ʁa]."
+      },
+      {
+        id: 18,
+        category: 'Prononciation',
+        question: "Quelle lettre est muette dans le mot « loyer » ?",
+        options: [
+          "Le « l »",
+          "Le « y »",
+          "Le « r » final",
+          "Aucune lettre n'est muette"
+        ],
+        correct: 2,
+        explanation: "Les noms en « -er » se prononcent généralement [e] sans faire sonner le « r » : [lwa.je]."
+      },
+      {
+        id: 19,
+        category: 'Prononciation',
+        question: "Dans la phrase « On veut pas attirer l'attention », comment est prononcé le « t » final de « veut » en français oral courant ?",
+        options: [
+          "Il est muet",
+          "Il est toujours prononcé très fort",
+          "Il se transforme en [s]",
+          "Il se prononce [k]"
+        ],
+        correct: 0,
+        explanation: "Devant une consonne (« pas »), le « t » de « veut » est muet : [ɔ̃ vø pa]."
+      },
+      {
+        id: 20,
+        category: 'Prononciation',
+        question: "Comment prononce-t-on le groupe de lettres « gn » dans le mot « gagner » ?",
+        options: [
+          "[g] + [n] séparés",
+          "[ɲ] (comme dans « montagne »)",
+          "[ʒ] (comme dans « journal »)",
+          "[ŋ] (comme dans « parking »)"
+        ],
+        correct: 1,
+        explanation: "En français, « gn » se prononce [ɲ] : [ga.ɲe]."
+      }
+    ];
+
+    // Données des 12 expressions courantes
+    const expressionsData = [
+      {
+        title: "Gagner correctement sa vie",
+        meaning: "Avoir un salaire suffisant pour vivre confortablement sans être riche.",
+        example: "« Je ne suis pas millionnaire, mais je gagne correctement ma vie. »"
+      },
+      {
+        title: "Un sujet tabou",
+        meaning: "Un thème dont on évite de parler par gêne, par pudeur ou par convention sociale.",
+        example: "« En France, parler de son salaire reste souvent un sujet tabou. »"
+      },
+      {
+        title: "Pour vivre heureux, vivons cachés",
+        meaning: "Citation célèbre signifiant qu'il vaut mieux rester discret sur sa vie pour éviter la jalousie.",
+        example: "« Beaucoup de Français appliquent l'idée : pour vivre heureux, vivons cachés. »"
+      },
+      {
+        title: "Être économe",
+        meaning: "Faire attention à ses dépenses de manière raisonnable (sens positif ou neutre).",
+        example: "« Elle est très économe : elle met une partie de son salaire de côté chaque mois. »"
+      },
+      {
+        title: "Être radin",
+        meaning: "Être excessivement avare et refuser de dépenser de l'argent (sens négatif).",
+        example: "« Il est tellement radin qu'il n'invite jamais personne à prendre un café. »"
+      },
+      {
+        title: "Être près de ses sous",
+        meaning: "Surveiller ses dépenses de très près, hésiter avant de dépenser le moindre euro.",
+        example: "« Depuis son achat immobilier, il est un peu près de ses sous. »"
+      },
+      {
+        title: "Payer sa tournée",
+        meaning: "Offrir un verre à tout le groupe d'amis ou de collègues présents.",
+        example: "« Pour fêter sa promotion, Lucas a décidé de payer sa tournée au bistrot. »"
+      },
+      {
+        title: "Jeter l'argent par les fenêtres",
+        meaning: "Gaspiller beaucoup d'argent dans des choses inutiles.",
+        example: "« Payer un abonnement qu'on n'utilise jamais, c'est jeter l'argent par les fenêtres. »"
+      },
+      {
+        title: "En avoir pour son argent",
+        meaning: "Estimer que la qualité d'un produit ou d'un service vaut bien le prix payé.",
+        example: "« Ce restaurant n'est pas donné, mais on en a vraiment pour son argent ! »"
+      },
+      {
+        title: "Ne pas rouler sur l'or",
+        meaning: "Ne pas être très riche, avoir des moyens financiers limités.",
+        example: "« On ne roule pas sur l'or, donc on compare les prix avant de réserver. »"
+      },
+      {
+        title: "Avoir du mal à joindre les deux bouts",
+        meaning: "Rencontrer des difficultés financières pour finir le mois sans être à découvert.",
+        example: "« Avec l'inflation, certaines familles ont du mal à joindre les deux bouts. »"
+      },
+      {
+        title: "Si ce n'est pas indiscret…",
+        meaning: "Formule de politesse utilisée pour adoucir une question personnelle ou délicate.",
+        example: "« Si ce n'est pas indiscret, tu gagnes combien dans ta nouvelle entreprise ? »"
+      }
+    ];
+
+    const categories = ['Compréhension', 'Vocabulaire', 'Grammaire', 'Prononciation'];
+    const optionLetters = ['A', 'B', 'C', 'D'];
+    let userAnswers = {};
+    let activeCategory = 'all';
+
+    // Initialisation des expressions
+    function renderExpressions() {
+      const grid = document.getElementById('expressions-grid');
+      grid.innerHTML = expressionsData.map((item, idx) => `
+        <article class="bg-white rounded-2xl p-5 shadow-md border border-cream-dark hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h3 class="font-serif text-lg font-bold text-navy leading-snug">${item.title}</h3>
+            <span class="w-7 h-7 rounded-full bg-cream-dark text-navy font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+          </div>
+          <p class="text-sm text-navy/80 mb-3 flex-1">${item.meaning}</p>
+          <div class="pt-3 border-t border-cream-dark text-xs italic text-terracotta font-medium">
+            ${item.example}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Mise à jour du tableau de bord des scores
+    function updateScoreDashboard() {
+      const totalAnswered = Object.keys(userAnswers).length;
+      const totalCorrect = quizData.reduce((acc, q) => acc + (userAnswers[q.id] === q.correct ? 1 : 0), 0);
+      const percent = Math.round((totalAnswered / quizData.length) * 100);
+
+      document.getElementById('global-score').textContent = totalCorrect;
+      document.getElementById('answered-count').textContent = totalAnswered;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+
+      const catScoresEl = document.getElementById('category-scores');
+      catScoresEl.innerHTML = categories.map(cat => {
+        const qs = quizData.filter(q => q.category === cat);
+        const answeredInCat = qs.filter(q => userAnswers[q.id] !== undefined).length;
+        const correctInCat = qs.filter(q => userAnswers[q.id] === q.correct).length;
+        return `
+          <div class="rounded-xl bg-cream/70 border border-cream-dark p-3 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-navy/70">${cat}</p>
+              <p class="text-sm font-bold text-navy">${correctInCat} / ${qs.length}</p>
+            </div>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${answeredInCat === qs.length ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-navy/60'}">
+              ${answeredInCat}/${qs.length} fait
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Affichage des questions
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const filtered = activeCategory === 'all'
+        ? quizData
+        : quizData.filter(q => q.category === activeCategory);
+
+      container.innerHTML = filtered.map(q => {
+        const answered = userAnswers[q.id] !== undefined;
+        const selectedIdx = userAnswers[q.id];
+        const isCorrect = selectedIdx === q.correct;
+
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-cream-dark">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cream-dark text-navy">
+                Q${q.id} • ${q.category}
+              </span>
+              ${answered ? `
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                  ${isCorrect ? '✓ Bonne réponse' : '✗ Incorrect'}
+                </span>
+              ` : ''}
+            </div>
+
+            <h3 class="text-base sm:text-lg font-semibold text-navy mb-4 leading-snug">
+              ${q.question}
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.options.map((opt, idx) => {
+                let btnClasses = 'bg-cream/50 border-cream-dark text-navy hover:border-terracotta hover:bg-terracotta-soft/50';
+                let badgeClasses = 'bg-white text-navy border border-cream-dark';
+
+                if (answered) {
+                  if (idx === q.correct) {
+                    btnClasses = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                    badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+                  } else if (idx === selectedIdx && idx !== q.correct) {
+                    btnClasses = 'bg-red-50 border-red-400 text-red-900';
+                    badgeClasses = 'bg-red-600 text-white border-red-600';
+                  } else {
+                    btnClasses = 'bg-cream/30 border-cream-dark text-navy/50 opacity-75';
+                    badgeClasses = 'bg-white text-navy/40 border-cream-dark';
+                  }
+                }
+
+                return `
+                  <button
+                    type="button"
+                    data-qid="${q.id}"
+                    data-idx="${idx}"
+                    ${answered ? 'disabled' : ''}
+                    class="option-btn flex items-start gap-3 p-3.5 rounded-xl border text-left text-sm font-medium transition-all ${btnClasses} ${answered ? 'cursor-default' : 'cursor-pointer'}">
+                    <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${badgeClasses}">
+                      ${optionLetters[idx]}
+                    </span>
+                    <span class="leading-snug pt-0.5">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${answered ? `
+              <div class="mt-4 p-3.5 rounded-xl text-sm leading-relaxed ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-navy'}">
+                <strong class="font-bold">Explication :</strong> ${q.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Écouteurs de clics sur les options
+      container.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.qid);
+          const idx = Number(btn.dataset.idx);
+          if (userAnswers[qid] === undefined) {
+            userAnswers[qid] = idx;
+            updateScoreDashboard();
+            renderQuiz();
+          }
+        });
+      });
+    }
+
+    // Gestion des onglets de catégories
+    document.querySelectorAll('.tab-btn').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.category;
+        document.querySelectorAll('.tab-btn').forEach(t => {
+          t.classList.remove('bg-navy', 'text-cream', 'shadow-sm');
+          t.classList.add('bg-white', 'text-navy', 'border', 'border-cream-dark');
+        });
+        tab.classList.add('bg-navy', 'text-cream', 'shadow-sm');
+        tab.classList.remove('bg-white', 'text-navy', 'border', 'border-cream-dark');
+        renderQuiz();
+      });
+    });
+
+    // Bouton Réinitialiser le quiz
+    document.getElementById('reset-quiz-btn').addEventListener('click', () => {
+      userAnswers = {};
+      updateScoreDashboard();
+      renderQuiz();
+    });
+
+    // Bouton Surligner les expressions dans le dialogue
+    let highlighted = false;
+    const toggleBtn = document.getElementById('toggle-highlight-btn');
+    const toggleBtnText = document.getElementById('highlight-btn-text');
+
+    toggleBtn.addEventListener('click', () => {
+      highlighted = !highlighted;
+      document.querySelectorAll('#dialogue-content .expr').forEach(span => {
+        if (highlighted) {
+          span.classList.add('bg-gold/30', 'text-navy', 'px-1.5', 'py-0.5', 'ring-1', 'ring-gold/50');
+        } else {
+          span.classList.remove('bg-gold/30', 'px-1.5', 'py-0.5', 'ring-1', 'ring-gold/50');
+        }
+      });
+      toggleBtnText.textContent = highlighted ? 'Masquer le surlignage' : 'Surligner les expressions';
+    });
+
+    // Initialisation au chargement
+    renderExpressions();
+    updateScoreDashboard();
+    renderQuiz();
+  </script>
+</body>
+</html>
