@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>« Je demande à des inconnus leur livre préféré et je le lis » — Alicebruns</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            'cream-dark': '#EFE9DF',
+            ink: '#1E293B',
+            'ink-soft': '#334155',
+            accent: '#9F3E34',
+            'accent-hover': '#833028',
+            'accent-soft': '#F7ECEA',
+            gold: '#C49A45'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-accent/20 selection:text-ink">
+
+  <!-- En-tête & Navigation -->
+  <header class="bg-ink text-cream sticky top-0 z-50 shadow-lg border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-cream shadow-md shrink-0">
+          <!-- Icône livre ouvert -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-base sm:text-xl font-bold leading-tight text-white">
+            « Je demande à des inconnus leur livre préféré et je le lis » <span class="text-cream/75 font-normal">— Alicebruns</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-cream/75">
+            Leçon interactive de français • Compréhension, Vocabulaire, Grammaire, Prononciation &amp; Culture littéraire
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium">
+        <a href="#video" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-accent transition-colors">Vidéo</a>
+        <a href="#qcm" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-accent transition-colors">QCM (20)</a>
+        <a href="#expressions" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-accent transition-colors">12 Expressions</a>
+        <a href="#dialogue" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-accent transition-colors">Dialogue</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- 1. SECTION VIDÉO & RÉSUMÉ DES 3 LIVRES -->
+    <section id="video" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold uppercase tracking-wider">Étape 1</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">La vidéo &amp; les 3 livres du défi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Vidéo YouTube responsive -->
+        <div class="lg:col-span-2 bg-ink rounded-2xl overflow-hidden shadow-xl border border-ink/10">
+          <div class="relative w-full pb-[56.25%]">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/yGzsL2wkEDc"
+              title="Je demande à des inconnus leur livre préféré et je le lis — Alicebruns"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Encart compact des 3 livres -->
+        <aside class="bg-white rounded-2xl p-6 shadow-md border border-cream-dark">
+          <div class="flex items-center gap-2 mb-4 pb-3 border-b border-cream-dark">
+            <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+            <h3 class="font-serif text-lg font-bold text-ink">Les 3 livres du défi</h3>
+          </div>
+
+          <div class="space-y-4">
+            <article class="p-3.5 rounded-xl bg-cream/70 border border-cream-dark">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Livre 1 • Prix Nobel</span>
+              </div>
+              <h4 class="font-serif font-bold text-ink text-sm leading-snug">« Sur les ossements des morts »</h4>
+              <p class="text-xs text-ink/70 font-medium mb-1">Olga Tokarczuk</p>
+              <p class="text-xs text-ink/80 leading-relaxed">
+                Un village paumé en Pologne, Janina une retraitée passionnée d’astrologie, des meurtres de chasseurs mystérieux.
+              </p>
+            </article>
+
+            <article class="p-3.5 rounded-xl bg-cream/70 border border-cream-dark">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Livre 2 • 1942 • 50 pages</span>
+              </div>
+              <h4 class="font-serif font-bold text-ink text-sm leading-snug">« Le Silence de la mer »</h4>
+              <p class="text-xs text-ink/70 font-medium mb-1">Vercors (pseudonyme)</p>
+              <p class="text-xs text-ink/80 leading-relaxed">
+                Œuvre de la Résistance : un homme et sa nièce hébergent un officier allemand sans jamais lui adresser la parole.
+              </p>
+            </article>
+
+            <article class="p-3.5 rounded-xl bg-cream/70 border border-cream-dark">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Livre 3 • 150 pages</span>
+              </div>
+              <h4 class="font-serif font-bold text-ink text-sm leading-snug">« Veuf »</h4>
+              <p class="text-xs text-ink/70 font-medium mb-1">Jean-Louis Fournier</p>
+              <p class="text-xs text-ink/80 leading-relaxed">
+                Le deuil après 40 ans de vie commune, raconté avec un humour cynique et bouleversant.
+              </p>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. SECTION QCM INTERACTIF -->
+    <section id="qcm" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold uppercase tracking-wider">Étape 2</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">QCM interactif (20 questions)</h2>
+          </div>
+          <p class="text-sm text-ink/70">Les propositions sont mélangées automatiquement à chaque partie pour éviter tout schéma répétitif.</p>
+        </div>
+
+        <button id="reset-quiz-btn" type="button"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cream-dark text-ink font-semibold text-sm shadow-sm hover:bg-accent hover:text-white hover:border-accent transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Recommencer le quiz
+        </button>
+      </div>
+
+      <!-- Tableau de bord : progression et score -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-cream-dark mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="text-sm font-semibold text-ink">Score global : <strong id="global-score" class="text-accent text-lg">0</strong> / 20</span>
+            <span class="text-sm text-ink/60">Questions répondues : <strong id="answered-count">0</strong> / 20</span>
+          </div>
+          <span id="progress-percent" class="text-xs font-bold text-ink/70 uppercase tracking-wider">0%</span>
+        </div>
+        <div class="w-full h-3 bg-cream-dark rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-accent to-gold rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Bilan des scores par catégorie -->
+        <div id="category-scores" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5"></div>
+      </div>
+
+      <!-- Navigation par onglets -->
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Catégories du QCM">
+        <button type="button" data-category="all" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-ink text-cream shadow-sm transition-all">
+          Toutes (20)
+        </button>
+        <button type="button" data-category="Compréhension" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-ink border border-cream-dark hover:border-accent transition-all">
+          Compréhension (5)
+        </button>
+        <button type="button" data-category="Vocabulaire" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-ink border border-cream-dark hover:border-accent transition-all">
+          Vocabulaire (5)
+        </button>
+        <button type="button" data-category="Grammaire" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-ink border border-cream-dark hover:border-accent transition-all">
+          Grammaire (5)
+        </button>
+        <button type="button" data-category="Prononciation" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-ink border border-cream-dark hover:border-accent transition-all">
+          Prononciation (5)
+        </button>
+      </div>
+
+      <!-- Liste des questions -->
+      <div id="quiz-container" class="space-y-5"></div>
+    </section>
+
+    <!-- 3. SECTION 12 EXPRESSIONS IDIOMATIQUES (Grille 4×3) -->
+    <section id="expressions" class="scroll-mt-24">
+      <div class="mb-6">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold uppercase tracking-wider">Étape 3</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">12 expressions idiomatiques</h2>
+        </div>
+        <p class="text-sm text-ink/70">Des expressions riches et naturelles autour de la lecture, des émotions et des surprises.</p>
+      </div>
+
+      <div id="expressions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- 4. SECTION DIALOGUE INSPIRÉ DE LA VIDÉO -->
+    <section id="dialogue" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold uppercase tracking-wider">Étape 4</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Dialogue inspiré de la vidéo</h2>
+          </div>
+          <p class="text-sm text-ink/70">Une conversation vivante entre <strong>Alice</strong> et <strong>Léo</strong> dans une librairie indépendante à Paris.</p>
+        </div>
+
+        <button id="toggle-highlight-btn" type="button"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-white font-semibold text-sm shadow-md hover:bg-accent-hover transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H7v-3a2 2 0 01.586-1.414z"/>
+          </svg>
+          <span id="highlight-btn-text">Surligner les expressions</span>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-cream-dark space-y-5">
+        <div class="flex items-center gap-3 pb-4 border-b border-cream-dark text-sm text-ink/70">
+          <span class="px-2.5 py-1 rounded-lg bg-cream font-semibold text-ink">Scène</span>
+          <span>Au comptoir d’une librairie-café parisienne, un samedi après-midi pluvieux.</span>
+        </div>
+
+        <div id="dialogue-content" class="space-y-4 text-sm sm:text-base leading-relaxed">
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-accent text-cream flex items-center justify-center font-bold text-sm shrink-0">A</div>
+            <div class="bg-accent-soft rounded-2xl rounded-tl-none p-4 flex-1">
+              <p class="font-bold text-accent text-xs uppercase tracking-wider mb-1">Alice</p>
+              <p>Salut Léo ! Je voulais <span class="expr font-semibold text-ink transition-all rounded" data-expr>sortir de ma zone de confort</span> cette semaine, alors j’ai demandé à des inconnus dans la rue quel était leur livre préféré.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 sm:gap-4 items-start flex-row-reverse">
+            <div class="w-9 h-9 rounded-full bg-ink text-cream flex items-center justify-center font-bold text-sm shrink-0">L</div>
+            <div class="bg-cream/80 rounded-2xl rounded-tr-none p-4 flex-1">
+              <p class="font-bold text-ink text-xs uppercase tracking-wider mb-1">Léo</p>
+              <p>Génial comme idée ! Franchement, pour <span class="expr font-semibold text-ink transition-all rounded" data-expr>briser la glace</span> avec des gens qu’on ne connaît pas, parler de lecture c’est l’idéal. Et alors, tu as lu quoi ?</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-accent text-cream flex items-center justify-center font-bold text-sm shrink-0">A</div>
+            <div class="bg-accent-soft rounded-2xl rounded-tl-none p-4 flex-1">
+              <p class="font-bold text-accent text-xs uppercase tracking-wider mb-1">Alice</p>
+              <p>Trois livres très différents ! D’abord <em>Le Silence de la mer</em> de Vercors. Ce n’est pas <span class="expr font-semibold text-ink transition-all rounded" data-expr>un vrai pavé</span>, il ne fait que 50 pages, mais je l’ai lu d’une traite. Il faut vraiment <span class="expr font-semibold text-ink transition-all rounded" data-expr>lire entre les lignes</span> pour saisir toute la tension entre la nièce, l’oncle et l’officier allemand.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 sm:gap-4 items-start flex-row-reverse">
+            <div class="w-9 h-9 rounded-full bg-ink text-cream flex items-center justify-center font-bold text-sm shrink-0">L</div>
+            <div class="bg-cream/80 rounded-2xl rounded-tr-none p-4 flex-1">
+              <p class="font-bold text-ink text-xs uppercase tracking-wider mb-1">Léo</p>
+              <p>Oh oui, un classique ! Et le deuxième ?</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-accent text-cream flex items-center justify-center font-bold text-sm shrink-0">A</div>
+            <div class="bg-accent-soft rounded-2xl rounded-tl-none p-4 flex-1">
+              <p class="font-bold text-accent text-xs uppercase tracking-wider mb-1">Alice</p>
+              <p><em>Sur les ossements des morts</em>, d’Olga Tokarczuk. Au début, je devais <span class="expr font-semibold text-ink transition-all rounded" data-expr>me creuser la tête</span> pour comprendre ce qui se passait dans ce village polonais, mais la chute m’a fait <span class="expr font-semibold text-ink transition-all rounded" data-expr>tomber des nues</span> ! Je pensais avoir deviné, mais j’étais totalement <span class="expr font-semibold text-ink transition-all rounded" data-expr>à côté de la plaque</span>.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 sm:gap-4 items-start flex-row-reverse">
+            <div class="w-9 h-9 rounded-full bg-ink text-cream flex items-center justify-center font-bold text-sm shrink-0">L</div>
+            <div class="bg-cream/80 rounded-2xl rounded-tr-none p-4 flex-1">
+              <p class="font-bold text-ink text-xs uppercase tracking-wider mb-1">Léo</p>
+              <p>Ça me donne envie de <span class="expr font-semibold text-ink transition-all rounded" data-expr>dévorer ce livre</span> ce week-end ! Et le troisième, tu as aimé ?</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-accent text-cream flex items-center justify-center font-bold text-sm shrink-0">A</div>
+            <div class="bg-accent-soft rounded-2xl rounded-tl-none p-4 flex-1">
+              <p class="font-bold text-accent text-xs uppercase tracking-wider mb-1">Alice</p>
+              <p>C’est <em>Veuf</em> de Jean-Louis Fournier. Il <span class="expr font-semibold text-ink transition-all rounded" data-expr>n’y va pas par quatre chemins</span> pour parler de son deuil. Impossible de <span class="expr font-semibold text-ink transition-all rounded" data-expr>rester de marbre</span> : j’ai fini la lecture en <span class="expr font-semibold text-ink transition-all rounded" data-expr>ayant le cœur serré</span>, tout en souriant de son humour cynique. Bref, il était temps de <span class="expr font-semibold text-ink transition-all rounded" data-expr>changer de disque</span> et d’oublier les algorithmes !</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-ink text-cream/75 py-8 mt-16 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm space-y-1">
+      <p class="text-cream font-medium">« Je demande à des inconnus leur livre préféré et je le lis » — Alicebruns</p>
+      <p>Application pédagogique interactive • Français langue étrangère &amp; culture littéraire</p>
+    </div>
+  </footer>
+
+  <script>
+    // Données sources du QCM (20 questions, 4 catégories)
+    const baseQuizData = [
+      // Compréhension
+      {
+        id: 1,
+        category: 'Compréhension',
+        question: "Quel est le point commun entre les trois livres lus par Alice dans cette vidéo ?",
+        options: [
+          "Ils ont tous été recommandés par des inconnus dans la rue.",
+          "Ils ont tous remporté le prix Nobel de littérature.",
+          "Ils racontent tous une histoire d'amour pendant la Seconde Guerre mondiale.",
+          "Ils appartiennent tous au genre de la science-fiction."
+        ],
+        correctText: "Ils ont tous été recommandés par des inconnus dans la rue.",
+        explanation: "Alice demande à des inconnus dans la rue quel est leur livre préféré et se lance le défi de les lire tous."
+      },
+      {
+        id: 2,
+        category: 'Compréhension',
+        question: "Dans « Sur les ossements des morts », pourquoi Janina intrigue-t-elle le lecteur ?",
+        options: [
+          "Elle est une jeune policière très ambitieuse.",
+          "Elle écrit des poèmes en cachette dans son jardin.",
+          "C'est une retraitée passionnée d'astrologie persuadée que les animaux se vengent.",
+          "Elle refuse de parler aux chasseurs depuis la guerre."
+        ],
+        correctText: "C'est une retraitée passionnée d'astrologie persuadée que les animaux se vengent.",
+        explanation: "Janina est une retraitée que tout le monde prend pour une folle et qui croit que les animaux ont décidé de venger les meurtres de chasseurs."
+      },
+      {
+        id: 3,
+        category: 'Compréhension',
+        question: "Pourquoi le livre « Le Silence de la mer » de Vercors a-t-il été interdit à sa sortie en 1942 ?",
+        options: [
+          "Parce qu'il contenait des recettes de cuisine interdites.",
+          "Parce que c'est un livre de la Résistance publié sous l'Occupation.",
+          "Parce qu'il critiquait ouvertement la littérature polonaise.",
+          "Parce qu'il était trop long et difficile à imprimer."
+        ],
+        correctText: "Parce que c'est un livre de la Résistance publié sous l'Occupation.",
+        explanation: "Publié en 1942 sous le pseudonyme de Vercors (en référence au plateau du Vercors), c'est une œuvre emblématique de la Résistance."
+      },
+      {
+        id: 4,
+        category: 'Compréhension',
+        question: "Comment Alice décrit-elle le ton du livre « Veuf » de Jean-Louis Fournier ?",
+        options: [
+          "Un roman policier plein de suspense et d'action.",
+          "Un récit léger et humoristique sans aucune tristesse.",
+          "Un essai philosophique sur l'algorithme des réseaux sociaux.",
+          "Un mélange bouleversant entre le deuil et un humour cynique."
+        ],
+        correctText: "Un mélange bouleversant entre le deuil et un humour cynique.",
+        explanation: "Après 40 ans de vie commune, l'auteur raconte son deuil à travers des courts chapitres mêlant émotion et humour cynique."
+      },
+      {
+        id: 5,
+        category: 'Compréhension',
+        question: "Quelle est la conclusion principale d'Alice à la fin de son défi ?",
+        options: [
+          "Il faut arrêter de lire des livres traduits.",
+          "Les algorithmes nous enferment dans une zone de confort ; demander aux inconnus permet d'être surpris.",
+          "Les livres courts sont toujours meilleurs que les romans longs.",
+          "Il vaut mieux relire ses livres préférés plutôt que d'en découvrir de nouveaux."
+        ],
+        correctText: "Les algorithmes nous enferment dans une zone de confort ; demander aux inconnus permet d'être surpris.",
+        explanation: "Alice explique qu'elle n'aurait jamais choisi ces livres seule à cause des algorithmes qui nous gardent « au chaud dans une zone de confort »."
+      },
+
+      // Vocabulaire
+      {
+        id: 6,
+        category: 'Vocabulaire',
+        question: "Dans la vidéo, que signifie l'expression « un village paumé » ?",
+        options: [
+          "Un village très riche et touristique.",
+          "Un village isolé, perdu loin de tout.",
+          "Un village récemment détruit par un incendie.",
+          "Un village célèbre pour ses librairies."
+        ],
+        correctText: "Un village isolé, perdu loin de tout.",
+        explanation: "« Paumé » (familier) signifie perdu, isolé géographiquement."
+      },
+      {
+        id: 7,
+        category: 'Vocabulaire',
+        question: "Que veut dire « ne jamais lui adresser la parole » (à propos de l'officier allemand) ?",
+        options: [
+          "Ne jamais lui écrire de lettre.",
+          "Ne jamais lui prêter d'argent.",
+          "Ne jamais lui parler volontairement.",
+          "Ne jamais le regarder dans les yeux."
+        ],
+        correctText: "Ne jamais lui parler volontairement.",
+        explanation: "« Adresser la parole à quelqu'un » est une expression soutenue qui signifie lui parler."
+      },
+      {
+        id: 8,
+        category: 'Vocabulaire',
+        question: "Dans l'expression « ce n'est pas anodin », que signifie l'adjectif « anodin » ?",
+        options: [
+          "Sans importance, banal, inoffensif.",
+          "Très violent et choquant.",
+          "Extrêmement long à lire.",
+          "Difficile à prononcer."
+        ],
+        correctText: "Sans importance, banal, inoffensif.",
+        explanation: "Quelque chose d'anodin est insignifiant ou léger ; dire « ce n'est pas anodin » signifie que c'est lourd de sens."
+      },
+      {
+        id: 9,
+        category: 'Vocabulaire',
+        question: "Que signifie l'expression « être bouleversant » (utilisée pour le livre « Veuf ») ?",
+        options: [
+          "Qui donne envie de rire aux éclats.",
+          "Qui émeut profondément, qui touche au cœur.",
+          "Qui est très compliqué à comprendre.",
+          "Qui ennuie rapidement le lecteur."
+        ],
+        correctText: "Qui émeut profondément, qui touche au cœur.",
+        explanation: "« Bouleversant » exprime une émotion très forte, souvent liée à la tristesse ou à la beauté d'un récit."
+      },
+      {
+        id: 10,
+        category: 'Vocabulaire',
+        question: "Dans le contexte littéraire de la vidéo, qu'est-ce qu'une « chute » ?",
+        options: [
+          "La première page d'un roman.",
+          "Un chapitre supprimé par l'éditeur.",
+          "Le prix du livre en librairie.",
+          "La fin surprenante d'une histoire."
+        ],
+        correctText: "La fin surprenante d'une histoire.",
+        explanation: "Alice dit « il y a une chute bien, elle m'a fait aimer le livre » en parlant du dénouement inattendu."
+      },
+
+      // Grammaire
+      {
+        id: 11,
+        category: 'Grammaire',
+        question: "Dans la phrase « Un homme et sa nièce sont contraints d'héberger un officier », quelle préposition suit l'adjectif « contraint » ?",
+        options: ["de (d')", "à", "pour", "en"],
+        correctText: "de (d')",
+        explanation: "On dit « être contraint de + infinitif » (synonyme de « être obligé de »)."
+      },
+      {
+        id: 12,
+        category: 'Grammaire',
+        question: "« Vous pouvez être sûr que je n'aurais jamais lu ces livres si j'avais eu le choix. » Quel temps est utilisé dans la proposition principale ?",
+        options: [
+          "Le futur antérieur",
+          "Le plus-que-parfait",
+          "Le conditionnel passé",
+          "Le passé composé"
+        ],
+        correctText: "Le conditionnel passé",
+        explanation: "« J'aurais lu » est au conditionnel passé (expression d'une hypothèse non réalisée dans le passé avec « si + plus-que-parfait »)."
+      },
+      {
+        id: 13,
+        category: 'Grammaire',
+        question: "Quelle est la fonction grammaticale de « leur » dans « Je demande à des inconnus leur livre préféré » ?",
+        options: [
+          "Pronom personnel COI invariable",
+          "Déterminant possessif",
+          "Pronom possessif",
+          "Adjectif qualificatif"
+        ],
+        correctText: "Déterminant possessif",
+        explanation: "« Leur » est placé devant le nom singulier « livre » et indique l'appartenance : c'est un déterminant possessif."
+      },
+      {
+        id: 14,
+        category: 'Grammaire',
+        question: "« Bien que ce soit un sujet triste, il y a de l'humour. » Quel mode verbal utilise-t-on après « bien que » ?",
+        options: [
+          "L'indicatif présent",
+          "Le conditionnel présent",
+          "L'impératif",
+          "Le subjonctif"
+        ],
+        correctText: "Le subjonctif",
+        explanation: "La locution conjonctive « bien que » (exprimant la concession) est toujours suivie du subjonctif."
+      },
+      {
+        id: 15,
+        category: 'Grammaire',
+        question: "Dans « Il y a des passages qui m'ont beaucoup inspirée », pourquoi « inspirée » prend-il un « -e » final ?",
+        options: [
+          "Parce que le sujet est « passages ».",
+          "Parce que le COD « m' » (Alice, féminin singulier) est placé avant l'auxiliaire « avoir ».",
+          "Parce que le verbe « inspirer » s'accorde toujours avec le sujet.",
+          "Parce que c'est une exception invariable."
+        ],
+        correctText: "Parce que le COD « m' » (Alice, féminin singulier) est placé avant l'auxiliaire « avoir ».",
+        explanation: "Avec l'auxiliaire « avoir », le participe passé s'accorde en genre et en nombre avec le COD quand celui-ci est placé avant le verbe."
+      },
+
+      // Prononciation
+      {
+        id: 16,
+        category: 'Prononciation',
+        question: "Comment se prononce la consonne finale « f » dans le mot « veuf » ?",
+        options: [
+          "Elle est muette.",
+          "Elle se prononce [v].",
+          "Elle se prononce [f].",
+          "Elle se prononce [s]."
+        ],
+        correctText: "Elle se prononce [f].",
+        explanation: "Au singulier, le « f » de « veuf » se prononce [f]. (Attention : au pluriel « bœufs » et « œufs » sont muets, mais « veufs » garde le [f] !)."
+      },
+      {
+        id: 17,
+        category: 'Prononciation',
+        question: "Dans « un officier allemand », comment fait-on la liaison ?",
+        options: [
+          "[ɛ̃.nɔ.fi.sje] (liaison en [n])",
+          "[ɛ̃.ɔ.fi.sje] (pas de liaison)",
+          "[ɛ̃.zɔ.fi.sje] (liaison en [z])",
+          "[ɛ̃.tɔ.fi.sje] (liaison en [t])"
+        ],
+        correctText: "[ɛ̃.nɔ.fi.sje] (liaison en [n])",
+        explanation: "Entre l'article indéfini « un » et le mot commençant par une voyelle « officier », la liaison en [n] est obligatoire."
+      },
+      {
+        id: 18,
+        category: 'Prononciation',
+        question: "Quel mot contient le son nasal [ɛ̃] (comme dans « pain ») ?",
+        options: ["Anodin", "Pologne", "Humour", "Roman"],
+        correctText: "Anodin",
+        explanation: "Dans « anodin », la graphie « in » finale se prononce avec la voyelle nasale [ɛ̃]."
+      },
+      {
+        id: 19,
+        category: 'Prononciation',
+        question: "Comment se prononce la terminaison « -ment » dans l'adverbe « brutalement » ?",
+        options: ["[mɑ̃t]", "[mɛ̃]", "[mɔ̃]", "[mɑ̃]"],
+        correctText: "[mɑ̃]",
+        explanation: "Dans tous les adverbes en « -ment », le « t » final est muet et « en » se prononce [ɑ̃]."
+      },
+      {
+        id: 20,
+        category: 'Prononciation',
+        question: "Dans le mot « résistant », comment se prononce la lettre « s » entre deux voyelles ?",
+        options: [
+          "[s] (comme dans « silence »)",
+          "[z] (comme dans « zone »)",
+          "[ʃ] (comme dans « chat »)",
+          "Elle est muette."
+        ],
+        correctText: "[z] (comme dans « zone »)",
+        explanation: "Entre deux voyelles (« é » et « i »), la lettre « s » se prononce toujours [z]."
+      }
+    ];
+
+    // 12 expressions idiomatiques
+    const expressionsData = [
+      {
+        title: "Sortir de sa zone de confort",
+        meaning: "Oser faire quelque chose de nouveau ou d'inhabituel qui bouscule ses habitudes.",
+        example: "« En lisant des livres choisis par des inconnus, Alice sort de sa zone de confort. »"
+      },
+      {
+        title: "Ne pas y aller par quatre chemins",
+        meaning: "Parler directement, franchement, sans détour.",
+        example: "« L'auteur n'y va pas par quatre chemins pour décrire son chagrin. »"
+      },
+      {
+        title: "Avoir le cœur serré",
+        meaning: "Ressentir une forte émotion de tristesse, de peine ou d'angoisse.",
+        example: "« J'ai refermé ce roman en ayant le cœur serré. »"
+      },
+      {
+        title: "Rester de marbre",
+        meaning: "Ne montrer aucune émotion, rester totalement insensible.",
+        example: "« Devant un récit aussi bouleversant, impossible de rester de marbre. »"
+      },
+      {
+        title: "Briser la glace",
+        meaning: "Créer une ambiance détendue lors d'une première rencontre, vaincre la gêne.",
+        example: "« Parler de son livre préféré est un excellent moyen de briser la glace. »"
+      },
+      {
+        title: "Lire entre les lignes",
+        meaning: "Comprendre ce qui est sous-entendu, implicite, au-delà des mots écrits.",
+        example: "« Dans Le Silence de la mer, il faut lire entre les lignes pour sentir la tension. »"
+      },
+      {
+        title: "Tomber des nues",
+        meaning: "Être extrêmement surpris, stupéfait par une révélation inattendue.",
+        example: "« La chute du roman m'a fait tomber des nues ! »"
+      },
+      {
+        title: "Dévorer un livre",
+        meaning: "Lire un livre très rapidement et avec beaucoup de passion.",
+        example: "« Ce roman était si captivant que je l'ai dévoré en un week-end. »"
+      },
+      {
+        title: "Un vrai pavé",
+        meaning: "Un livre très gros, épais et parfois impressionnant à commencer.",
+        example: "« Contrairement à un vrai pavé de 800 pages, cette nouvelle se lit en une heure. »"
+      },
+      {
+        title: "Se creuser la tête",
+        meaning: "Réfléchir intensément pour résoudre une énigme ou comprendre quelque chose.",
+        example: "« Le lecteur se creuse la tête pour deviner qui a commis les meurtres. »"
+      },
+      {
+        title: "Être à côté de la plaque",
+        meaning: "Se tromper complètement dans son interprétation ou son raisonnement.",
+        example: "« J'avais deviné la fin… mais j'étais totalement à côté de la plaque ! »"
+      },
+      {
+        title: "Changer de disque",
+        meaning: "Changer de sujet, de routine ou d'habitudes pour voir autre chose.",
+        example: "« Il était temps de changer de disque et de ne plus suivre les algorithmes. »"
+      }
+    ];
+
+    const categories = ['Compréhension', 'Vocabulaire', 'Grammaire', 'Prononciation'];
+    const optionLetters = ['A', 'B', 'C', 'D'];
+
+    let quizData = [];
+    let userAnswers = {};
+    let activeCategory = 'all';
+
+    // Mélange Fisher-Yates des propositions de chaque question
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuizData() {
+      quizData = baseQuizData.map(q => {
+        const shuffledOptions = shuffleArray(q.options);
+        return {
+          ...q,
+          options: shuffledOptions,
+          correct: shuffledOptions.indexOf(q.correctText)
+        };
+      });
+    }
+
+    // Affichage des 12 expressions
+    function renderExpressions() {
+      const grid = document.getElementById('expressions-grid');
+      grid.innerHTML = expressionsData.map((item, idx) => `
+        <article class="bg-white rounded-2xl p-5 shadow-md border border-cream-dark hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h3 class="font-serif text-base font-bold text-ink leading-snug">${item.title}</h3>
+            <span class="w-6 h-6 rounded-full bg-cream-dark text-ink font-bold text-[11px] flex items-center justify-center shrink-0">${idx + 1}</span>
+          </div>
+          <p class="text-sm text-ink/80 mb-3 flex-1 leading-relaxed">${item.meaning}</p>
+          <div class="pt-3 border-t border-cream-dark text-xs italic text-accent font-medium leading-relaxed">
+            ${item.example}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Mise à jour des scores et de la barre de progression
+    function updateScoreDashboard() {
+      const totalAnswered = Object.keys(userAnswers).length;
+      const totalCorrect = quizData.reduce((acc, q) => acc + (userAnswers[q.id] === q.correct ? 1 : 0), 0);
+      const percent = Math.round((totalAnswered / quizData.length) * 100);
+
+      document.getElementById('global-score').textContent = totalCorrect;
+      document.getElementById('answered-count').textContent = totalAnswered;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+
+      const catScoresEl = document.getElementById('category-scores');
+      catScoresEl.innerHTML = categories.map(cat => {
+        const qs = quizData.filter(q => q.category === cat);
+        const answeredInCat = qs.filter(q => userAnswers[q.id] !== undefined).length;
+        const correctInCat = qs.filter(q => userAnswers[q.id] === q.correct).length;
+        return `
+          <div class="rounded-xl bg-cream/70 border border-cream-dark p-3 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-ink/70">${cat}</p>
+              <p class="text-sm font-bold text-ink">${correctInCat} / ${qs.length}</p>
+            </div>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${answeredInCat === qs.length ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-ink/60'}">
+              ${answeredInCat}/${qs.length} fait
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Affichage des questions
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const filtered = activeCategory === 'all'
+        ? quizData
+        : quizData.filter(q => q.category === activeCategory);
+
+      container.innerHTML = filtered.map(q => {
+        const answered = userAnswers[q.id] !== undefined;
+        const selectedIdx = userAnswers[q.id];
+        const isCorrect = selectedIdx === q.correct;
+
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-cream-dark">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cream-dark text-ink">
+                Q${q.id} • ${q.category}
+              </span>
+              ${answered ? `
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                  ${isCorrect ? '✓ Bonne réponse' : '✗ Incorrect'}
+                </span>
+              ` : ''}
+            </div>
+
+            <h3 class="text-base sm:text-lg font-semibold text-ink mb-4 leading-snug">
+              ${q.question}
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.options.map((opt, idx) => {
+                let btnClasses = 'bg-cream/50 border-cream-dark text-ink hover:border-accent hover:bg-accent-soft/60';
+                let badgeClasses = 'bg-white text-ink border border-cream-dark';
+
+                if (answered) {
+                  if (idx === q.correct) {
+                    btnClasses = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                    badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+                  } else if (idx === selectedIdx && idx !== q.correct) {
+                    btnClasses = 'bg-red-50 border-red-400 text-red-900';
+                    badgeClasses = 'bg-red-600 text-white border-red-600';
+                  } else {
+                    btnClasses = 'bg-cream/30 border-cream-dark text-ink/50 opacity-75';
+                    badgeClasses = 'bg-white text-ink/40 border-cream-dark';
+                  }
+                }
+
+                return `
+                  <button
+                    type="button"
+                    data-qid="${q.id}"
+                    data-idx="${idx}"
+                    ${answered ? 'disabled' : ''}
+                    class="option-btn flex items-start gap-3 p-3.5 rounded-xl border text-left text-sm font-medium transition-all ${btnClasses} ${answered ? 'cursor-default' : 'cursor-pointer'}">
+                    <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${badgeClasses}">
+                      ${optionLetters[idx]}
+                    </span>
+                    <span class="leading-snug pt-0.5">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${answered ? `
+              <div class="mt-4 p-3.5 rounded-xl text-sm leading-relaxed ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-ink'}">
+                <strong class="font-bold">Explication :</strong> ${q.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.qid);
+          const idx = Number(btn.dataset.idx);
+          if (userAnswers[qid] === undefined) {
+            userAnswers[qid] = idx;
+            updateScoreDashboard();
+            renderQuiz();
+          }
+        });
+      });
+    }
+
+    // Onglets
+    document.querySelectorAll('.tab-btn').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.category;
+        document.querySelectorAll('.tab-btn').forEach(t => {
+          t.classList.remove('bg-ink', 'text-cream', 'shadow-sm');
+          t.classList.add('bg-white', 'text-ink', 'border', 'border-cream-dark');
+        });
+        tab.classList.add('bg-ink', 'text-cream', 'shadow-sm');
+        tab.classList.remove('bg-white', 'text-ink', 'border', 'border-cream-dark');
+        renderQuiz();
+      });
+    });
+
+    // Recommencer le quiz (remélange les réponses)
+    document.getElementById('reset-quiz-btn').addEventListener('click', () => {
+      userAnswers = {};
+      prepareQuizData();
+      updateScoreDashboard();
+      renderQuiz();
+    });
+
+    // Surligner les expressions dans le dialogue
+    let highlighted = false;
+    const toggleBtn = document.getElementById('toggle-highlight-btn');
+    const toggleBtnText = document.getElementById('highlight-btn-text');
+
+    toggleBtn.addEventListener('click', () => {
+      highlighted = !highlighted;
+      document.querySelectorAll('#dialogue-content .expr').forEach(span => {
+        if (highlighted) {
+          span.classList.add('bg-gold/30', 'text-ink', 'px-1.5', 'py-0.5', 'ring-1', 'ring-gold/50');
+        } else {
+          span.classList.remove('bg-gold/30', 'px-1.5', 'py-0.5', 'ring-1', 'ring-gold/50');
+        }
+      });
+      toggleBtnText.textContent = highlighted ? 'Masquer le surlignage' : 'Surligner les expressions';
+    });
+
+    // Initialisation
+    prepareQuizData();
+    renderExpressions();
+    updateScoreDashboard();
+    renderQuiz();
+  </script>
+</body>
+</html>
